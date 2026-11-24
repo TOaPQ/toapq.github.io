@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>야근 게임 기획서</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>:root{--bg:#1f1f23;--line:#33333a;--soft:#2a2a30;--text:#e9e6df;--sub:#a8a49b;--gold:#cfa24a}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;padding:40px 44px 80px;color:var(--text);font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:15.5px;line-height:1.75;word-break:keep-all;-webkit-font-smoothing:antialiased}
+main{max-width:860px;margin:0 auto}
+h1{font-size:1.7rem;line-height:1.3;letter-spacing:-.02em;margin:0 0 14px}
+h1+p{color:var(--sub);margin:0 0 8px}
+h2{font-size:1.2rem;margin:52px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--text)}
+h3{font-size:1.02rem;margin:32px 0 10px;color:var(--gold)}
+p{margin:10px 0}
+ul,ol{padding-left:1.3em;margin:8px 0}
+li{margin:4px 0}
+li>ul,li>ol{margin:4px 0}
+strong{font-weight:650}
+code{font-family:"IBM Plex Mono","D2Coding",Consolas,monospace;font-size:.86em;background:var(--soft);padding:1px 5px}
+a{color:var(--gold)}
+.tw{overflow-x:auto;margin:14px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;line-height:1.55}
+th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}
+th{color:var(--sub);font-weight:600;border-bottom:1px solid var(--sub);white-space:nowrap}
+td:first-child{white-space:nowrap}
+tr:last-child td{border-bottom:1px solid var(--line)}
+@media (max-width:640px){body{padding:24px 18px 56px;font-size:15px}td:first-child{white-space:normal}}
+@media print{html,body{background:#fff;color:#111}:root{--text:#111;--sub:#555;--line:#ccc;--soft:#eee;--gold:#8a6414}}
+</style></head><body><main>
+<h1>야근 게임 기획서</h1>
+<p>정전된 사무실에서 손전등 하나로 탈출구를 찾는 1인칭 3D 공포 게임의 기획서다. 최초 설계를 담았고, 플레이 뒤 찾은 문제와 변경은 보완 기획서에 정리했다.</p>
+<h2>0. 문서 정보</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게임명</td>
+<td>야근 (夜勤)</td>
+</tr>
+<tr>
+<td>장르 / 플랫폼</td>
+<td>1인칭 3D 공포 어드벤처 / PC, 웹</td>
+</tr>
+<tr>
+<td>엔진 / 개발 기간</td>
+<td>Unity 6 / 2026.08.18 ~ 2026.09.03</td>
+</tr>
+<tr>
+<td>팀 구성과 역할</td>
+<td>1인 제작. 기획, 레벨 구성, 연출, 스크립트</td>
+</tr>
+<tr>
+<td>문서 버전</td>
+<td>v1.1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>개정 이력</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>버전</th>
+<th>날짜</th>
+<th>변경 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.1</td>
+<td>2026-11-24</td>
+<td>추격 수치와 실패 처리를 코드 기준으로 채움</td>
+</tr>
+<tr>
+<td>v1.0</td>
+<td>2026-11-22</td>
+<td>최초 작성</td>
+</tr>
+</tbody>
+</table></div>
+<h2>1. 게임 개요</h2>
+<ul>
+<li><strong>한 줄 소개</strong>: 야근 중 정전된 사무실에서 전기를 복구하고, 나타난 괴물을 피해 비상구로 탈출한다.</li>
+<li><strong>타깃 플레이어</strong>: 10분 안팎의 짧은 워킹 시뮬레이터형 공포 게임을 즐기는 플레이어.</li>
+<li><strong>핵심 특징</strong><ol>
+<li>사무실, 화장실, 경비실, 전기실처럼 누구나 아는 공간이 무대다.</li>
+<li>싸울 수 없다. 할 수 있는 것은 보기, 줍기, 열기, 달리기뿐이다.</li>
+<li>탐색으로 긴장을 쌓고 마지막 추격에서 터뜨린다.</li>
+</ol>
+</li>
+<li><strong>참고와 차별점</strong>: P.T.의 연출 방식을 참고했다. 반복 복도 대신 한 층짜리 사무실을 한 번 돌아 나오는 구조이고, 소재는 한국 직장인의 야근이다.</li>
+<li><strong>승리 / 패배</strong>: 비상구에 닿으면 탈출 성공. 추격 중 괴물에게 닿으면 실패.</li>
+</ul>
+<h2>2. 핵심 재미와 게임 루프</h2>
+<p><strong>진행</strong>: 목표 대사 → 장소 탐색 → 상호작용 → 다음 목표. 마지막 목표에만 시간 압박이 있다.</p>
+<p><strong>기획 의도</strong></p>
+<ol>
+<li>보이는 만큼만 안다. 손전등 범위 밖은 어둡게 두어 시야를 긴장 요소로 쓴다.</li>
+<li>길을 잃지 않는다. 다음에 갈 곳은 주인공의 혼잣말로 알려 준다.</li>
+<li>놀람은 플레이어의 행동에 반응한다. 문을 열거나 메모를 읽는 순간에 사건이 일어난다.</li>
+</ol>
+<p><strong>조작</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>입력</th>
+<th>동작</th>
+<th>비고</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WASD / 마우스</td>
+<td>이동 / 시점</td>
+<td>걷기 2.2</td>
+</tr>
+<tr>
+<td>Shift</td>
+<td>달리기</td>
+<td>4.2. 스태미나 없음</td>
+</tr>
+<tr>
+<td>E</td>
+<td>상호작용</td>
+<td>문, 메모, 열쇠, 키패드, 배전함</td>
+</tr>
+<tr>
+<td>F</td>
+<td>손전등</td>
+<td>주운 뒤부터</td>
+</tr>
+</tbody>
+</table></div>
+<h2>3. 시스템 기획</h2>
+<h3>3-1. 목표 진행</h3>
+<ol>
+<li><strong>기획 의도</strong>: UI 없이 혼잣말만으로 다음 행동을 알려 몰입을 유지한다.</li>
+<li><strong>플로우</strong></li>
+</ol>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>순서</th>
+<th>계기</th>
+<th>주인공 대사 (목표)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>게임 시작</td>
+<td>하... 오늘도 야근이네</td>
+</tr>
+<tr>
+<td>2</td>
+<td>정전</td>
+<td>정전인가? 큰일이네. 일단 경비실에서 손전등을 찾자</td>
+</tr>
+<tr>
+<td>3</td>
+<td>메모 확인 후 키패드에 5567 입력</td>
+<td>전기실 열쇠 획득</td>
+</tr>
+<tr>
+<td>4</td>
+<td>열쇠 획득</td>
+<td>전기실로 가자</td>
+</tr>
+<tr>
+<td>5</td>
+<td>배전함 조작</td>
+<td>엘리베이터로 가자</td>
+</tr>
+<tr>
+<td>6</td>
+<td>엘리베이터 앞 도착</td>
+<td>괴물 등장. 비상구로 도망치자</td>
+</tr>
+<tr>
+<td>7</td>
+<td>비상구 도달</td>
+<td>비상구를 통해 탈출했다</td>
+</tr>
+</tbody>
+</table></div>
+<ol start="3">
+<li><strong>규칙</strong><ul>
+<li>3-1-1. 목표는 한 번에 하나만 활성화된다.</li>
+<li>3-1-2. 배전함은 한 번만 조작할 수 있다.</li>
+</ul>
+</li>
+<li><strong>예외 처리</strong></li>
+</ol>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>상황</th>
+<th>처리</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>열쇠 없이 전기실에 감</td>
+<td>문이 열리지 않는다</td>
+</tr>
+<tr>
+<td>메모를 읽지 않고 번호 입력</td>
+<td>번호가 맞으면 열린다</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3-2. 상호작용과 열쇠</h3>
+<ul>
+<li>3-2-1. 바라보는 대상이 상호작용 가능하면 E로 조작한다.</li>
+<li>3-2-2. 잠긴 문은 맞는 열쇠가 있을 때만 열린다.</li>
+<li>3-2-3. 문은 종류별로 열리는 방향이 정해져 있다.</li>
+<li>3-2-4. 키패드는 번호가 맞으면 잠금이 풀린다.</li>
+</ul>
+<h3>3-3. 손전등과 시야</h3>
+<ol>
+<li><strong>기획 의도</strong>: 정전 직후의 완전한 어둠을 잠깐 겪게 한 뒤 손전등을 주어 안도감과 의존을 함께 만든다.</li>
+<li><strong>규칙</strong><ul>
+<li>3-3-1. 줍기 전에는 F가 동작하지 않는다.</li>
+<li>3-3-2. 주우면 조작 안내가 뜬다.</li>
+<li>3-3-3. 배터리 제한은 없다.</li>
+</ul>
+</li>
+</ol>
+<h3>3-4. 공포 연출</h3>
+<p>괴물을 직접 보여 주기 전에 소리와 물건으로 존재를 암시한다. 각 연출은 한 번만 발동한다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>연출</th>
+<th>계기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SC01</td>
+<td>문틈으로 괴물이 엿보다 사라짐</td>
+<td>특정 구역 진입</td>
+</tr>
+<tr>
+<td>SC02</td>
+<td>캐비닛이 쓰러짐</td>
+<td>메모를 읽는 순간</td>
+</tr>
+<tr>
+<td>SC03</td>
+<td>화장실 문 소리</td>
+<td>화장실 구역 진입</td>
+</tr>
+<tr>
+<td>SC04</td>
+<td>조명 깜빡임</td>
+<td>구간 연출</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3-5. 추격</h3>
+<ol>
+<li><strong>플로우</strong>: 괴물 낙하 1.35초 → 포효 2.1초 → 추격 → 비상구 도달 또는 붙잡힘</li>
+<li><strong>규칙</strong><ul>
+<li>3-5-1. 포효가 끝나면 괴물이 플레이어를 쫓는다.</li>
+<li>3-5-2. 괴물 속도는 플레이어 달리기와 같은 4.2다.</li>
+<li>3-5-3. 괴물과의 거리가 1.05 이하가 되면 붙잡힌다.</li>
+<li>3-5-4. 성공과 실패 모두 결과 화면을 보여 준 뒤 메인 메뉴로 돌아간다.</li>
+</ul>
+</li>
+</ol>
+<h2>4. 콘텐츠</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>장소</th>
+<th>역할</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L01</td>
+<td>사무실 (내 자리)</td>
+<td>시작 지점, 정전</td>
+</tr>
+<tr>
+<td>L02</td>
+<td>경비실</td>
+<td>손전등, 비밀번호 메모, 키패드, 전기실 열쇠</td>
+</tr>
+<tr>
+<td>L03</td>
+<td>화장실</td>
+<td>소리 연출</td>
+</tr>
+<tr>
+<td>L04</td>
+<td>전기실</td>
+<td>배전함으로 전원 복구</td>
+</tr>
+<tr>
+<td>L05</td>
+<td>엘리베이터 앞</td>
+<td>괴물 등장</td>
+</tr>
+<tr>
+<td>L06</td>
+<td>비상구</td>
+<td>탈출 지점</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>아이템</th>
+<th>획득처</th>
+<th>용도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I01</td>
+<td>손전등</td>
+<td>경비실</td>
+<td>시야 확보</td>
+</tr>
+<tr>
+<td>I02</td>
+<td>메모</td>
+<td>경비실</td>
+<td>비밀번호 단서</td>
+</tr>
+<tr>
+<td>I03</td>
+<td>전기실 열쇠</td>
+<td>키패드 해제 후</td>
+<td>전기실 문</td>
+</tr>
+</tbody>
+</table></div>
+<h2>5. 데이터와 밸런스</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>걷기 / 달리기</td>
+<td>2.2 / 4.2</td>
+</tr>
+<tr>
+<td>괴물 낙하 / 포효</td>
+<td>1.35초 / 2.1초</td>
+</tr>
+<tr>
+<td>괴물 속도 / 붙잡는 거리</td>
+<td>4.2 / 1.05</td>
+</tr>
+<tr>
+<td>키패드 번호</td>
+<td>5567</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>밸런스 의도</strong>: 걷기를 느리게 잡아 탐색 구간의 긴장을 늘리고, 달리기를 약 두 배로 두어 추격에서 속도 차이를 체감하게 한다.</li>
+</ul>
+<h2>6. UI / UX</h2>
+<ul>
+<li><strong>메인 메뉴</strong>: 한자 제목 '夜勤'과 시작 버튼</li>
+<li><strong>플레이 중</strong>: HUD를 최소화한다. 화면 아래 자막으로 대사와 목표를 전하고, 상호작용할 수 있을 때만 안내를 띄운다.</li>
+<li><strong>결과 화면</strong>: 탈출 성공, 붙잡힘</li>
+</ul>
+<h2>7. 아트와 사운드</h2>
+<ul>
+<li><strong>아트</strong>: 저해상도 PSX풍 괴물과 현실적인 사무실 소품</li>
+<li><strong>사운드</strong>: 걷기와 달리기 발소리 구분, 문 소리, 괴물 포효</li>
+<li><strong>에셋</strong>: PSX 스타일 괴물, 화장실 팩, 키패드, 문 팩, 거울 (CC BY 4.0)</li>
+</ul>
+<h2>8. 기술 구현</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>스크립트</th>
+<th>역할</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>KeyInventory</code>, <code>KeyedDoor</code>, <code>OfficeDoor</code>, <code>RestroomStallDoor</code></td>
+<td>열쇠와 문</td>
+</tr>
+<tr>
+<td><code>PowerBoxRestorer</code></td>
+<td>전원 복구 (1회)</td>
+</tr>
+<tr>
+<td><code>DoorMonsterPeekTrigger</code>, <code>CabinetFallOnNoteRead</code>, <code>ToiletDoorSoundTrigger</code></td>
+<td>공포 연출 트리거</td>
+</tr>
+<tr>
+<td><code>ChaseSequence</code>, <code>EscapeDoorGoal</code>, <code>ChaseOutcomeUI</code></td>
+<td>추격과 결과</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>트리거 볼륨 기반의 일회성 연출, 목표 대사를 단계별로 넘기는 진행 관리.</li>
+</ul>
+<h2>9. 회고</h2>
+<ul>
+<li><strong>잘된 점</strong>: 대사만으로 길 안내가 되어 UI 없이도 막히지 않는다. 연출을 행동에 묶어 놀람의 타이밍이 자연스럽다.</li>
+<li><strong>아쉬운 점</strong>: 추격에서 잡히면 처음부터 다시 해야 한다. 괴물과 플레이어의 속도가 같아 추격의 승패가 설계되지 않았다. 보완 기획서에서 다룬다.</li>
+</ul>
+</main></body></html>

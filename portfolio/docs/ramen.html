@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나의 인생 라멘가게 기획서: 주문 해석과 정산</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>:root{--bg:#1f1f23;--line:#33333a;--soft:#2a2a30;--text:#e9e6df;--sub:#a8a49b;--gold:#cfa24a}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;padding:40px 44px 80px;color:var(--text);font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:15.5px;line-height:1.75;word-break:keep-all;-webkit-font-smoothing:antialiased}
+main{max-width:860px;margin:0 auto}
+h1{font-size:1.7rem;line-height:1.3;letter-spacing:-.02em;margin:0 0 14px}
+h1+p{color:var(--sub);margin:0 0 8px}
+h2{font-size:1.2rem;margin:52px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--text)}
+h3{font-size:1.02rem;margin:32px 0 10px;color:var(--gold)}
+p{margin:10px 0}
+ul,ol{padding-left:1.3em;margin:8px 0}
+li{margin:4px 0}
+li>ul,li>ol{margin:4px 0}
+strong{font-weight:650}
+code{font-family:"IBM Plex Mono","D2Coding",Consolas,monospace;font-size:.86em;background:var(--soft);padding:1px 5px}
+a{color:var(--gold)}
+.tw{overflow-x:auto;margin:14px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;line-height:1.55}
+th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}
+th{color:var(--sub);font-weight:600;border-bottom:1px solid var(--sub);white-space:nowrap}
+td:first-child{white-space:nowrap}
+tr:last-child td{border-bottom:1px solid var(--line)}
+@media (max-width:640px){body{padding:24px 18px 56px;font-size:15px}td:first-child{white-space:normal}}
+@media print{html,body{background:#fff;color:#111}:root{--text:#111;--sub:#555;--line:#ccc;--soft:#eee;--gold:#8a6414}}
+</style></head><body><main>
+<h1>나의 인생 라멘가게 기획서: 주문 해석과 정산</h1>
+<p>손님의 말에서 주문을 알아듣고 그대로 라멘을 만드는 요리 시뮬레이션이다. 8인 팀 프로젝트이고, 이 문서는 내가 맡은 두 파트인 <strong>주문 해석 퍼즐 규칙</strong>과 <strong>정확도·정산 규칙</strong>만 다룬다.</p>
+<h2>0. 문서 정보</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게임명</td>
+<td>나의 인생 라멘가게</td>
+</tr>
+<tr>
+<td>장르 / 플랫폼</td>
+<td>주문 해석형 요리 시뮬레이션 / PC</td>
+</tr>
+<tr>
+<td>엔진 / 개발 기간</td>
+<td>Unity 6 (URP) / 2026.09, 2주</td>
+</tr>
+<tr>
+<td>팀 구성</td>
+<td>네오위즈 K 게임 아카데미 8인 팀</td>
+</tr>
+<tr>
+<td>담당 범위</td>
+<td>주문 해석 퍼즐 규칙, 정확도·정산 규칙</td>
+</tr>
+<tr>
+<td>기준</td>
+<td>팀 최종본 (GitHub <code>TwincleStakey/Team_ramen</code>, 2026-11-04)</td>
+</tr>
+<tr>
+<td>플레이 영상</td>
+<td>https://youtu.be/pF59wLZO8Vk</td>
+</tr>
+<tr>
+<td>문서 버전</td>
+<td>v1.1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>개정 이력</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>버전</th>
+<th>날짜</th>
+<th>변경 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.1</td>
+<td>2026-11-24</td>
+<td>담당 두 파트 중심으로 재구성. 수치를 팀 최종본 기준으로 맞춤</td>
+</tr>
+<tr>
+<td>v1.0</td>
+<td>2026-11-22</td>
+<td>최초 작성</td>
+</tr>
+</tbody>
+</table></div>
+<h2>1. 게임 개요</h2>
+<ul>
+<li><strong>한 줄 소개</strong>: 사투리, 군대 말투, 오타쿠 말투로 주문하는 손님의 말에서 재료와 개수를 알아듣고 라멘을 만들어 5일 동안 가게를 지킨다.</li>
+<li><strong>핵심 재미</strong>: 주문서가 아니라 말이다. 속도보다 '무엇을 주문했는지 이해하는 것'이 핵심이다.</li>
+<li><strong>한 판의 흐름</strong>: 손님 대사 → 타래·육수·면 → 토핑과 조미료 → 제출 → 시식 반응, 정확도, 판매가</li>
+<li><strong>승리 / 패배</strong>: 하루 목표 매출을 넘기면 다음 날로 간다. 5일을 넘기면 엔딩이다. 못 미치면 1일차부터 다시 한다.</li>
+</ul>
+<p><strong>담당 파트의 위치</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>파트</th>
+<th>담당</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>문제 출제</td>
+<td>손님 대사 DB, 말투 15종</td>
+<td>팀</td>
+</tr>
+<tr>
+<td><strong>문제의 구조</strong></td>
+<td><strong>주문 해석 퍼즐 규칙</strong></td>
+<td><strong>본인</strong></td>
+</tr>
+<tr>
+<td>답안 작성</td>
+<td>조리 화면과 조작</td>
+<td>팀</td>
+</tr>
+<tr>
+<td><strong>채점</strong></td>
+<td><strong>정확도·정산 규칙</strong></td>
+<td><strong>본인</strong></td>
+</tr>
+<tr>
+<td>결과 연출</td>
+<td>시식 반응, 결과창</td>
+<td>팀</td>
+</tr>
+</tbody>
+</table></div>
+<h2>2. 주문 해석 퍼즐 규칙</h2>
+<h3>2-1. 기획 의도</h3>
+<ol>
+<li>주문은 기본 레시피에서 '바꿔 달라는 것'만 말한다. 플레이어는 기본 레시피를 기억하고 차이만 해석한다.</li>
+<li>난이도는 문장을 얼마나 돌려 말하는지와 요청이 몇 개인지 두 축으로 올린다.</li>
+<li>처음 본 재료가 주문에 나오지 않는다. 해금된 범위 안에서만 출제한다.</li>
+</ol>
+<h3>2-2. 기본 레시피</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>라멘</th>
+<th>타래</th>
+<th>면</th>
+<th>토핑과 조미료</th>
+<th>해금</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R01</td>
+<td>시오</td>
+<td>소금</td>
+<td>얇은 면</td>
+<td>차슈 1, 멘마 2, 파 1, 향미유 1</td>
+<td>1일차</td>
+</tr>
+<tr>
+<td>R02</td>
+<td>쇼유</td>
+<td>간장</td>
+<td>얇은 면</td>
+<td>차슈 2, 멘마 1, 파 1, 향미유 1</td>
+<td>2일차</td>
+</tr>
+<tr>
+<td>R03</td>
+<td>돈코츠</td>
+<td>돈코츠 베이스</td>
+<td>굵은 면</td>
+<td>차슈 1, 계란 1, 김 1, 숙주 1, 목이버섯 1, 파 1, 향미유 1</td>
+<td>3일차</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2-3. 주문 생성 규칙</h3>
+<ul>
+<li>2-3-1. 주문 = 기본 레시피 1종 + 변경 요청 N개.</li>
+<li>2-3-2. 요청 종류는 토핑 추가, 빼기, 덜기, 면 교체다.</li>
+<li>2-3-3. 요청 개수는 대사 난이도로 정한다.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>대사 난이도</th>
+<th>말하는 방식</th>
+<th>요청 개수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1단계</td>
+<td>직설. 재료 이름 그대로</td>
+<td>1~2개</td>
+</tr>
+<tr>
+<td>2단계</td>
+<td>설명. 특징으로 묘사</td>
+<td>2~3개</td>
+</tr>
+<tr>
+<td>3단계</td>
+<td>간접. 돌려 말하기</td>
+<td>3~4개</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>2-3-4. 면 교체는 주문의 40%에 붙고, 요청 1개로 센다.</li>
+<li>2-3-5. 토핑은 종류별로 최대 4개다. 요청 결과가 0개 미만이나 4개 초과가 되지 않는다.</li>
+<li>2-3-6. 아직 해금되지 않은 라멘과 재료는 주문에 나오지 않는다.</li>
+</ul>
+<h3>2-4. 일차별 난이도 배분</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>일차</th>
+<th>손님</th>
+<th>1단계</th>
+<th>2단계</th>
+<th>3단계</th>
+<th>새로 열리는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>5명</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+<td>시오</td>
+</tr>
+<tr>
+<td>2</td>
+<td>5명</td>
+<td>3</td>
+<td>2</td>
+<td>0</td>
+<td>쇼유, 김, 계란</td>
+</tr>
+<tr>
+<td>3</td>
+<td>6명</td>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+<td>돈코츠, 숙주, 목이버섯</td>
+</tr>
+<tr>
+<td>4</td>
+<td>6명</td>
+<td>1</td>
+<td>3</td>
+<td>2</td>
+<td>없음</td>
+</tr>
+<tr>
+<td>5</td>
+<td>8명</td>
+<td>1</td>
+<td>2</td>
+<td>5</td>
+<td>없음</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>3일차까지는 새 메뉴로, 4~5일차는 3단계 손님 비율로 난이도를 올린다. 5일차는 8명 중 5명이 3단계다.</li>
+</ul>
+<h3>2-5. 예외 처리</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>상황</th>
+<th>처리</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>대사를 놓침</td>
+<td>Tab으로 주문서를 다시 본다</td>
+</tr>
+<tr>
+<td>기본 레시피를 잊음</td>
+<td>B로 레시피북을 연다</td>
+</tr>
+<tr>
+<td>같은 재료에 요청이 겹침</td>
+<td>변경은 재료 단위로 하나씩만 만든다</td>
+</tr>
+</tbody>
+</table></div>
+<h2>3. 정확도·정산 규칙</h2>
+<h3>3-1. 기획 의도</h3>
+<ol>
+<li>'라멘 종류를 틀린 것'과 '토핑 하나를 틀린 것'의 무게를 다르게 한다.</li>
+<li>계산이 단순해 플레이어가 결과를 스스로 납득할 수 있다.</li>
+<li>정확도가 곧 돈이다. 채점과 보상에 같은 숫자를 쓴다.</li>
+</ol>
+<h3>3-2. 판정 순서</h3>
+<ol>
+<li><strong>3대 요소 판정</strong>: 타래, 육수, 면 중 하나라도 주문과 다르면 정확도 0%, 판매가 0원이다.</li>
+<li><strong>토핑 오차 계산</strong>: 3대 요소가 맞으면 토핑별 |낸 개수 − 정답 개수|를 모두 더한다. 주문에 없는 토핑을 올린 것도 오차다.</li>
+<li><strong>정확도</strong>: 100 − (토핑 오차 합 ÷ 정답 토핑 합 × 100). 0% 미만은 0%로 한다.</li>
+<li><strong>판매가</strong>: 10,000원 × 정확도. 원 단위는 버린다.</li>
+</ol>
+<p><strong>계산 예 (시오, "멘마 하나 더")</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>차슈</th>
+<th>멘마</th>
+<th>파</th>
+<th>향미유</th>
+<th>합</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>정답</td>
+<td>1</td>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+<td>6</td>
+</tr>
+<tr>
+<td>낸 그릇</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>오차</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>정확도 = 100 − 1 ÷ 6 × 100 = 83.3%, 판매가 8,333원.</p>
+<h3>3-3. 도장과 반응</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>명인 도장</td>
+<td>정확도 99.95% 이상</td>
+</tr>
+<tr>
+<td>대박 도장</td>
+<td>정확도 90% 이상</td>
+</tr>
+<tr>
+<td>손님 표정</td>
+<td>90% 이상 / 70~89% / 69% 이하</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>결과창은 낸 그릇과 주문서를 나란히 보여 준다. 손님의 한마디가 빠짐, 많음, 바뀜의 방향을 알려 준다. 틀린 재료 이름은 숨겨 플레이어가 직접 견주게 한다.</li>
+</ul>
+<h3>3-4. 일일 목표</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>일차</th>
+<th>손님</th>
+<th>목표 매출</th>
+<th>필요한 평균 정확도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>5명</td>
+<td>35,000원</td>
+<td>70%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>5명</td>
+<td>35,000원</td>
+<td>70%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>6명</td>
+<td>42,000원</td>
+<td>70%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>6명</td>
+<td>42,000원</td>
+<td>70%</td>
+</tr>
+<tr>
+<td>5</td>
+<td>8명</td>
+<td>56,000원</td>
+<td>70%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>밸런스 의도</strong>: 목표는 매일 '손님 수 × 7,000원'이다. 통과선은 평균 70%로 고정하고, 손님 수와 대사 난이도로 어렵게 만든다.</li>
+<li><strong>0원 한 번의 무게</strong>: 1일차는 나머지 4명이 평균 87.5%, 5일차는 나머지 7명이 평균 80%를 받아야 통과한다. 5일차에 두 번이면 93.3%가 필요하다.</li>
+</ul>
+<h2>4. 기술 구현</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>스크립트 / 데이터</th>
+<th>역할</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DialogueScenarioGenerator</code></td>
+<td>주문 생성: 라멘, 변경 요청(추가·빼기·덜기·면 교체), 정답 레시피</td>
+</tr>
+<tr>
+<td><code>RamenCalculator.Calculate()</code></td>
+<td>판정과 판매가 계산</td>
+</tr>
+<tr>
+<td><code>OrderManager</code></td>
+<td>주문과 채점을 연결</td>
+</tr>
+<tr>
+<td><code>GameManager.cs</code></td>
+<td>일차 진행, 목표 매출</td>
+</tr>
+<tr>
+<td><code>DialogueDB.json</code></td>
+<td>말투·난이도별 대사 (엑셀에서 변환)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>코드 주석에 팀 기획서의 장 번호를 적어 기획과 구현을 연결했다.</li>
+</ul>
+<h2>5. 기획이 바뀐 과정</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>초기 기획 (v1.2, 9월)</th>
+<th>최종본</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>난이도</td>
+<td>얼마나 돌려 말하는지만 결정</td>
+<td>요청 개수까지 결정</td>
+</tr>
+<tr>
+<td>메뉴</td>
+<td>1일차부터 전부</td>
+<td>3일차까지 순서대로 해금</td>
+</tr>
+<tr>
+<td>실패</td>
+<td>게임오버 없음</td>
+<td>목표 매출 미달 시 1일차부터</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>목표 매출이 생기면서 3대 요소 0원 규칙의 무게가 달라졌다. 이 영향을 수치로 확인한 내용이 보완 기획서다.</li>
+</ul>
+</main></body></html>
