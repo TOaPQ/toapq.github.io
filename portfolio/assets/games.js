@@ -17,7 +17,8 @@ window.GAMES = [
       revise: "시뮬레이션으로 한 게임이 2시간을 넘는 것을 확인하고, 판 수 상한과 목표 금액을 다시 정해 평균 20분으로 맞췄다"
     } },
   { id: "ramen", title: "나의 인생 라멘가게", sub: "주문 해석 요리 시뮬레이션", genre: "퍼즐 · 시뮬레이션", year: "2026.09", role: "8인 팀 · 주문 해석 규칙, 정확도·정산 규칙", tier: "main", group: "major", playUrl: "",
-    docUrl: "docs/ramen.html", revUrl: "docs/ramen-rev.html", repo: "https://github.com/TwincleStakey/Team_ramen", videoUrl: "https://youtu.be/pF59wLZO8Vk",
+    docUrl: "docs/ramen.html", revUrl: "docs/ramen-rev.html",
+    image: "assets/media/ramen.jpg", thumb: "assets/media/ramen-thumb.jpg", shots: ["assets/media/ramen-02_order.jpg", "assets/media/ramen-03_title.jpg", "assets/media/ramen-04_closing.jpg", "assets/media/ramen-05_settlement.jpg"], repo: "https://github.com/TwincleStakey/Team_ramen", videoUrl: "https://youtu.be/pF59wLZO8Vk",
     intro: "손님이 사투리나 군대 말투로 돌려 말하는 주문을 알아듣고 그대로 라멘을 만드는 게임입니다. 8인 팀에서 주문 해석 퍼즐 규칙과 정확도·정산 규칙을 맡았습니다.",
     summary: {
       goal: "속도가 아니라 '무엇을 주문했는지 이해하는 것'으로 승부하는 요리 게임",
@@ -28,6 +29,7 @@ window.GAMES = [
     } },
   { id: "horror", title: "야근", sub: "오피스 탈출 호러", genre: "1인칭 호러", year: "2026.08 ~ 09", role: "1인 제작", tier: "main", group: "major", playUrl: "",
     docUrl: "docs/horror.html", revUrl: "docs/horror-rev.html",
+    image: "assets/media/horror.jpg", thumb: "assets/media/horror-thumb.jpg", video: "assets/media/horror.mp4", shots: ["assets/media/horror-02_title.jpg", "assets/media/horror-03_intro.jpg", "assets/media/horror-04_blackout.jpg", "assets/media/horror-05_chase.jpg"],
     intro: "야근 중 정전된 사무실에서 손전등 하나로 전기를 복구하고, 나타난 괴물을 피해 비상구로 탈출하는 10분 분량의 1인칭 공포 게임입니다.",
     summary: {
       goal: "누구나 아는 사무실 공간에서, 싸우지 않고 보고 도망치는 것만으로 만드는 공포",
@@ -38,6 +40,7 @@ window.GAMES = [
     } },
   { id: "platformer", title: "2D 플랫포머", sub: "픽셀 액션 플랫포머", genre: "2D 액션", year: "2026.06 ~ 07", role: "1인 제작", tier: "main", group: "major", playUrl: "",
     docUrl: "docs/platformer.html", revUrl: "docs/platformer-rev.html",
+    image: "assets/media/platformer.jpg", thumb: "assets/media/platformer-thumb.jpg", video: "assets/media/platformer.mp4", shots: ["assets/media/platformer-02_title.jpg", "assets/media/platformer-03_stage1.jpg", "assets/media/platformer-04_stage2.jpg", "assets/media/platformer-05_boss.jpg"],
     intro: "3연속 공격과 대시로 숲을 돌파해 드래곤을 쓰러뜨리는 액션 플랫포머입니다. Unity 템플릿의 점프 게임에 근접 전투, 적 AI, 보스전을 더했습니다.",
     summary: {
       goal: "전투 중에도 속도가 죽지 않는 액션",
@@ -48,6 +51,7 @@ window.GAMES = [
     } },
   { id: "lastplatform", title: "LAST PLATFORM", sub: "소셜 스텔스 파티게임", genre: "온라인 파티", year: "2026.08 ~ 진행 중", role: "1인 제작", tier: "main", group: "major", playUrl: "",
     docUrl: "docs/lastplatform.html", revUrl: "docs/lastplatform-rev.html",
+    image: "assets/media/lastplatform.jpg", thumb: "assets/media/lastplatform-thumb.jpg", video: "assets/media/lastplatform.mp4", shots: ["assets/media/lastplatform-02_concourse.jpg", "assets/media/lastplatform-03_tag.jpg", "assets/media/lastplatform-04_takedown.jpg", "assets/media/lastplatform-05_crowd.jpg"],
     intro: "지하철 대합실의 NPC 무리에 섞여, 누가 사람인지 알아내 킥 한 방으로 탈락시키는 2~10인 온라인 파티게임입니다. 개발 중인 프로젝트입니다.",
     summary: {
       goal: "의심 수치 없이 플레이어의 눈만으로 사람과 NPC를 가려내는 게임",

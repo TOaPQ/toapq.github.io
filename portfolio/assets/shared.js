@@ -34,3 +34,5 @@ const contactRows = () => [
   P.github ? ["GitHub", `<a href="${P.github}" target="_blank" rel="noopener">${P.github.replace("https://", "")}</a>`] : null,
   P.resume ? ["이력서", `<a href="${P.resume}" target="_blank" rel="noopener">이력서 보기</a>`] : null
 ].filter(Boolean);
+const galleryHtml = g => g.shots && g.shots.length
+  ? `<div class="gallery">${g.shots.map(s => `<a href="${s}" target="_blank" rel="noopener"><img src="${s}" alt="${g.title} 장면" loading="lazy"></a>`).join("")}</div>` : "";

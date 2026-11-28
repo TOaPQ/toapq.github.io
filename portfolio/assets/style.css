@@ -162,3 +162,8 @@ footer .wrap{display:flex;justify-content:space-between}
 .proj .fix b{display:inline-block;margin-right:10px;font-family:var(--mono);font-size:.75rem;font-weight:500;color:var(--gold);border:1px solid var(--gold);padding:1px 7px;vertical-align:2px}
 .proj .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .case-head .actions{display:flex;flex-wrap:wrap;gap:10px}
+
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.gallery img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line)}
+.gallery a:hover img{border-color:var(--gold)}
+@media(max-width:720px){.gallery{grid-template-columns:repeat(2,1fr)}}

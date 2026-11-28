@@ -14,6 +14,7 @@ document.getElementById("head").innerHTML = `
 document.getElementById("media").innerHTML = g.video
   ? `<video class="media" controls preload="none" playsinline poster="${g.image}" src="${g.video}"></video>`
   : g.image ? `<img class="media" src="${g.image}" alt="${g.title} 화면">` : "";
+document.getElementById("media").innerHTML += galleryHtml(g);
 
 document.getElementById("one").innerHTML = `<div class="col-title"><h2>한 장 요약</h2></div>${oneHtml(g.summary)}`;
 document.getElementById("paper-wrap").innerHTML = `<div class="col-title"><h2>상세 기획서</h2></div>${paperHtml(g)}`;
