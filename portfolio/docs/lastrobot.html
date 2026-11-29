@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAST ROBOT 게임 기획서</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>:root{--bg:#1f1f23;--line:#33333a;--soft:#2a2a30;--text:#e9e6df;--sub:#a8a49b;--gold:#cfa24a}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;padding:40px 44px 80px;color:var(--text);font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:15.5px;line-height:1.75;word-break:keep-all;-webkit-font-smoothing:antialiased}
+main{max-width:860px;margin:0 auto}
+h1{font-size:1.7rem;line-height:1.3;letter-spacing:-.02em;margin:0 0 14px}
+h1+p{color:var(--sub);margin:0 0 8px}
+h2{font-size:1.2rem;margin:52px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--text)}
+h3{font-size:1.02rem;margin:32px 0 10px;color:var(--gold)}
+p{margin:10px 0}
+ul,ol{padding-left:1.3em;margin:8px 0}
+li{margin:4px 0}
+li>ul,li>ol{margin:4px 0}
+strong{font-weight:650}
+code{font-family:"IBM Plex Mono","D2Coding",Consolas,monospace;font-size:.86em;background:var(--soft);padding:1px 5px}
+a{color:var(--gold)}
+.tw{overflow-x:auto;margin:14px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;line-height:1.55}
+th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}
+th{color:var(--sub);font-weight:600;border-bottom:1px solid var(--sub);white-space:nowrap}
+td:first-child{white-space:nowrap}
+tr:last-child td{border-bottom:1px solid var(--line)}
+@media (max-width:640px){body{padding:24px 18px 56px;font-size:15px}td:first-child{white-space:normal}}
+@media print{html,body{background:#fff;color:#111}:root{--text:#111;--sub:#555;--line:#ccc;--soft:#eee;--gold:#8a6414}}
+</style></head><body><main>
+<h1>LAST ROBOT 게임 기획서</h1>
+<p>침수된 마을에서 32명이 싸워 마지막 한 명이 남는 1인칭 배틀로얄 FPS의 기획서다. 지금은 플레이어 1명과 AI 31명의 솔로 경기를 우선한다. 수치는 모두 프로젝트의 코드와 데이터에서 확인한 값이다.</p>
+<h2>0. 문서 정보</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게임명</td>
+<td>LAST ROBOT</td>
+</tr>
+<tr>
+<td>장르 / 플랫폼</td>
+<td>1인칭 배틀로얄 FPS / PC 웹 우선, 키보드·마우스</td>
+</tr>
+<tr>
+<td>엔진 / 개발 기간</td>
+<td>Unity 6 (6000.3.19f1, URP, Netcode for Entities) / 2026.08 ~ 진행 중</td>
+</tr>
+<tr>
+<td>팀 구성과 역할</td>
+<td>1인 제작. 기획, 구현, AI 개발 도구 활용</td>
+</tr>
+<tr>
+<td>상태</td>
+<td>솔로 경기 실행 확인. 이용자 플레이테스트 전</td>
+</tr>
+<tr>
+<td>문서 버전</td>
+<td>v1.0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>개정 이력</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>버전</th>
+<th>날짜</th>
+<th>변경 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.0</td>
+<td>2026-11-29</td>
+<td>개발 기록과 코드 값을 표준 양식으로 정리</td>
+</tr>
+</tbody>
+</table></div>
+<h2>1. 게임 개요</h2>
+<ul>
+<li><strong>한 줄 소개</strong>: 물에 잠긴 마을에서 줄어드는 안전 구역을 따라 움직이며, 싸울지 피할지 고르는 32인 로봇 배틀로얄.</li>
+<li><strong>타깃 플레이어</strong>: 한 판 5분 안팎의 짧은 FPS를 웹에서 바로 즐기고 싶은 플레이어.</li>
+<li><strong>핵심 특징</strong><ol>
+<li>파밍이 없다. 모두 같은 소총으로 시작해 교전, 엄폐, 이동, 자기장 판단만으로 승부한다.</li>
+<li>처치하면 탄약을 바로 받고, 쓰러진 적 자리에 회복 보급이 떨어진다. 보상을 얻으려면 노출을 감수해야 한다.</li>
+<li>물이 깊을수록 느려지고 오래 있으면 익사한다. 침수 지형이 동선을 만든다.</li>
+</ol>
+</li>
+<li><strong>승리 / 패배</strong>: 마지막 생존자가 승리. 사망하면 등수와 함께 관전으로 넘어간다.</li>
+</ul>
+<h2>2. 핵심 재미와 게임 루프</h2>
+<p><strong>코어 루프</strong>: 5초 준비 → 탐색·교전·이동 → 보급 선택 → 생존 또는 사망 → 결과·관전 → 다음 경기</p>
+<p><strong>기획 의도</strong></p>
+<ol>
+<li>총 실력만이 아니라 위치 판단으로 이긴다. 다음 안전 구역을 보고 먼저 움직일지, 가까운 적과 싸울지 고르게 한다.</li>
+<li>보상은 위험과 붙어 있다. 회복 보급은 적이 쓰러진 자리, 곧 교전이 있던 곳에 떨어진다.</li>
+<li>정보는 가리지 않는다. 조준점, 체력, 탄약, 위협은 장식이나 안내 문구에 가려지지 않게 한다.</li>
+</ol>
+<p><strong>선택과 대가</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>선택</th>
+<th>얻는 것</th>
+<th>대가</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>교전</td>
+<td>적 제거, 탄약 보상, 회복 보급</td>
+<td>위치 노출, 피해, 장전 시간</td>
+</tr>
+<tr>
+<td>엄폐·우회</td>
+<td>생존과 재정비</td>
+<td>이동 시간, 좋은 자리를 포기</td>
+</tr>
+<tr>
+<td>먼저 안전 구역으로</td>
+<td>다음 교전의 유리한 위치</td>
+<td>이동 중 노출</td>
+</tr>
+<tr>
+<td>회복 보급 접근</td>
+<td>체력 전부 회복</td>
+<td>교전 장소로 다시 들어감</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>조작</strong>: WASD 이동, Shift 달리기, Space 점프, 마우스 조준, 왼쪽 클릭 사격, 오른쪽 클릭 조준, R 장전, ESC 설정</p>
+<h2>3. 시스템 기획</h2>
+<h3>3-1. 경기 진행</h3>
+<ol>
+<li><strong>기획 의도</strong>: 한 판을 짧고 끝이 분명하게 만든다.</li>
+<li><strong>규칙</strong><ul>
+<li>3-1-1. 최대 32명. 솔로는 플레이어 1명과 AI 31명이 바로 시작한다.</li>
+<li>3-1-2. 시작 전 5초 동안 카운트를 크게 보여 주며 이동과 사격을 잠근다.</li>
+<li>3-1-3. 솔로에서 AI는 시작 후 10초 동안 공격하지 않는다. 플레이어 주변 75m 안에는 AI를 배치하지 않고, AI끼리는 38m 이상 떨어뜨린다.</li>
+<li>3-1-4. 마지막 한 명이 남으면 결과 화면을 8초 보여 주고 다음 경기로 넘어간다.</li>
+<li>3-1-5. 사망하면 등수와 관전 대상을 보여 준다. 기본 관전 대상은 나를 쓰러뜨린 상대다.</li>
+</ul>
+</li>
+</ol>
+<h3>3-2. 전투</h3>
+<ol>
+<li><strong>기획 의도</strong>: 첫 명중을 낸 쪽이 유리하되, 한 번에 끝나지 않아 엄폐로 되돌릴 여지를 남긴다.</li>
+<li><strong>규칙</strong><ul>
+<li>3-2-1. 체력은 100이다. 소총은 히트스캔, 사거리 100m, 한 발 피해 10, 초당 10발이다.</li>
+<li>3-2-2. 탄창은 30발이고 장전은 2초다.</li>
+<li>3-2-3. 모두 명중하면 1초(10발)에 쓰러진다. 한 탄창으로 최대 3명을 쓰러뜨릴 수 있다(계산값).</li>
+<li>3-2-4. 명중과 처치는 서버가 판정하고, 명중 표시와 처치 표시를 따로 보여 준다.</li>
+</ul>
+</li>
+</ol>
+<h3>3-3. 보상</h3>
+<ol>
+<li><strong>기획 의도</strong>: 싸움에 이긴 쪽에 다음 싸움을 이어 갈 힘을 주되, 체력은 거저 주지 않는다.</li>
+<li><strong>규칙</strong><ul>
+<li>3-3-1. 처치하면 기세가 1 오른다(최대 5). 탄창에 탄약 4 + 기세만큼 바로 채운다(30발 상한).</li>
+<li>3-3-2. 처치 자체로는 체력이 회복되지 않는다.</li>
+<li>3-3-3. 쓰러진 자리에 회복 보급이 떨어져 30초 동안 남는다. 반경 1.8m 안에 들어가면 체력이 최대로 회복된다.</li>
+<li>3-3-4. 체력이 가득 찬 사람은 보급을 줍지 않는다. 다음 사람을 위해 남는다.</li>
+</ul>
+</li>
+</ol>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>기세</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>처치당 탄약</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+<td>8</td>
+<td>9</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3-4. 자기장</h3>
+<ol>
+<li><strong>기획 의도</strong>: 움직일 이유를 정해진 시간에 준다. 다음 구역을 미리 보여 줘 '언제 움직일지'를 판단하게 한다.</li>
+<li><strong>규칙</strong><ul>
+<li>3-4-1. 맵은 500×500m다. 첫 안전 구역은 반경 355m로 맵 전체를 덮는다.</li>
+<li>3-4-2. 8단계로 줄어든다. 단계마다 대기 뒤 축소한다. 다음 구역은 현재 구역 안에서 무작위로 정한다.</li>
+<li>3-4-3. 구역 밖에서는 초당 12의 피해를 받는다. 체력이 가득 차 있어도 약 8.3초면 쓰러진다.</li>
+<li>3-4-4. 현재 구역은 노란색, 다음 구역은 청록색이다. 색만이 아니라 범례와 상태 문구로도 구분한다.</li>
+</ul>
+</li>
+</ol>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>목표 반경(m)</td>
+<td>235</td>
+<td>165</td>
+<td>105</td>
+<td>55</td>
+<td>30</td>
+<td>12</td>
+<td>3</td>
+<td>0</td>
+</tr>
+<tr>
+<td>대기(초)</td>
+<td>45</td>
+<td>35</td>
+<td>30</td>
+<td>25</td>
+<td>18</td>
+<td>14</td>
+<td>10</td>
+<td>5</td>
+</tr>
+<tr>
+<td>축소(초)</td>
+<td>30</td>
+<td>25</td>
+<td>25</td>
+<td>20</td>
+<td>18</td>
+<td>16</td>
+<td>12</td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>대기와 축소를 합치면 336초다. 마지막 단계에서 구역이 0이 되므로 한 경기는 길어도 약 5분 45초에 끝난다(계산값).</li>
+</ul>
+<h3>3-5. 침수 지형</h3>
+<ul>
+<li>물 깊이 0.35m부터 느려지고, 0.65m부터 점프할 수 없다.</li>
+<li>1.35m 이상의 깊은 물에서는 속도가 42%로 떨어지고, 4초 넘게 머물면 익사한다.</li>
+<li><strong>기획 의도</strong>: 다리와 마른 길이 중요한 길목이 된다. 자기장이 물 건너편으로 잡히면 미리 돌아갈 길을 찾아야 한다.</li>
+</ul>
+<h3>3-6. 솔로 AI</h3>
+<ol>
+<li><strong>기획 의도</strong>: 사람처럼 실수하고 사람처럼 숨는 상대. 기계처럼 정확한 조준과 순간 방향 전환을 막는다.</li>
+<li><strong>규칙</strong><ul>
+<li>3-6-1. 엄폐 행동은 접근 → 대기·장전 → 엿보기 위치로 이동 → 노출 사격 → 복귀의 단계로 움직인다.</li>
+<li>3-6-2. 체력이나 탄약이 낮을 때, 피격 직후, 오래 노출됐을 때 엄폐를 찾는다. 다음 안전 구역으로의 이동이 교전보다 우선이다.</li>
+<li>3-6-3. 적의 위치는 인지할 때만 갱신한다. 소리는 대략의 위치, 시야는 마지막으로 본 위치로 기억한다.</li>
+<li>3-6-4. 조준 회전은 초당 110~175도, 가속 초당 500~800도로 제한한다. 이동 의도는 0.35~0.55초 유지하고, 반대 방향 전환 전에 0.16초 멈춘다.</li>
+</ul>
+</li>
+<li><strong>참고</strong>: Valve의 Left 4 Dead AI 발표(제한된 감각과 반응), F.E.A.R. GDC 발표(엄폐와 측면 이동, 상황에 따른 재계획).</li>
+</ol>
+<h2>4. 콘텐츠</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>이름</th>
+<th>분류</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M01</td>
+<td>침수 마을</td>
+<td>맵</td>
+<td>500×500m. Flooded Grounds 환경 에셋 기반</td>
+</tr>
+<tr>
+<td>C01</td>
+<td>메카 슈트 소총수</td>
+<td>캐릭터</td>
+<td>플레이어와 AI 공통 외형</td>
+</tr>
+<tr>
+<td>W01</td>
+<td>돌격소총</td>
+<td>무기</td>
+<td>유일한 무기</td>
+</tr>
+<tr>
+<td>G01</td>
+<td>솔로</td>
+<td>모드</td>
+<td>플레이어 1 + AI 31</td>
+</tr>
+</tbody>
+</table></div>
+<h2>5. 데이터와 밸런스</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>대상</th>
+<th>항목</th>
+<th>값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>플레이어</td>
+<td>체력</td>
+<td>100</td>
+</tr>
+<tr>
+<td>소총</td>
+<td>피해 / 연사 / 사거리</td>
+<td>10 / 초당 10발 / 100m</td>
+</tr>
+<tr>
+<td>소총</td>
+<td>탄창 / 장전</td>
+<td>30발 / 2초</td>
+</tr>
+<tr>
+<td>보상</td>
+<td>처치 탄약</td>
+<td>4 + 기세(1~5)</td>
+</tr>
+<tr>
+<td>보상</td>
+<td>회복 보급 유지 / 회수 반경</td>
+<td>30초 / 1.8m</td>
+</tr>
+<tr>
+<td>자기장</td>
+<td>시작 반경 / 단계 / 구역 밖 피해</td>
+<td>355m / 8 / 초당 12</td>
+</tr>
+<tr>
+<td>경기</td>
+<td>준비 / AI 공격 유예 / 결과 화면</td>
+<td>5초 / 10초 / 8초</td>
+</tr>
+<tr>
+<td>물</td>
+<td>감속 시작 / 점프 불가 / 깊은 물</td>
+<td>0.35m / 0.65m / 1.35m(속도 42%, 4초 뒤 익사)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>밸런스 의도</strong>: 한 번의 교전은 1~2초에 끝나고, 처치 보상 탄약(5~9발)이 다음 교전의 첫 1초를 보장한다. 체력 회복은 보급으로만 받게 해, 연속 교전의 승자도 이동 판단을 해야 하게 했다.</li>
+</ul>
+<h2>6. UI / UX</h2>
+<ul>
+<li><strong>HUD</strong>: 체력, 탄약, 조준점, 미니맵, 자기장 단계와 남은 시간, 구역 밖 경고, 기세</li>
+<li><strong>전체 지도</strong>: 현재 구역과 다음 구역, 범례</li>
+<li><strong>사망 화면</strong>: 등수, 관전 대상. 화면 가운데를 가리는 사망 문구는 넣지 않는다.</li>
+<li><strong>설정</strong>: 감도, 음량, 그래픽, 피격 효과 강도, 총구 화염 끄기, 기본값 복원. 조작 안내는 설정 안에 접어 둔다.</li>
+</ul>
+<h2>7. 아트와 사운드</h2>
+<ul>
+<li>플레이어와 AI 모두 같은 메카 슈트 외형이다. 원본 모델의 비율을 그대로 쓰고, 기존 소총 애니메이션을 원본 뼈대에 옮겨 연결했다.</li>
+<li>동작은 Mixamo Pro Rifle Pack 등에서 16종을 골라 1인칭과 3인칭용으로 따로 맞췄다.</li>
+</ul>
+<h2>8. 기술 구현</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>영역</th>
+<th>구현</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>네트워크</td>
+<td>Netcode for Entities. 서버가 명중, 처치, 자기장, 보급을 판정</td>
+</tr>
+<tr>
+<td>경기</td>
+<td><code>ServerGameSystem</code>: 시작, 스폰 배치, 자기장 8단계, 보급, 결과</td>
+</tr>
+<tr>
+<td>전투</td>
+<td><code>ServerPlayerMovementSystem</code>: 히트스캔 판정, 처치 보상, 기세</td>
+</tr>
+<tr>
+<td>AI</td>
+<td><code>SoloBotInputSystem</code>, <code>SoloBotCoverTactics</code>: 사람과 같은 입력 경로로 조작, 엄폐 탐색</td>
+</tr>
+<tr>
+<td>HUD</td>
+<td><code>InGameHUD</code>, <code>RespawnScreen</code>: 자기장 표시, 관전, 설정</td>
+</tr>
+<tr>
+<td>검증</td>
+<td>에디터 자동 검사 도구로 AI 60초 관찰, 애니메이션 포즈 검사</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>AI가 사람과 같은 입력을 서버로 보내므로, 플레이어와 AI의 이동·사격 규칙이 같다.</li>
+</ul>
+<h2>9. 회고</h2>
+<ul>
+<li><strong>잘된 점</strong>: AI 31명을 60초 관찰한 검사에서 엄폐 계획 141회, 엿보기 36회가 나왔고, 시야 없이 쏘거나 조준 속도 제한을 넘긴 경우는 0회였다. 단계마다 '구현됨'과 '실제 플레이에서 확인됨'을 나눠 기록했다.</li>
+<li><strong>아쉬운 점</strong>: 핵심 가설인 '위치 판단이 재미있는가'는 아직 사람의 플레이로 확인하지 못했다. 첫 교전 시점과 경기 길이도 측정 전이다. 보완 기획서에서 다룬다.</li>
+</ul>
+</main></body></html>

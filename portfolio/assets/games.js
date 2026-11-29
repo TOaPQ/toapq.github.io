@@ -60,6 +60,17 @@ window.GAMES = [
       rules: ["킥은 한 명만 맞히고 쿨타임 3초", "50초마다 한 구역의 NPC 행동이 바뀜", "힌트는 반경 5m의 원, 따라 움직이지 않음", "술래 모드: 4분, 과제 수 max(3, 도망자 × 2)"],
       revise: "NPC를 마구 차는 것이 이득인 구멍과 마지막 두 명의 교착을 규칙으로 막고, 핵심 가설을 검증할 플레이테스트 기준을 세웠다"
     } },
+  { id: "lastrobot", title: "LAST ROBOT", sub: "침수 마을 배틀로얄 FPS", genre: "1인칭 슈터 · 배틀로얄", year: "2026.08 ~ 진행 중", role: "1인 제작", tier: "main", group: "major", playUrl: "",
+    docUrl: "docs/lastrobot.html", revUrl: "docs/lastrobot-rev.html",
+    image: "assets/media/lastrobot.jpg", thumb: "assets/media/lastrobot-thumb.jpg", shots: ["assets/media/lastrobot-02_firing.jpg", "assets/media/lastrobot-03_flooded.jpg", "assets/media/lastrobot-04_mech.jpg", "assets/media/lastrobot-05_run.jpg"],
+    intro: "물에 잠긴 마을에서 32명이 싸워 마지막 한 명이 남는 1인칭 배틀로얄입니다. 파밍 없이 같은 소총으로 시작해, 줄어드는 안전 구역을 보며 싸울지 피할지 고릅니다. 솔로에서는 사람처럼 엄폐하고 엿보는 AI 31명과 겨룹니다.",
+    summary: {
+      goal: "총 실력만이 아니라 위치 판단으로 이기는, 웹에서 바로 하는 5분짜리 배틀로얄",
+      fun: "다음 안전 구역을 보고 먼저 움직일지, 가까운 적과 싸워 보상을 챙길지 고른다",
+      flow: ["5초 준비 후 침수 마을에 흩어져 시작", "탐색과 교전. 처치하면 탄약을 바로 받음", "쓰러진 적 자리의 회복 보급을 노릴지 판단", "8단계로 줄어드는 자기장 속 마지막 1인이 승리"],
+      rules: ["체력 100, 소총 피해 10 · 초당 10발 · 탄창 30", "처치 탄약 = 4 + 기세(최대 5)", "회복 보급은 30초 유지, 다가가면 체력 전부 회복", "구역 밖 초당 12 피해, 8단계 합계 336초", "깊은 물은 속도 42%, 4초 뒤 익사"],
+      revise: "검증하지 못한 가설을 플레이테스트 기준으로 바꾸고, 벽 너머 보급 회수와 초반 1분의 공백을 측정 뒤 고치는 순서로 정리했다"
+    } },
   { id: "mathhighlow", title: "MathHighLow", sub: "수식 카드 하이로우", genre: "카드 · 베팅", year: "2026.07", role: "1인 제작", tier: "index", group: "etc" },
   { id: "topdown", title: "TopDown2DGame", sub: "탑다운 웨이브 슈터", genre: "2D 슈터", year: "2026", role: "1인 제작", tier: "index", group: "etc", repo: "https://github.com/TOaPQ/TopDown2DGame" },
   { id: "spriteflight", title: "2D Sprite Flight", sub: "우주선 회피 생존", genre: "아케이드", year: "2026.07", role: "1인 제작", tier: "index", group: "etc" },

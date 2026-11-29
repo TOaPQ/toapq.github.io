@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAST ROBOT 보완 기획서</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>:root{--bg:#1f1f23;--line:#33333a;--soft:#2a2a30;--text:#e9e6df;--sub:#a8a49b;--gold:#cfa24a}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;padding:40px 44px 80px;color:var(--text);font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:15.5px;line-height:1.75;word-break:keep-all;-webkit-font-smoothing:antialiased}
+main{max-width:860px;margin:0 auto}
+h1{font-size:1.7rem;line-height:1.3;letter-spacing:-.02em;margin:0 0 14px}
+h1+p{color:var(--sub);margin:0 0 8px}
+h2{font-size:1.2rem;margin:52px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--text)}
+h3{font-size:1.02rem;margin:32px 0 10px;color:var(--gold)}
+p{margin:10px 0}
+ul,ol{padding-left:1.3em;margin:8px 0}
+li{margin:4px 0}
+li>ul,li>ol{margin:4px 0}
+strong{font-weight:650}
+code{font-family:"IBM Plex Mono","D2Coding",Consolas,monospace;font-size:.86em;background:var(--soft);padding:1px 5px}
+a{color:var(--gold)}
+.tw{overflow-x:auto;margin:14px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;line-height:1.55}
+th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}
+th{color:var(--sub);font-weight:600;border-bottom:1px solid var(--sub);white-space:nowrap}
+td:first-child{white-space:nowrap}
+tr:last-child td{border-bottom:1px solid var(--line)}
+@media (max-width:640px){body{padding:24px 18px 56px;font-size:15px}td:first-child{white-space:normal}}
+@media print{html,body{background:#fff;color:#111}:root{--text:#111;--sub:#555;--line:#ccc;--soft:#eee;--gold:#8a6414}}
+</style></head><body><main>
+<h1>LAST ROBOT 보완 기획서</h1>
+<p>기획서 v1.0과 개발 기록에서 '아직 확인하지 못한 것'으로 남은 항목을 정리하고, 검증 방법과 변경 설계를 정한 문서다. 사람의 플레이로 핵심 가설을 확인하는 것이 중심이다.</p>
+<h2>0. 문서 정보</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>대상</td>
+<td>LAST ROBOT 기획서 v1.0</td>
+</tr>
+<tr>
+<td>작성일</td>
+<td>2026-11-29</td>
+</tr>
+<tr>
+<td>상태</td>
+<td>설계 제안. 구현 전</td>
+</tr>
+</tbody>
+</table></div>
+<h2>1. 문제</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>문제</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>핵심 가설이 검증되지 않았다</td>
+<td>솔로 경기 실행과 AI 자동 관찰은 했지만, 사람이 플레이한 기록이 없다. 첫 교전 시점과 경기 길이도 측정 전이다</td>
+</tr>
+<tr>
+<td>2</td>
+<td>초반 1분 동안 움직일 이유가 약하다</td>
+<td>준비 5초, AI 공격 유예 10초, 1단계 대기 45초. 첫 구역(반경 355m)이 맵 전체를 덮는다</td>
+</tr>
+<tr>
+<td>3</td>
+<td>회복 보급을 벽 너머에서 주울 수 있다</td>
+<td>회수는 반경 1.8m 거리만 본다. 얇은 벽 반대편에서 회복될 수 있다</td>
+</tr>
+<tr>
+<td>4</td>
+<td>처음 하는 사람과 숙련자가 같은 AI를 만난다</td>
+<td>AI 조준 속도에 실력별 범위(초당 110~175도)가 있지만 플레이어가 고를 수 없다</td>
+</tr>
+<tr>
+<td>5</td>
+<td>목표 플랫폼에서 확인되지 않았다</td>
+<td>'PC 웹 우선'이지만 마지막 웹 빌드는 캐릭터·AI 변경 전이고, 데이터 파일만 약 300MB다</td>
+</tr>
+</tbody>
+</table></div>
+<h2>2. 변경 요약</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>항목</th>
+<th>기존</th>
+<th>변경</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LR-01</td>
+<td>플레이테스트</td>
+<td>없음</td>
+<td>가설 3개, 측정 항목, 통과 기준</td>
+</tr>
+<tr>
+<td>LR-02</td>
+<td>초반 동선</td>
+<td>1단계 대기 45초</td>
+<td>측정 결과에 따라 30초로 줄이는 조건 규칙</td>
+</tr>
+<tr>
+<td>LR-03</td>
+<td>회복 보급 회수</td>
+<td>거리 1.8m만 확인</td>
+<td>거리 + 시야 확인</td>
+</tr>
+<tr>
+<td>LR-04</td>
+<td>AI 난이도</td>
+<td>고정</td>
+<td>솔로 시작 전 3단계 선택</td>
+</tr>
+<tr>
+<td>LR-05</td>
+<td>웹 빌드 기준</td>
+<td>없음</td>
+<td>용량과 성능 통과 기준</td>
+</tr>
+</tbody>
+</table></div>
+<h2>3. 변경 상세</h2>
+<h3>LR-01. 플레이테스트 계획</h3>
+<p>구현보다 먼저 핵심 가설을 확인한다. 지금 빌드로 진행하고, 결과를 보고 LR-02 이후를 고친다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가설</th>
+<th>측정</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>다음 구역을 보고 미리 움직인다</td>
+<td>구역 밖 피해로 죽은 비율</td>
+<td>전체 사망의 15% 이하</td>
+</tr>
+<tr>
+<td>회복 보급이 위험한 선택이 된다</td>
+<td>보급에 다가간 뒤 10초 안에 죽은 비율</td>
+<td>10~40%. 너무 낮으면 공짜, 너무 높으면 아무도 안 간다</td>
+</tr>
+<tr>
+<td>한 판이 짧고 꽉 차 있다</td>
+<td>첫 교전 시점, 경기 길이</td>
+<td>첫 교전 60초 이내, 플레이어 생존 시간 중앙값 2분 이상</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>조건</strong>: FPS 경험자 3명, 처음 하는 사람 3명. 한 사람당 솔로 5판.</li>
+<li><strong>기록</strong>: 판마다 첫 교전 시각, 사망 원인(총, 자기장, 익사), 등수, 처치 수, 보급 접근 횟수. 끝난 뒤 "지금 어디로 가야 했는지 알았는가"를 묻는다.</li>
+<li>두 집단의 결과는 섞지 않는다. 처음 하는 사람이 자기장으로 많이 죽으면 표시 문제, 경험자도 그렇다면 규칙 문제로 본다.</li>
+</ul>
+<h3>LR-02. 초반 동선 조건 규칙</h3>
+<ul>
+<li>LR-01에서 첫 교전 시점의 중앙값이 60초를 넘으면 1단계 대기를 45초에서 30초로 줄인다.</li>
+<li>그래도 넘으면 시작 반경을 355m에서 300m로 줄인다. 맵 반 변(250m)보다 크게 유지해 시작 위치가 구역 밖에 놓이지 않게 한다.</li>
+<li><strong>이유</strong>: 32명이 500×500m에 흩어지면 평균 간격이 약 90m로 소총 사거리(100m)에 가깝다(계산값). 처음 1분이 탐색만으로 끝날 수 있다. 다만 추측만으로 줄이지 않고 측정 뒤에 한 단계씩 바꾼다.</li>
+</ul>
+<h3>LR-03. 회복 보급의 시야 확인</h3>
+<ul>
+<li>반경 1.8m 안에 있으면서, 플레이어 가슴 높이에서 보급까지 가리는 벽이 없을 때만 회수한다.</li>
+<li>다른 규칙(30초 유지, 체력이 가득 차면 줍지 않음, 최대 체력 회복)은 그대로다.</li>
+<li><strong>이유</strong>: 보급은 '노출을 감수하고 다가가는' 선택이어야 한다. 벽 너머 회수는 위험 없이 회복하는 길이 된다.</li>
+</ul>
+<h3>LR-04. 솔로 AI 난이도 선택</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>난이도</th>
+<th>조준 회전 상한</th>
+<th>반응 지연</th>
+<th>대상</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>쉬움</td>
+<td>초당 110도</td>
+<td>길게</td>
+<td>처음 하는 사람</td>
+</tr>
+<tr>
+<td>보통</td>
+<td>초당 140도</td>
+<td>기본</td>
+<td>기본값</td>
+</tr>
+<tr>
+<td>어려움</td>
+<td>초당 175도</td>
+<td>짧게</td>
+<td>FPS 경험자</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>지금 AI에 이미 있는 실력별 범위를 플레이어가 고르게 한다. 새 행동을 만들지 않는다.</li>
+<li>엄폐, 이동, 시야 규칙은 모든 난이도에서 같다. '사람처럼 보이는 AI'라는 원칙은 유지한다.</li>
+<li><strong>이유</strong>: 처음 온 사람이 첫 교전에서 바로 지면 자기장과 보급을 경험하기 전에 판이 끝난다. LR-01의 생존 시간 기준을 맞추는 수단이기도 하다.</li>
+</ul>
+<h3>LR-05. 웹 빌드 통과 기준</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>처음 내려받는 용량</td>
+<td>150MB 이하</td>
+</tr>
+<tr>
+<td>프레임</td>
+<td>보통 사양 PC 브라우저에서 AI 31명 경기 중 평균 30fps 이상</td>
+</tr>
+<tr>
+<td>서버 틱</td>
+<td>솔로 경기 중 틱 지연 경고 0회</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>용량은 맵 텍스처 해상도와 쓰지 않는 에셋 정리로 줄인다. 기준을 못 맞추면 웹 솔로의 AI 수를 31명에서 줄이는 것을 검토한다.</li>
+<li><strong>이유</strong>: 웹에서 바로 하는 짧은 판이 이 게임의 목표다. 로딩이 길면 한 판 5분의 장점이 사라진다.</li>
+</ul>
+<h2>4. 바뀐 뒤 수치 요약</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>대상</th>
+<th>항목</th>
+<th>기존</th>
+<th>변경</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>자기장</td>
+<td>1단계 대기</td>
+<td>45초</td>
+<td>측정 뒤 30초 (조건부)</td>
+</tr>
+<tr>
+<td>보급</td>
+<td>회수 조건</td>
+<td>거리 1.8m</td>
+<td>거리 1.8m + 시야</td>
+</tr>
+<tr>
+<td>AI</td>
+<td>난이도</td>
+<td>고정</td>
+<td>3단계 선택</td>
+</tr>
+<tr>
+<td>빌드</td>
+<td>웹 용량</td>
+<td>약 330MB</td>
+<td>150MB 이하 목표</td>
+</tr>
+</tbody>
+</table></div>
+<h2>5. 구현 순서</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>순서</th>
+<th>항목</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>LR-01</td>
+<td>지금 빌드로 할 수 있고, 나머지 변경의 근거가 된다</td>
+</tr>
+<tr>
+<td>2</td>
+<td>LR-03</td>
+<td>판정 한 줄. 테스트 결과와 상관없이 필요하다</td>
+</tr>
+<tr>
+<td>3</td>
+<td>LR-04, LR-02</td>
+<td>테스트에서 생존 시간과 첫 교전 시점을 본 뒤 정한다</td>
+</tr>
+<tr>
+<td>4</td>
+<td>LR-05</td>
+<td>공개 직전에 맞춘다</td>
+</tr>
+</tbody>
+</table></div>
+</main></body></html>
