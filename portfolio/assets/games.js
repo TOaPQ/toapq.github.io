@@ -16,10 +16,10 @@ window.GAMES = [
       rules: ["목표 금액 = 인원 × 10 (시작 금액 10)", "판 수는 최대 14판", "배당 = 1 ÷ 확률, 최대 3배", "출전 보상은 승리 1, 패배 0.5. 돈을 다 잃어도 다시 베팅할 수 있음", "나간 사람 자리는 AI가 소지금까지 이어받음"],
       revise: "시뮬레이션을 돌려보니 한 게임이 2시간을 넘어서, 판 수 제한과 목표 금액을 다시 정해 평균 20분으로 줄임"
     } },
-  { id: "crash", title: "CRASH", sub: "은행털이 멀티플레이", genre: "1인칭 하이스트 · 경쟁 액션", year: "2026.11 ~ 진행 중", role: "6인 팀 · 무기·전투·염력·경비·정산 규칙, 가시성·가이드 기획", tier: "main", group: "major", playUrl: "",
+  { id: "crash", title: "CRASH", sub: "은행털이 멀티플레이", genre: "1인칭 하이스트 · 경쟁 액션", year: "2026.11 ~ 진행 중", role: "6인 팀 프로젝트", tier: "main", group: "major", playUrl: "",
     docUrl: "docs/crash.html", revUrl: "docs/crash-rev.html",
     image: "assets/media/crash.jpg", thumb: "assets/media/crash-thumb.jpg", shots: ["assets/media/crash-02_loading.jpg", "assets/media/crash-03_weapon.jpg", "assets/media/crash-07_escape.jpg", "assets/media/crash-08_result.jpg"],
-    intro: "염력을 쓰는 외계인이 되어 밤의 은행을 털고, 남보다 비싼 물건을 챙겨 탈출하는 게임입니다. 6인 팀에서 무기와 전투, 염력, 조작, 경비 행동, 정산 규칙과 가시성, 가이드 기획을 맡았습니다.",
+    intro: "염력을 쓰는 외계인이 되어 밤의 은행을 털고, 남보다 비싼 물건을 챙겨 탈출하는 게임입니다. 6인 팀 프로젝트이고 지금 개발 중입니다.",
     summary: {
       goal: "한정된 인벤토리에 비싼 물건을 골라 담고, 남보다 많이 벌어서 탈출하는 게임",
       fun: "상대를 기절시켜 물건을 가로채고 마지막에 순위를 뒤집음",
