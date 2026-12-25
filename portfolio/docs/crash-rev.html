@@ -53,12 +53,13 @@ figure.flow img{border:0;border-radius:10px}
 </style></head><body><main>
 <h1>CRASH 보완 기획서</h1>
 <blockquote>
-<p>테스트 피드백과 빌드를 확인하고 무기 표시, 조작 안내, 무기 수치, 결과 화면을 고친 내용. 6인 팀 프로젝트</p>
+<p>테스트 피드백과 빌드를 확인하고 무기 표시, 조작 안내, 투척과 타격, 무기 수치를 고친 내용. 6인 팀 프로젝트</p>
 </blockquote>
-<figure><img src="../assets/media/crash-rev-02_badge.jpg" alt="무기, 도구, 금품 배지를 적용한 예시" width="1600" height="900" loading="lazy"><figcaption>무기, 도구, 금품 배지를 적용한 예시</figcaption></figure>
+<figure><img src="../assets/media/crash-rev-02_badge.jpg" alt="무기와 도구 배지를 적용한 예시" width="1508" height="848" loading="lazy"><figcaption>무기와 도구 배지를 적용한 예시</figcaption></figure>
 
 <h2>보완 요약</h2>
-<div class="tw"><table>
+<p>2026년 12월 24일 빌드에 들어간 내용만 적음.</p>
+<div class="tw"><table class="wide1">
 <thead>
 <tr>
 <th>문제</th>
@@ -70,7 +71,7 @@ figure.flow img{border:0;border-radius:10px}
 <tr>
 <td>무기를 봤어도 지나침</td>
 <td>테스트 피드백</td>
-<td>무기, 도구, 금품 배지 추가</td>
+<td>무기, 도구 배지 추가</td>
 </tr>
 <tr>
 <td>테두리와 물건 사이에 빈 공간이 생김</td>
@@ -85,7 +86,17 @@ figure.flow img{border:0;border-radius:10px}
 <tr>
 <td>무기를 쓰는 데 진입장벽이 높음</td>
 <td>팀 QA</td>
-<td>슬롯을 고르면 자동으로 듦</td>
+<td>칸을 고르면 자동으로 듦</td>
+</tr>
+<tr>
+<td>던진 무기가 어디로 가는지 모름</td>
+<td>팀 QA</td>
+<td>던지기 전에 떨어질 곳과 범위 표시</td>
+</tr>
+<tr>
+<td>때리는 사람 화면에 공격 동작이 안 보임</td>
+<td>팀 QA</td>
+<td>타격 무기 5종에 공격 동작 추가</td>
 </tr>
 <tr>
 <td>무기 수치와 종류 조정 필요</td>
@@ -93,9 +104,9 @@ figure.flow img{border:0;border-radius:10px}
 <td>피해와 공격 간격 조정, 타격 무기 3종 추가</td>
 </tr>
 <tr>
-<td>결과 화면 배경이 밋밋함</td>
-<td>빌드 확인</td>
-<td>왕좌가 있는 홀로 배경 새로 제작</td>
+<td>스태미나가 부족해서 경비를 못 따돌림</td>
+<td>테스트 피드백</td>
+<td>스태미나 회복량을 2배로 올림</td>
 </tr>
 </tbody>
 </table></div>
@@ -130,7 +141,7 @@ figure.flow img{border:0;border-radius:10px}
 <tr>
 <td>2</td>
 <td>테두리는 흰색으로 두고 위에 빨간 배지 추가</td>
-<td>6m 거리에서도 무기인 게 보임</td>
+<td>6m 떨어진 예시 화면에서도 무기인 게 보임</td>
 </tr>
 <tr>
 <td>3</td>
@@ -144,15 +155,15 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 <tr>
 <td>5</td>
-<td>도구 배지 색을 파란색으로 변경, 금품 배지 추가</td>
-<td>색만 봐도 세 종류가 구분됨</td>
+<td>도구 배지 색을 크림색에서 청록색으로 변경</td>
+<td>어두운 곳과 붉은 카펫 위에서도 잘 보이고, 금품 등급 색과 안 겹침</td>
 </tr>
 </tbody>
 </table></div>
-<figure><img src="../assets/media/crash-rev-01_badge4.jpg" alt="3번에서 만든 공격 유형별 배지" width="1659" height="343" loading="lazy"><figcaption>3번에서 만든 공격 유형별 배지</figcaption></figure>
+<figure><img src="../assets/media/crash-rev-01_badge4.jpg" alt="3번에서 만든 공격 유형별 배지 (지금은 안 씀)" width="1659" height="343" loading="lazy"><figcaption>3번에서 만든 공격 유형별 배지 (지금은 안 씀)</figcaption></figure>
 
 <h3>전과 후</h3>
-<div class="pair"><figure><img src="../assets/media/crash-09_outline.jpg" alt="배지 적용 전" width="1600" height="899" loading="lazy"><figcaption>배지 적용 전</figcaption></figure><figure><img src="../assets/media/crash-rev-02_badge.jpg" alt="배지 적용 예시" width="1600" height="900" loading="lazy"><figcaption>배지 적용 예시</figcaption></figure></div>
+<div class="pair"><figure><img src="../assets/media/crash-09_outline.jpg" alt="배지 적용 전" width="1600" height="899" loading="lazy"><figcaption>배지 적용 전</figcaption></figure><figure><img src="../assets/media/crash-rev-02_badge.jpg" alt="배지 적용 예시" width="1508" height="848" loading="lazy"><figcaption>배지 적용 예시</figcaption></figure></div>
 
 <div class="tw"><table>
 <thead>
@@ -171,15 +182,11 @@ figure.flow img{border:0;border-radius:10px}
 <tr>
 <td>도구</td>
 <td>흰색 테두리</td>
-<td>흰색 테두리 + 파란 망치 배지</td>
-</tr>
-<tr>
-<td>금품</td>
-<td>스캔하면 등급 색 오라</td>
-<td>등급 색 오라 + 노란 돈주머니 배지</td>
+<td>흰색 테두리 + 청록 망치 배지</td>
 </tr>
 </tbody>
 </table></div>
+<p>배지는 4.5m 안에 들어왔을 때 뜸.</p>
 <h3>예외 처리</h3>
 <div class="tw"><table>
 <thead>
@@ -195,7 +202,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 <tr>
 <td>카드키처럼 작은 물건</td>
-<td>멀리서 물건이 안 보여도 배지로 위치를 알 수 있음</td>
+<td>물건이 작아도 위에 뜬 배지로 위치를 알 수 있음</td>
 </tr>
 </tbody>
 </table></div>
@@ -277,7 +284,12 @@ figure.flow img{border:0;border-radius:10px}
 <tr>
 <td>표시 시간</td>
 <td>-</td>
-<td>20초. H 키로 끌 수 있음</td>
+<td>12초. H 키로 끌 수 있음</td>
+</tr>
+<tr>
+<td>한 번에 뜨는 수</td>
+<td>-</td>
+<td>최대 3장</td>
 </tr>
 <tr>
 <td>그림</td>
@@ -333,7 +345,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>4. 무기 수치</h2>
+<h2>4. 투척과 타격</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -342,7 +354,46 @@ figure.flow img{border:0;border-radius:10px}
 </thead>
 <tbody>
 <tr>
-<td>12월 1일 첫 수치와 지금 기획서 수치를 비교한 표. 피해 계산식 없이 무기마다 다른 특색으로 차이를 두는 기준은 그대로 유지함.</td>
+<td>무기를 쓰는 사람이 자기 공격이 어디로 가는지 화면에서 바로 알 수 있게 하는 보완.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>전</th>
+<th>후</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>투척</td>
+<td>던지기 전에 떨어질 곳을 알 수 없음</td>
+<td>던지기 전에 떨어질 곳과 범위가 보임</td>
+</tr>
+<tr>
+<td>타격</td>
+<td>때리는 사람 화면에 공격 동작이 안 보임</td>
+<td>망치, 도끼, 칼, 프라이팬, 주차미터기에 공격 동작을 넣음</td>
+</tr>
+<tr>
+<td>투척 무기에 직접 맞음</td>
+<td>피해와 상태이상만 받음</td>
+<td>염력으로 들고 있던 물건도 떨어뜨림</td>
+</tr>
+</tbody>
+</table></div>
+<h2>5. 무기 수치</h2>
+<div class="tw"><table class="desc">
+<thead>
+<tr>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12월 1일 첫 수치와 지금 빌드 수치를 비교한 표. 피해 계산식 없이 무기마다 다른 특색으로 차이를 두는 기준은 그대로 유지함.</td>
 </tr>
 </tbody>
 </table></div>
@@ -363,16 +414,16 @@ figure.flow img{border:0;border-radius:10px}
 <td>맞으면 바로 기절. 대신 다시 쏘기까지 2배 걸림</td>
 </tr>
 <tr>
-<td>큰 망치</td>
+<td>망치</td>
 <td>피해 50 / 1.8초</td>
 <td>피해 25~50 / 2초</td>
-<td>2번이면 기절하던 것이 2~4번으로 바뀜</td>
+<td>2번이면 기절하던 것이 2~4번으로 바뀜. 오래 모을수록 셈</td>
 </tr>
 <tr>
 <td>주차미터기</td>
 <td>피해 34 / 1.2초</td>
-<td>피해 20 / 1.25초</td>
-<td>3번이면 기절하던 것이 5번으로 바뀜. 아이템 뺏기 효과는 유지</td>
+<td>피해 20 / 1.2초</td>
+<td>3번이면 기절하던 것이 5번으로 바뀜. 물건 뺏기 효과는 유지</td>
 </tr>
 <tr>
 <td>빨간 가스통</td>
@@ -393,10 +444,10 @@ figure.flow img{border:0;border-radius:10px}
 <td>추가. 3번 맞으면 기절</td>
 </tr>
 <tr>
-<td>나이프</td>
+<td>칼</td>
 <td>-</td>
-<td>피해 20 / 1초</td>
-<td>추가. 공격 간격이 가장 짧음</td>
+<td>피해 20 / 0.3초</td>
+<td>추가. 공격 간격이 가장 짧음. 대신 맞은 사람은 0.75초 동안 다시 안 맞음</td>
 </tr>
 <tr>
 <td>프라이팬</td>
@@ -406,7 +457,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>5. 결과 화면</h2>
+<h2>6. 경비와 탈출</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -415,73 +466,48 @@ figure.flow img{border:0;border-radius:10px}
 </thead>
 <tbody>
 <tr>
-<td>우주 대도둑의 후계자를 뽑는 시험이라는 스토리에 맞춰, 배경을 은행 금고에서 왕좌가 있는 홀로 바꿈.</td>
+<td>테스트와 팀 QA에서 경비를 따돌리기 어렵고 길을 찾기 힘들다는 의견이 나와서 고친 규칙.</td>
 </tr>
 </tbody>
 </table></div>
-<div class="pair"><figure><img src="../assets/media/crash-08_result.jpg" alt="수정 전" width="1536" height="864" loading="lazy"><figcaption>수정 전</figcaption></figure><figure><img src="../assets/media/crash-rev-05_result.jpg" alt="수정 후 (게임 적용 전)" width="1536" height="864" loading="lazy"><figcaption>수정 후 (게임 적용 전)</figcaption></figure></div>
-
-<div class="tw"><table>
+<div class="tw"><table class="wide1">
 <thead>
 <tr>
-<th>항목</th>
+<th>나온 의견</th>
 <th>전</th>
 <th>후</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>배경</td>
-<td>은행 금고 벽</td>
-<td>우주가 보이는 왕좌 홀</td>
+<td>스태미나가 부족해서 경비를 못 따돌림</td>
+<td>1초에 25씩 회복. 20부터 다시 달림</td>
+<td>1초에 50씩 회복. 50부터 다시 달림</td>
 </tr>
 <tr>
-<td>1등</td>
-<td>나무 단상</td>
-<td>금색 단상과 조명</td>
+<td>풀려난 뒤 보호 시간이 짧음</td>
+<td>3초</td>
+<td>10초</td>
 </tr>
 <tr>
-<td>다른 순위</td>
-<td>회색 발판</td>
-<td>캐릭터 색에 맞춘 발판</td>
+<td>앉거나 손전등을 끄면 덜 들키면 좋겠음</td>
+<td>감지에 영향 없음</td>
+<td>앉거나 손전등을 끄면 덜 들킴</td>
 </tr>
 <tr>
-<td>가운데</td>
-<td>금고 벽</td>
-<td>왕좌와 레드 카펫</td>
-</tr>
-</tbody>
-</table></div>
-<h2>6. 빌드 검수</h2>
-<p>12월 24일 빌드를 처음부터 결과 화면까지 돌려 보고, 기획서와 다르게 동작하는 규칙을 정리함.</p>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>상황</th>
-<th>기획서</th>
-<th>빌드</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>제한시간 직전에 탈출을 시작함</td>
-<td>탈출 결과를 확인한 뒤 정산</td>
-<td>시간이 끝나면 탈출 실패로 처리됨</td>
+<td>2층 카드키가 하나뿐임</td>
+<td>1장</td>
+<td>3장</td>
 </tr>
 <tr>
-<td>둘 다 금품 없이 0원으로 동점</td>
-<td>탈출한 사람이 앞섬</td>
-<td>못 나간 사람이 위로 갈 수 있음</td>
+<td>탈출로 위치를 몰라서 못 나감</td>
+<td>위치 표시 없음</td>
+<td>탈출로가 열리면 위치 아이콘 표시</td>
 </tr>
 <tr>
-<td>금품을 처음 발견함</td>
-<td>도움말 카드 표시</td>
-<td>물건 정보창과 도움말 카드가 겹침</td>
-</tr>
-<tr>
-<td>빨간 가스통을 직접 맞힘</td>
-<td>직격 40, 폭발 60</td>
-<td>직접 맞히는 쪽이 피해가 더 작음. 기획 수치부터 다시 정해야 함</td>
+<td>가치 계산기를 찾기 어려움</td>
+<td>위치 표시 없음</td>
+<td>한 번 발견하면 위치 아이콘 표시</td>
 </tr>
 </tbody>
 </table></div>
@@ -499,7 +525,7 @@ figure.flow img{border:0;border-radius:10px}
 <tr>
 <td>공격 방식</td>
 <td>물건을 잡고 시선을 흔들어 때림. 맞추기 어렵고 멀미가 남</td>
-<td>우클릭으로 잡고 좌클릭으로 공격</td>
+<td>무기를 들고 좌클릭으로 공격</td>
 </tr>
 <tr>
 <td>공격 도구</td>
@@ -517,22 +543,65 @@ figure.flow img{border:0;border-radius:10px}
 <td>HP 100으로 깨어나고 1초 동안 무적</td>
 </tr>
 <tr>
-<td>경비에게 풀려난 뒤</td>
-<td>3초 동안 보호</td>
-<td>10초 동안 보호</td>
-</tr>
-<tr>
 <td>무게별 휘두르기 속도 차이</td>
 <td>제안 나옴</td>
 <td>반대가 많아 기존대로 유지</td>
 </tr>
 </tbody>
 </table></div>
-<h2>8. 남은 문제</h2>
+<h2>8. 빌드 검수</h2>
+<p>12월 24일 빌드를 처음부터 결과 화면까지 돌려 보고, 규칙대로 안 되는 부분을 정리함.</p>
 <div class="tw"><table>
 <thead>
 <tr>
-<th>피드백</th>
+<th>상황</th>
+<th>원래 규칙</th>
+<th>빌드</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>제한시간 직전에 탈출을 시작함</td>
+<td>탈출 결과를 확인한 뒤 정산</td>
+<td>시간이 끝나면 탈출 실패로 처리됨</td>
+</tr>
+<tr>
+<td>둘 다 0원으로 동점</td>
+<td>탈출한 사람이 앞섬</td>
+<td>못 나간 사람이 위로 갈 수 있음</td>
+</tr>
+<tr>
+<td>프라이팬으로 다른 사람을 때림</td>
+<td>맞은 사람이 밀려남</td>
+<td>방장이 아닌 사람은 체력만 깎이고 안 밀려남</td>
+</tr>
+<tr>
+<td>빨간 가스통을 직접 맞힘</td>
+<td>직접 맞히면 더 셈</td>
+<td>직접 맞으면 40, 옆에서 터지면 60. 수치부터 다시 정해야 함</td>
+</tr>
+<tr>
+<td>공격하면서 채팅을 엶</td>
+<td>공격이 멈춤</td>
+<td>소화기가 계속 나감</td>
+</tr>
+<tr>
+<td>금품을 처음 발견함</td>
+<td>도움말 카드 표시</td>
+<td>물건 정보창과 도움말 카드가 겹침</td>
+</tr>
+<tr>
+<td>상호작용 키를 바꿈</td>
+<td>안내도 바뀐 키로 표시</td>
+<td>계속 E로 표시됨</td>
+</tr>
+</tbody>
+</table></div>
+<h2>9. 남은 문제</h2>
+<div class="tw"><table class="wide1">
+<thead>
+<tr>
+<th>문제</th>
 <th>현재 상태</th>
 </tr>
 </thead>
@@ -542,12 +611,8 @@ figure.flow img{border:0;border-radius:10px}
 <td>구역별 색상, 표지판 추가를 검토했고 보류 중</td>
 </tr>
 <tr>
-<td>가치 계산기 위치를 찾기 어려움</td>
-<td>위치 아이콘과 빛을 추가하기로 함</td>
-</tr>
-<tr>
-<td>경비를 한번 만나면 따돌리기 어려움</td>
-<td>스태미나와 추격 수치 조정을 검토함</td>
+<td>칼, 도끼, 프라이팬은 경비에게 피해가 없음</td>
+<td>경비에게도 피해를 줄지 정해야 함</td>
 </tr>
 <tr>
 <td>무기 배지가 실제로 도움이 되는지</td>

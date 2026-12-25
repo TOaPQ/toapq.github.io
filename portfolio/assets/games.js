@@ -18,14 +18,14 @@ window.GAMES = [
     } },
   { id: "crash", title: "CRASH", sub: "은행털이 멀티플레이", genre: "1인칭 하이스트 · 경쟁 액션", year: "2026.11 ~ 진행 중", role: "6인 팀 프로젝트", tier: "main", group: "major", playUrl: "",
     docUrl: "docs/crash.html", revUrl: "docs/crash-rev.html",
-    image: "assets/media/crash.jpg", thumb: "assets/media/crash-thumb.jpg", shots: ["assets/media/crash-02_loading.jpg", "assets/media/crash-03_weapon.jpg", "assets/media/crash-07_escape.jpg", "assets/media/crash-08_result.jpg"],
+    image: "assets/media/crash.jpg", thumb: "assets/media/crash-thumb.jpg", shots: ["assets/media/crash-02_loading.jpg", "assets/media/crash-rev-02_badge.jpg", "assets/media/crash-07_escape.jpg", "assets/media/crash-08_result.jpg"],
     intro: "염력을 쓰는 외계인이 되어 밤의 은행을 털고, 남보다 비싼 물건을 챙겨 탈출하는 게임입니다. 6인 팀 프로젝트이고 지금 개발 중입니다.",
     summary: {
       goal: "한정된 인벤토리에 비싼 물건을 골라 담고, 남보다 많이 벌어서 탈출하는 게임",
       fun: "상대를 기절시켜 물건을 가로채고 마지막에 순위를 뒤집음",
       flow: ["경비와 CCTV를 피해 금품을 찾음", "스캐너와 가치 계산기로 가격을 확인하고 비싼 물건으로 교체", "무기로 상대를 기절시키고 떨어진 물건을 챙김", "봉쇄되지 않은 탈출로로 나가면 금액으로 순위 결정"],
-      rules: ["무기 31종 중 랜덤으로 14개 배치", "HP 0이면 10초 기절하고 가진 물건을 모두 떨어뜨림", "총무게 50kg부터 느려지고 150kg까지 들 수 있음", "탈출 성공 시 감정한 금품 100%, 감정 안 한 금품 65%로 정산", "탈출 실패 시 정산액이 절반이 되고 미션 보너스 없음"],
-      revise: "테스트에서 무기를 지나친다는 피드백이 나와서 무기, 도구, 금품 배지를 만들고 조작 도움말 카드를 추가함"
+      rules: ["한 라운드 18분. 무기 14종을 1개씩 배치", "HP 0이면 9초 기절하고 가진 물건을 모두 떨어뜨림", "총무게 50kg부터 느려지고 150kg까지 들 수 있음", "탈출 성공 시 감정한 금품 100%, 감정 안 한 금품 65%로 정산", "탈출 실패 시 정산액이 절반이 되고 미션 보너스 없음"],
+      revise: "테스트에서 무기를 지나친다는 피드백이 나와서 무기, 도구 배지를 만들고 조작 도움말 카드를 추가함"
     } },
   { id: "ramen", title: "나의 인생 라멘가게", sub: "주문 해석 요리 게임", genre: "퍼즐 · 시뮬레이션", year: "2026.09", role: "8인 팀 · 주문 해석 규칙, 정확도·정산 규칙", tier: "main", group: "major", playUrl: "",
     docUrl: "docs/ramen.html", revUrl: "docs/ramen-rev.html",
