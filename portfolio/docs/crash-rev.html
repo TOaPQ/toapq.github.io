@@ -58,7 +58,7 @@ figure.flow img{border:0;border-radius:10px}
 <figure><img src="../assets/media/crash-rev-02_badge.jpg" alt="무기와 도구 배지를 적용한 예시" width="1508" height="848" loading="lazy"><figcaption>무기와 도구 배지를 적용한 예시</figcaption></figure>
 
 <h2>보완 요약</h2>
-<p>지금 상태는 2026년 12월 24일 빌드 기준임. 1번부터 8번까지는 게임에 들어간 내용이고, 9번은 아직 안 들어간 내용임.</p>
+<p>지금 상태는 2026년 12월 24일 빌드 기준임. 게임에 들어간 내용만 적음.</p>
 <div class="tw"><table class="wide1">
 <thead>
 <tr>
@@ -663,74 +663,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>9. 적용 예정</h2>
-<div class="tw"><table class="desc">
-<thead>
-<tr>
-<th>설명</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>12월 24일 빌드를 검수하면서 찾은 문제. 개발자가 게임에 적용할 예정이고, 아직 빌드에는 안 들어감.</td>
-</tr>
-</tbody>
-</table></div>
-<div class="tw"><table class="wide1">
-<thead>
-<tr>
-<th>상황</th>
-<th>지금 빌드</th>
-<th>바꿀 내용</th>
-<th>바꾸는 이유</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>신고가 없던 라운드에서 제한시간 직전에 탈출을 시작함</td>
-<td>시간이 끝나면 바로 탈출 실패</td>
-<td>하던 탈출이 끝날 때까지 기다린 뒤 정산</td>
-<td>신고가 있던 라운드는 기다려 주는데 신고가 없으면 안 기다려 줌</td>
-</tr>
-<tr>
-<td>둘 다 0원으로 동점</td>
-<td>무기나 도구를 들고 탈출한 사람이 빈손으로 못 나간 사람보다 아래로 감</td>
-<td>금품이 없으면 탈출한 사람이 앞섬</td>
-<td>탈출한 사람이 오히려 손해를 봄</td>
-</tr>
-<tr>
-<td>프라이팬으로 다른 사람을 때림</td>
-<td>방장이 아닌 사람은 체력만 깎이고 안 밀려남</td>
-<td>누가 맞아도 밀려남</td>
-<td>밀어내는 게 특색인 무기인데 효과가 안 나옴</td>
-</tr>
-<tr>
-<td>빨간 가스통을 직접 맞힘</td>
-<td>직격 40만 들어감. 맞은 뒤 0.75초 보호 때문에 폭발 60이 막힘</td>
-<td>직접 맞혔을 때 피해를 다시 정함</td>
-<td>옆에서 터질 때보다 직접 맞혔을 때 피해가 더 작음</td>
-</tr>
-<tr>
-<td>소화기를 뿌리면서 채팅을 엶</td>
-<td>마우스를 떼도 계속 나감</td>
-<td>채팅을 열면 분사가 멈춤</td>
-<td>채팅하는 동안 멈출 수 없음</td>
-</tr>
-<tr>
-<td>금품을 처음 발견함</td>
-<td>물건 정보창과 도움말 카드가 겹침</td>
-<td>서로 안 겹치게 표시</td>
-<td>글자가 가려져서 읽기 어려움</td>
-</tr>
-<tr>
-<td>상호작용 키를 바꿈</td>
-<td>안내가 계속 E로 표시됨</td>
-<td>바뀐 키로 표시</td>
-<td>눌러야 하는 키와 안내가 다름</td>
-</tr>
-</tbody>
-</table></div>
-<h2>10. 남은 문제</h2>
+<h2>9. 남은 문제</h2>
 <div class="tw"><table class="wide1">
 <thead>
 <tr>
