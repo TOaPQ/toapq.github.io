@@ -16,8 +16,9 @@ document.getElementById("media").innerHTML = g.video
   : g.image ? `<img class="media" src="${g.image}" alt="${g.title} 화면">` : "";
 document.getElementById("media").innerHTML += galleryHtml(g);
 
-document.getElementById("one").innerHTML = `<div class="col-title"><h2>한 장 요약</h2></div>${oneHtml(g.summary)}`;
-document.getElementById("paper-wrap").innerHTML = `<div class="col-title"><h2>상세 기획서</h2></div>${paperHtml(g)}`;
+document.getElementById("one").innerHTML = `<div class="col-title"><h2>요약</h2></div><div class="sum">${oneHtml(g.summary)}</div>`;
+document.getElementById("paper-wrap").innerHTML = `<div class="col-title"><h2>기획서</h2></div>${paperHtml(g)}`;
+fitDoc();
 
 const prev = DOCS[(i - 1 + DOCS.length) % DOCS.length], next = DOCS[(i + 1) % DOCS.length];
 document.getElementById("pager").innerHTML =

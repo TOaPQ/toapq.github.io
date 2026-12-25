@@ -163,7 +163,20 @@ footer .wrap{display:flex;justify-content:space-between}
 .proj .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .case-head .actions{display:flex;flex-wrap:wrap;gap:10px}
 
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.gallery{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:12px;margin-top:12px}
 .gallery img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line)}
 .gallery a:hover img{border-color:var(--gold)}
 @media(max-width:720px){.gallery{grid-template-columns:repeat(2,1fr)}}
+
+/* 게임 상세: 요약을 위에, 기획서를 넓게 */
+.case{grid-template-columns:minmax(0,1fr);gap:64px}
+.one{position:static}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);grid-template-areas:"a1 b c" "a2 b c" "a3 b c";grid-template-rows:auto auto 1fr;gap:20px 40px}
+.sum .a1{grid-area:a1}.sum .a2{grid-area:a2}.sum .a3{grid-area:a3}.sum .b{grid-area:b}.sum .c{grid-area:c}
+.one .sum .item{padding:0;border:0;font-size:.97rem;line-height:1.7}
+.one .sum h3{color:var(--gold);margin-bottom:6px}
+.doctabs{position:sticky;top:0;z-index:2}
+#paper-wrap{scroll-margin-top:8px}
+@media(max-width:860px){.case{gap:48px}.sum{grid-template-columns:minmax(0,1fr);grid-template-areas:"a1" "a2" "b" "c" "a3";grid-template-rows:none;gap:18px}}
+@media(max-width:480px){.doctabs button{padding:12px 14px}.doctabs a{padding:0 10px;white-space:nowrap}}
+.hero p,.contact .big{text-wrap:balance}
