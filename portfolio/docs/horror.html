@@ -49,7 +49,7 @@ table.desc{background:var(--soft);border-left:3px solid var(--gold)}
 table.wide1 td:first-child{white-space:normal;width:34%}
 figure.flow{overflow-x:auto}
 figure.flow img{border:0;border-radius:10px}
-@media (max-width:640px){figure.flow img{min-width:680px;width:680px;max-width:none}td{min-width:84px}}
+@media (max-width:640px){figure.flow img{min-width:680px;width:680px;max-width:none}figure.fig img{min-width:560px;width:560px}td{min-width:84px}}
 </style></head><body><main>
 <h1>야근 게임 기획서</h1>
 <blockquote>
@@ -137,7 +137,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<div class="pair"><figure><img src="../assets/media/horror-03_intro.jpg" alt="게임 화면" width="1600" height="900" loading="lazy"></figure><figure><img src="../assets/media/horror-04_blackout.jpg" alt="게임 화면" width="1600" height="900" loading="lazy"></figure></div>
+<div class="pair"><figure><img src="../assets/media/horror-03_intro.jpg" alt="야근 시작" width="1600" height="900" loading="lazy"><figcaption>야근 시작</figcaption></figure><figure><img src="../assets/media/horror-04_blackout.jpg" alt="정전" width="1600" height="900" loading="lazy"><figcaption>정전</figcaption></figure></div>
 
 <h2>1. 목표 안내</h2>
 <div class="tw"><table class="desc">
@@ -149,6 +149,39 @@ figure.flow img{border:0;border-radius:10px}
 <tbody>
 <tr>
 <td>퀘스트 창을 띄우지 않고 주인공 혼잣말로 다음에 갈 곳을 알려주는 시스템. 화면에 창이 뜨면 사무실에 갇힌 느낌이 깨져서 대사로만 알려줌</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img src="../assets/media/num-horror.jpg" alt="번호를 붙인 게임 화면" width="1600" height="900" loading="lazy"></figure>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>화면</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>주인공 대사</td>
+<td>다음에 할 일을 한 줄로 알려줌</td>
+</tr>
+<tr>
+<td>2</td>
+<td>손전등</td>
+<td>비추는 곳만 보임</td>
+</tr>
+<tr>
+<td>3</td>
+<td>괴물</td>
+<td>천장에서 다리부터 내려옴</td>
+</tr>
+<tr>
+<td>4</td>
+<td>엘리베이터</td>
+<td>전원을 켠 뒤에 갈 곳</td>
 </tr>
 </tbody>
 </table></div>
@@ -239,7 +272,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<figure><img src="../assets/media/horror-06_flashlight.jpg" alt="손전등 획득" width="1600" height="900" loading="lazy"><figcaption>손전등 획득</figcaption></figure>
+<div class="pair"><figure><img src="../assets/media/horror-08_dark.jpg" alt="정전 직후" width="1600" height="900" loading="lazy"><figcaption>정전 직후</figcaption></figure><figure><img src="../assets/media/horror-06_flashlight.jpg" alt="손전등 획득" width="1600" height="900" loading="lazy"><figcaption>손전등 획득</figcaption></figure></div>
 
 <div class="tw"><table>
 <thead>
@@ -344,7 +377,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<figure><img src="../assets/media/horror-07_door.jpg" alt="문 열기 전" width="1600" height="900" loading="lazy"><figcaption>문 열기 전</figcaption></figure>
+<div class="pair"><figure><img src="../assets/media/horror-07_door.jpg" alt="문 열기 전" width="1600" height="900" loading="lazy"><figcaption>문 열기 전</figcaption></figure><figure><img src="../assets/media/horror-09_elevator.jpg" alt="괴물이 나오기 전 엘리베이터 앞" width="1600" height="900" loading="lazy"><figcaption>괴물이 나오기 전 엘리베이터 앞</figcaption></figure></div>
 
 <h3>재생 규칙</h3>
 <div class="tw"><table>
@@ -382,9 +415,11 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<figure><img src="../assets/media/horror-05_chase.jpg" alt="엘리베이터 앞 괴물 등장" width="1600" height="900" loading="lazy"><figcaption>엘리베이터 앞 괴물 등장</figcaption></figure>
+<div class="pair"><figure><img src="../assets/media/horror-10_drop.jpg" alt="천장에서 떨어짐" width="1600" height="900" loading="lazy"><figcaption>천장에서 떨어짐</figcaption></figure><figure><img src="../assets/media/horror-11_land.jpg" alt="착지하고 포효" width="1600" height="900" loading="lazy"><figcaption>착지하고 포효</figcaption></figure><figure><img src="../assets/media/horror-12_run.jpg" alt="추격" width="1600" height="900" loading="lazy"><figcaption>추격</figcaption></figure></div>
 
 <h3>처리 순서</h3>
+<figure class="flow fig"><img src="../assets/media/fig-horror-chase.png" alt="추격이 시작될 때까지" width="1720" height="284" loading="lazy"><figcaption>추격이 시작될 때까지</figcaption></figure>
+
 <div class="tw"><table>
 <thead>
 <tr>
@@ -461,6 +496,8 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
+<div class="pair"><figure><img src="../assets/media/horror-16_office.jpg" alt="사무실 (잘 보이게 밝게 함)" width="1600" height="900" loading="lazy"><figcaption>사무실 (잘 보이게 밝게 함)</figcaption></figure><figure><img src="../assets/media/horror-13_hall.jpg" alt="복도" width="1600" height="900" loading="lazy"><figcaption>복도</figcaption></figure><figure><img src="../assets/media/horror-09_elevator.jpg" alt="엘리베이터 앞" width="1600" height="900" loading="lazy"><figcaption>엘리베이터 앞</figcaption></figure></div>
+
 <div class="tw"><table>
 <thead>
 <tr>
@@ -504,6 +541,8 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <p>괴물은 저해상도 PSX 느낌으로, 사무실은 현실적인 소품으로 만듦. 익숙한 공간에 혼자만 어색하게 생긴 게 있어서 더 이상해 보이게 함.</p>
 <h2>6. 만들고 나서 찾은 문제</h2>
+<figure><img src="../assets/media/horror-15_over.jpg" alt="잡히면 나오는 화면. 여기서 메인 메뉴로 돌아감" width="1600" height="900" loading="lazy"><figcaption>잡히면 나오는 화면. 여기서 메인 메뉴로 돌아감</figcaption></figure>
+
 <div class="tw"><table class="wide1">
 <thead>
 <tr>

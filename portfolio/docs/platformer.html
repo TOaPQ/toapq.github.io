@@ -49,7 +49,7 @@ table.desc{background:var(--soft);border-left:3px solid var(--gold)}
 table.wide1 td:first-child{white-space:normal;width:34%}
 figure.flow{overflow-x:auto}
 figure.flow img{border:0;border-radius:10px}
-@media (max-width:640px){figure.flow img{min-width:680px;width:680px;max-width:none}td{min-width:84px}}
+@media (max-width:640px){figure.flow img{min-width:680px;width:680px;max-width:none}figure.fig img{min-width:560px;width:560px}td{min-width:84px}}
 </style></head><body><main>
 <h1>2D 플랫포머 게임 기획서</h1>
 <blockquote>
@@ -190,6 +190,8 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
+<div class="pair"><figure><img src="../assets/media/platformer-09_attack.jpg" alt="지상 공격" width="1600" height="900" loading="lazy"><figcaption>지상 공격</figcaption></figure><figure><img src="../assets/media/platformer-10_air.jpg" alt="공중 공격" width="1600" height="900" loading="lazy"><figcaption>공중 공격</figcaption></figure><figure><img src="../assets/media/platformer-13_dash.jpg" alt="대시" width="1600" height="900" loading="lazy"><figcaption>대시</figcaption></figure></div>
+
 <h3>조작</h3>
 <div class="tw"><table>
 <thead>
@@ -272,6 +274,8 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
+<div class="pair"><figure><img src="../assets/media/platformer-11_gap.jpg" alt="구덩이를 뛰어넘음" width="1600" height="900" loading="lazy"><figcaption>구덩이를 뛰어넘음</figcaption></figure><figure><img src="../assets/media/platformer-14_fire.jpg" alt="공중에서 공격하면서 브레스 위로 피함" width="1600" height="900" loading="lazy"><figcaption>공중에서 공격하면서 브레스 위로 피함</figcaption></figure></div>
+
 <h2>2. 일반 적</h2>
 <div class="tw"><table class="desc">
 <thead>
@@ -285,6 +289,8 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
+<figure><img src="../assets/media/platformer-16_slime.jpg" alt="슬라임 두 마리와 싸우는 장면" width="1600" height="900" loading="lazy"><figcaption>슬라임 두 마리와 싸우는 장면</figcaption></figure>
+
 <h3>처리 순서</h3>
 <figure class="flow"><img src="../assets/media/flow-platformer-2.png" alt="처리 순서 그림" width="1736" height="540" loading="lazy"></figure>
 
@@ -318,6 +324,8 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
+<figure class="flow fig"><img src="../assets/media/fig-platformer-sense.png" alt="플레이어와의 거리에 따라 하는 행동" width="1720" height="328" loading="lazy"><figcaption>플레이어와의 거리에 따라 하는 행동</figcaption></figure>
+
 <h3>적 종류</h3>
 <div class="tw"><table>
 <thead>
@@ -396,8 +404,39 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<div class="pair"><figure><img src="../assets/media/platformer-06_breath.jpg" alt="브레스" width="1600" height="900" loading="lazy"><figcaption>브레스</figcaption></figure><figure><img src="../assets/media/platformer-07_claw.jpg" alt="앞발 내려찍기" width="1600" height="900" loading="lazy"><figcaption>앞발 내려찍기</figcaption></figure><figure><img src="../assets/media/platformer-08_bite.jpg" alt="깨물기" width="1600" height="900" loading="lazy"><figcaption>깨물기</figcaption></figure></div>
+<figure><img src="../assets/media/num-platformer.jpg" alt="번호를 붙인 게임 화면" width="1600" height="900" loading="lazy"></figure>
 
+<div class="tw"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>화면</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>플레이어 체력</td>
+<td>최대 3. 맞으면 하트가 하나 줄어듦</td>
+</tr>
+<tr>
+<td>2</td>
+<td>보스 체력</td>
+<td>최대 100. 보스전에서만 나오는 체력 바</td>
+</tr>
+<tr>
+<td>3</td>
+<td>플레이어 공격</td>
+<td>앞발 옆에서 때리는 중</td>
+</tr>
+<tr>
+<td>4</td>
+<td>드래곤</td>
+<td>제자리에서 머리와 앞발로 공격함</td>
+</tr>
+</tbody>
+</table></div>
 <h3>처리 순서</h3>
 <figure class="flow"><img src="../assets/media/flow-platformer-3.png" alt="처리 순서 그림" width="1736" height="540" loading="lazy"></figure>
 
@@ -432,6 +471,8 @@ figure.flow img{border:0;border-radius:10px}
 </tbody>
 </table></div>
 <h3>패턴</h3>
+<div class="pair"><figure><img src="../assets/media/platformer-07_claw.jpg" alt="앞발 내려찍기" width="1600" height="900" loading="lazy"><figcaption>앞발 내려찍기</figcaption></figure><figure><img src="../assets/media/platformer-08_bite.jpg" alt="깨물기" width="1600" height="900" loading="lazy"><figcaption>깨물기</figcaption></figure><figure><img src="../assets/media/platformer-06_breath.jpg" alt="브레스" width="1600" height="900" loading="lazy"><figcaption>브레스</figcaption></figure></div>
+
 <div class="tw"><table>
 <thead>
 <tr>
@@ -481,6 +522,8 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
+<figure><img src="../assets/media/platformer-15_head.jpg" alt="머리를 내렸을 때 가까이 가서 공격" width="1600" height="900" loading="lazy"><figcaption>머리를 내렸을 때 가까이 가서 공격</figcaption></figure>
+
 <h2>4. 체크포인트와 펫</h2>
 <div class="tw"><table>
 <thead>
@@ -500,7 +543,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<figure><img src="../assets/media/platformer-05_boss.jpg" alt="Boss Stage" width="1600" height="900" loading="lazy"><figcaption>Boss Stage</figcaption></figure>
+<figure><img src="../assets/media/platformer-12_platform.jpg" alt="Stage2. 죽으면 마지막에 지나온 체크포인트에서 다시 시작" width="1600" height="900" loading="lazy"><figcaption>Stage2. 죽으면 마지막에 지나온 체크포인트에서 다시 시작</figcaption></figure>
 
 <h2>5. 만들고 나서 찾은 문제</h2>
 <div class="tw"><table class="wide1">

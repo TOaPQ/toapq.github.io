@@ -49,13 +49,13 @@ table.desc{background:var(--soft);border-left:3px solid var(--gold)}
 table.wide1 td:first-child{white-space:normal;width:34%}
 figure.flow{overflow-x:auto}
 figure.flow img{border:0;border-radius:10px}
-@media (max-width:640px){figure.flow img{min-width:680px;width:680px;max-width:none}td{min-width:84px}}
+@media (max-width:640px){figure.flow img{min-width:680px;width:680px;max-width:none}figure.fig img{min-width:560px;width:560px}td{min-width:84px}}
 </style></head><body><main>
 <h1>LAST ROBOT 보완 기획서</h1>
 <blockquote>
 <p>만들면서 아직 확인하지 못한 부분을 정리하고, 어떻게 확인하고 고칠지 정한 문서.</p>
 </blockquote>
-<figure><img src="../assets/media/lastrobot-02_firing.jpg" alt="사격" width="1280" height="720" loading="lazy"><figcaption>사격</figcaption></figure>
+<figure><img src="../assets/media/lastrobot-03_flooded.jpg" alt="마을 벽을 따라 이동하는 장면" width="1280" height="720" loading="lazy"><figcaption>마을 벽을 따라 이동하는 장면</figcaption></figure>
 
 <h2>변경 요약</h2>
 <div class="tw"><table>
@@ -105,6 +105,8 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <h3>왜 고쳤나</h3>
 <p>준비 5초, AI가 공격 안 하는 시간 10초, 1단계 대기 45초라서 처음 1분은 움직일 이유가 적음. 32명이 500×500m에 흩어지면 서로 약 90m씩 떨어져서 총 사거리(100m)와 거의 같음.</p>
+<figure class="flow fig"><img src="../assets/media/fig-lastrobot-first.png" alt="시작하고 60초 동안 일어나는 일" width="1720" height="400" loading="lazy"><figcaption>시작하고 60초 동안 일어나는 일</figcaption></figure>
+
 <h3>처리 순서</h3>
 <div class="tw"><table>
 <thead>
@@ -141,6 +143,8 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
+<figure class="flow fig"><img src="../assets/media/fig-lastrobot-supply.png" alt="설명 그림" width="1720" height="520" loading="lazy"></figure>
+
 <div class="tw"><table>
 <thead>
 <tr>
@@ -186,6 +190,10 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
+<figure><img src="../assets/media/mock-lastrobot-level.jpg" alt="난이도 고르는 화면 예시. 게임에는 아직 없음" width="1600" height="900" loading="lazy"><figcaption>난이도 고르는 화면 예시. 게임에는 아직 없음</figcaption></figure>
+
+<figure class="flow fig"><img src="../assets/media/fig-lastrobot-aim.png" alt="1초 동안 돌 수 있는 각도" width="1720" height="472" loading="lazy"><figcaption>1초 동안 돌 수 있는 각도</figcaption></figure>
+
 <div class="tw"><table>
 <thead>
 <tr>
@@ -230,6 +238,8 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
+<figure class="flow fig"><img src="../assets/media/fig-lastrobot-size.png" alt="처음 받는 파일 크기" width="1720" height="256" loading="lazy"><figcaption>처음 받는 파일 크기</figcaption></figure>
+
 <div class="tw"><table>
 <thead>
 <tr>

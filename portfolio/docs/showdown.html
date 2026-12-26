@@ -49,7 +49,7 @@ table.desc{background:var(--soft);border-left:3px solid var(--gold)}
 table.wide1 td:first-child{white-space:normal;width:34%}
 figure.flow{overflow-x:auto}
 figure.flow img{border:0;border-radius:10px}
-@media (max-width:640px){figure.flow img{min-width:680px;width:680px;max-width:none}td{min-width:84px}}
+@media (max-width:640px){figure.flow img{min-width:680px;width:680px;max-width:none}figure.fig img{min-width:560px;width:560px}td{min-width:84px}}
 </style></head><body><main>
 <h1>SHOWDOWN 게임 기획서</h1>
 <blockquote>
@@ -100,6 +100,8 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
+<div class="pair"><figure><img src="../assets/media/showdown-14_title.jpg" alt="타이틀 화면" width="1600" height="899" loading="lazy"><figcaption>타이틀 화면</figcaption></figure><figure><img src="../assets/media/showdown-20_wait.jpg" alt="경기를 기다리는 술집" width="1600" height="778" loading="lazy"><figcaption>경기를 기다리는 술집</figcaption></figure></div>
+
 <p>이 문서는 처음 만든 규칙 기준. 시뮬레이션을 돌려보고 바꾼 규칙은 <a href="showdown-rev.html">보완 기획서</a>에 따로 정리함.</p>
 <h2>게임 흐름</h2>
 <figure class="flow"><img src="../assets/media/flow-showdown-1.png" alt="처리 순서 그림" width="1736" height="544" loading="lazy"></figure>
@@ -134,9 +136,11 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<div class="pair"><figure><img src="../assets/media/showdown-02_draw.jpg" alt="추첨" width="1600" height="750" loading="lazy"><figcaption>추첨</figcaption></figure><figure><img src="../assets/media/showdown-03_bet.jpg" alt="베팅 창" width="1600" height="900" loading="lazy"><figcaption>베팅 창</figcaption></figure></div>
+<figure><img src="../assets/media/showdown-02_draw.jpg" alt="추첨" width="1600" height="750" loading="lazy"><figcaption>추첨</figcaption></figure>
 
 <h3>모드를 바꾼 이유</h3>
+<div class="pair"><figure><img src="../assets/media/showdown-16_oldcard.jpg" alt="이전 모드: 도둑잡기" width="1600" height="778" loading="lazy"><figcaption>이전 모드: 도둑잡기</figcaption></figure><figure><img src="../assets/media/showdown-17_oldjoker.jpg" alt="이전 모드: 조커 고르기" width="1600" height="778" loading="lazy"><figcaption>이전 모드: 조커 고르기</figcaption></figure><figure><img src="../assets/media/showdown-18_oldduel.jpg" alt="이전 모드: 조커 결투" width="1600" height="778" loading="lazy"><figcaption>이전 모드: 조커 결투</figcaption></figure></div>
+
 <div class="tw"><table>
 <thead>
 <tr>
@@ -172,6 +176,8 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
+<figure><img src="../assets/media/showdown-15_tutorial.jpg" alt="게임 안 튜토리얼. 규칙을 그림과 글로 보여줌" width="1600" height="778" loading="lazy"><figcaption>게임 안 튜토리얼. 규칙을 그림과 글로 보여줌</figcaption></figure>
+
 <h3>목표 금액</h3>
 <div class="tw"><table>
 <thead>
@@ -267,12 +273,65 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
+<div class="pair"><figure><img src="../assets/media/showdown-21_win.jpg" alt="승패" width="1600" height="900" loading="lazy"><figcaption>승패</figcaption></figure><figure><img src="../assets/media/showdown-22_total.jpg" alt="합계" width="1600" height="900" loading="lazy"><figcaption>합계</figcaption></figure><figure><img src="../assets/media/showdown-23_exact.jpg" alt="정확 스코어" width="1600" height="900" loading="lazy"><figcaption>정확 스코어</figcaption></figure></div>
+
+<h3>베팅 창</h3>
+<figure><img src="../assets/media/num-showdown-bet.jpg" alt="번호를 붙인 게임 화면" width="1600" height="900" loading="lazy"></figure>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>화면</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>경기</td>
+<td>종목과 출전자 두 명</td>
+</tr>
+<tr>
+<td>2</td>
+<td>남은 시간</td>
+<td>베팅이 닫힐 때까지 남은 시간. 60초에서 시작</td>
+</tr>
+<tr>
+<td>3</td>
+<td>목표 금액, 판 수</td>
+<td>보완한 뒤에 찍은 화면이라 목표 40, 14판으로 나옴</td>
+</tr>
+<tr>
+<td>4</td>
+<td>베팅 종류</td>
+<td>승패, 합계, 정확 스코어</td>
+</tr>
+<tr>
+<td>5</td>
+<td>선택지와 배당</td>
+<td>이길 확률이 낮은 쪽 배당이 더 높음</td>
+</tr>
+<tr>
+<td>6</td>
+<td>베팅 금액</td>
+<td>숫자를 적거나 올인</td>
+</tr>
+<tr>
+<td>7</td>
+<td>내 베팅</td>
+<td>건 내용을 보고 취소할 수 있음</td>
+</tr>
+</tbody>
+</table></div>
 <h3>배당 계산</h3>
 <figure class="flow"><img src="../assets/media/flow-showdown-2.png" alt="처리 순서 그림" width="1736" height="260" loading="lazy"></figure>
 
 <blockquote>
 <p>배당 = 1 ÷ 확률 (최대 3.00배, 소수 둘째 자리까지)</p>
 </blockquote>
+<figure class="flow fig"><img src="../assets/media/fig-showdown-odds.png" alt="확률에 따른 배당. 33%부터는 더 안 오름" width="1720" height="740" loading="lazy"><figcaption>확률에 따른 배당. 33%부터는 더 안 오름</figcaption></figure>
+
 <p><strong>예시</strong></p>
 <div class="tw"><table>
 <thead>
@@ -453,9 +512,51 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<figure><img src="../assets/media/showdown-04_duel.jpg" alt="결투" width="1600" height="900" loading="lazy"><figcaption>결투</figcaption></figure>
+<h3>결투 화면</h3>
+<figure><img src="../assets/media/num-showdown-duel.jpg" alt="번호를 붙인 게임 화면" width="1600" height="900" loading="lazy"></figure>
 
-<div class="pair"><figure><img src="../assets/media/showdown-05_outlaw.jpg" alt="무법자 소탕" width="1600" height="750" loading="lazy"><figcaption>무법자 소탕</figcaption></figure><figure><img src="../assets/media/showdown-06_bottle.jpg" alt="병 맞추기" width="1600" height="750" loading="lazy"><figcaption>병 맞추기</figcaption></figure></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>화면</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>점수</td>
+<td>이긴 라운드 수. 2번 이기면 승리</td>
+</tr>
+<tr>
+<td>2</td>
+<td>남은 시간</td>
+<td>라운드당 60초</td>
+</tr>
+<tr>
+<td>3</td>
+<td>시작 카운트</td>
+<td>끝날 때까지 쏠 수 없음</td>
+</tr>
+<tr>
+<td>4</td>
+<td>출전자</td>
+<td>머리 위에 이름 표시</td>
+</tr>
+<tr>
+<td>5</td>
+<td>채팅</td>
+<td>관전하는 사람과 술집 손님이 같이 씀</td>
+</tr>
+<tr>
+<td>6</td>
+<td>관전 표시</td>
+<td>지금 관전 중이라는 표시</td>
+</tr>
+</tbody>
+</table></div>
+<div class="pair"><figure><img src="../assets/media/showdown-09_fire.jpg" alt="카운트가 끝나면 발사" width="1600" height="900" loading="lazy"><figcaption>카운트가 끝나면 발사</figcaption></figure><figure><img src="../assets/media/showdown-10_roundwin.jpg" alt="한 명이 쓰러지면 라운드 승리" width="1600" height="900" loading="lazy"><figcaption>한 명이 쓰러지면 라운드 승리</figcaption></figure><figure><img src="../assets/media/showdown-26_duel3p.jpg" alt="조준하는 자세" width="1600" height="747" loading="lazy"><figcaption>조준하는 자세</figcaption></figure></div>
 
 <h3>결투 조작과 수치</h3>
 <div class="tw"><table>
@@ -511,7 +612,14 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
+<h3>무법자 소탕과 병 맞추기 화면</h3>
+<div class="pair"><figure><img src="../assets/media/showdown-24_outlaw1p.jpg" alt="무법자 소탕 (쏘는 사람)" width="1600" height="778" loading="lazy"><figcaption>무법자 소탕 (쏘는 사람)</figcaption></figure><figure><img src="../assets/media/showdown-05_outlaw.jpg" alt="무법자 소탕 (관전)" width="1600" height="750" loading="lazy"><figcaption>무법자 소탕 (관전)</figcaption></figure></div>
+
+<div class="pair"><figure><img src="../assets/media/showdown-25_bottle1p.jpg" alt="병 맞추기 (쏘는 사람)" width="1600" height="900" loading="lazy"><figcaption>병 맞추기 (쏘는 사람)</figcaption></figure><figure><img src="../assets/media/showdown-06_bottle.jpg" alt="병 맞추기 (관전)" width="1600" height="750" loading="lazy"><figcaption>병 맞추기 (관전)</figcaption></figure></div>
+
 <h3>병이 나오는 순서</h3>
+<figure class="flow fig"><img src="../assets/media/fig-showdown-bottles.png" alt="뒤로 갈수록 한 번에 많이 날아옴" width="1720" height="412" loading="lazy"><figcaption>뒤로 갈수록 한 번에 많이 날아옴</figcaption></figure>
+
 <div class="tw"><table>
 <thead>
 <tr>
@@ -553,6 +661,8 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
+<figure><img src="../assets/media/showdown-19_level.jpg" alt="방을 만들 때 AI 난이도를 고름" width="1600" height="778" loading="lazy"><figcaption>방을 만들 때 AI 난이도를 고름</figcaption></figure>
+
 <div class="tw"><table>
 <thead>
 <tr>

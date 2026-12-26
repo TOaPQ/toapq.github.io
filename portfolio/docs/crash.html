@@ -49,7 +49,7 @@ table.desc{background:var(--soft);border-left:3px solid var(--gold)}
 table.wide1 td:first-child{white-space:normal;width:34%}
 figure.flow{overflow-x:auto}
 figure.flow img{border:0;border-radius:10px}
-@media (max-width:640px){figure.flow img{min-width:680px;width:680px;max-width:none}td{min-width:84px}}
+@media (max-width:640px){figure.flow img{min-width:680px;width:680px;max-width:none}figure.fig img{min-width:560px;width:560px}td{min-width:84px}}
 </style></head><body><main>
 <h1>CRASH 게임 기획서</h1>
 <blockquote>
@@ -160,6 +160,65 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <figure><img src="../assets/media/crash-02_loading.jpg" alt="로딩 화면" width="960" height="540" loading="lazy"><figcaption>로딩 화면</figcaption></figure>
 
+<h3>플레이 화면</h3>
+<figure><img src="../assets/media/num-crash.jpg" alt="번호를 붙인 게임 화면" width="1600" height="900" loading="lazy"></figure>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>화면</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>남은 시간</td>
+<td>한 라운드 18분에서 줄어듦</td>
+</tr>
+<tr>
+<td>2</td>
+<td>남은 탈출로</td>
+<td>남은 개수와 다음 탈출로가 봉쇄될 때까지 남은 시간</td>
+</tr>
+<tr>
+<td>3</td>
+<td>개인 미션</td>
+<td>Tab을 누르면 진행 상황이 보임</td>
+</tr>
+<tr>
+<td>4</td>
+<td>염력으로 든 무기</td>
+<td>고른 칸의 무기가 눈앞에 뜸</td>
+</tr>
+<tr>
+<td>5</td>
+<td>HP와 스태미나</td>
+<td>빨간 줄이 HP, 초록 줄이 스태미나</td>
+</tr>
+<tr>
+<td>6</td>
+<td>인벤토리</td>
+<td>5칸. 숫자 키로 고름</td>
+</tr>
+<tr>
+<td>7</td>
+<td>무게</td>
+<td>지금 무게와 최대 150kg</td>
+</tr>
+<tr>
+<td>8</td>
+<td>사용법</td>
+<td>들고 있는 무기의 좌클릭 동작</td>
+</tr>
+<tr>
+<td>9</td>
+<td>가격</td>
+<td>무기는 0원</td>
+</tr>
+</tbody>
+</table></div>
 <h2>1. 무기</h2>
 <div class="tw"><table class="desc">
 <thead>
@@ -244,6 +303,12 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
+<div class="pair"><figure><img src="../assets/media/crash-w_hammer.jpg" alt="망치" width="1280" height="720" loading="lazy"><figcaption>망치</figcaption></figure><figure><img src="../assets/media/crash-w_axe.jpg" alt="도끼" width="1280" height="720" loading="lazy"><figcaption>도끼</figcaption></figure><figure><img src="../assets/media/crash-w_knife.jpg" alt="칼" width="1280" height="720" loading="lazy"><figcaption>칼</figcaption></figure></div>
+
+<div class="pair"><figure><img src="../assets/media/crash-w_frying_pan.jpg" alt="프라이팬" width="1280" height="720" loading="lazy"><figcaption>프라이팬</figcaption></figure><figure><img src="../assets/media/crash-w_parking_meter.jpg" alt="주차미터기" width="1280" height="720" loading="lazy"><figcaption>주차미터기</figcaption></figure><figure><img src="../assets/media/crash-w_red_gas_tank.jpg" alt="빨간 가스통" width="1280" height="720" loading="lazy"><figcaption>빨간 가스통</figcaption></figure></div>
+
+<div class="pair"><figure><img src="../assets/media/crash-w_flashbang.jpg" alt="섬광탄" width="1280" height="720" loading="lazy"><figcaption>섬광탄</figcaption></figure><figure><img src="../assets/media/crash-w_keg.jpg" alt="맥주통" width="1280" height="720" loading="lazy"><figcaption>맥주통</figcaption></figure><figure><img src="../assets/media/crash-w_blue_bottle.jpg" alt="파란 병" width="1280" height="720" loading="lazy"><figcaption>파란 병</figcaption></figure></div>
+
 <h3>무기별 특색</h3>
 <div class="tw"><table>
 <thead>
@@ -311,8 +376,12 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
+<figure class="flow fig"><img src="../assets/media/fig-crash-range.png" alt="효과가 닿는 범위" width="1720" height="516" loading="lazy"><figcaption>효과가 닿는 범위</figcaption></figure>
+
 <h3>피해와 공격 간격</h3>
 <p>플레이어 최대 HP는 100임.</p>
+<figure class="flow fig"><img src="../assets/media/fig-crash-hits.png" alt="기절할 때까지 맞는 횟수" width="1720" height="636" loading="lazy"><figcaption>기절할 때까지 맞는 횟수</figcaption></figure>
+
 <div class="tw"><table>
 <thead>
 <tr>
@@ -733,6 +802,8 @@ figure.flow img{border:0;border-radius:10px}
 <p>금품은 염력으로 들 수 없음. 인벤토리에 넣어야 가져갈 수 있음.</p>
 <h3>무게와 이동 속도</h3>
 <p>인벤토리와 염력으로 든 대상의 무게를 합산함.</p>
+<figure class="flow fig"><img src="../assets/media/fig-crash-weight.png" alt="무게에 따라 느려지는 정도" width="1720" height="512" loading="lazy"><figcaption>무게에 따라 느려지는 정도</figcaption></figure>
+
 <div class="tw"><table>
 <thead>
 <tr>
@@ -888,6 +959,8 @@ figure.flow img{border:0;border-radius:10px}
 </tbody>
 </table></div>
 <h3>달리기와 스태미나</h3>
+<figure class="flow fig"><img src="../assets/media/fig-crash-speed.png" alt="플레이어와 경비 속도" width="1720" height="508" loading="lazy"><figcaption>플레이어와 경비 속도</figcaption></figure>
+
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1049,6 +1122,8 @@ figure.flow img{border:0;border-radius:10px}
 </tbody>
 </table></div>
 <h3>감지</h3>
+<figure class="flow fig"><img src="../assets/media/fig-crash-guard.png" alt="경비가 플레이어를 감지하는 범위" width="1720" height="696" loading="lazy"><figcaption>경비가 플레이어를 감지하는 범위</figcaption></figure>
+
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1226,6 +1301,8 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <h3>정산 예시</h3>
 <p>감정한 금품 A(2,700원)와 감정 안 한 금품 B(2,200원)를 가진 경우. 개인 미션 보너스는 10%.</p>
+<figure class="flow fig"><img src="../assets/media/fig-crash-settle.png" alt="예시 금액 비교" width="1720" height="432" loading="lazy"><figcaption>예시 금액 비교</figcaption></figure>
+
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1442,6 +1519,8 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
+<figure><img src="../assets/media/crash-rev-04_icons.jpg" alt="도움말 카드에 들어가는 아이콘" width="1020" height="710" loading="lazy"><figcaption>도움말 카드에 들어가는 아이콘</figcaption></figure>
+
 <h3>도움말 목록</h3>
 <div class="tw"><table>
 <thead>

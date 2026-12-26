@@ -49,7 +49,7 @@ table.desc{background:var(--soft);border-left:3px solid var(--gold)}
 table.wide1 td:first-child{white-space:normal;width:34%}
 figure.flow{overflow-x:auto}
 figure.flow img{border:0;border-radius:10px}
-@media (max-width:640px){figure.flow img{min-width:680px;width:680px;max-width:none}td{min-width:84px}}
+@media (max-width:640px){figure.flow img{min-width:680px;width:680px;max-width:none}figure.fig img{min-width:560px;width:560px}td{min-width:84px}}
 </style></head><body><main>
 <h1>LAST PLATFORM 게임 기획서</h1>
 <blockquote>
@@ -142,6 +142,57 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
+<div class="pair"><figure><img src="../assets/media/lastplatform-07_start.jpg" alt="시작" width="1600" height="900" loading="lazy"><figcaption>시작</figcaption></figure><figure><img src="../assets/media/lastplatform-09_npc-near.jpg" alt="관찰" width="1600" height="900" loading="lazy"><figcaption>관찰</figcaption></figure><figure><img src="../assets/media/lastplatform-10_kick.jpg" alt="킥" width="1600" height="900" loading="lazy"><figcaption>킥</figcaption></figure></div>
+
+<h3>플레이 화면</h3>
+<figure><img src="../assets/media/num-lastplatform.jpg" alt="번호를 붙인 게임 화면" width="1600" height="900" loading="lazy"></figure>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>화면</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>NPC 행동이 바뀔 때까지</td>
+<td>50초부터 줄어듦</td>
+</tr>
+<tr>
+<td>2</td>
+<td>모드와 내 상태</td>
+<td>최후의 1인 모드에서 살아 있는 상태</td>
+</tr>
+<tr>
+<td>3</td>
+<td>지도</td>
+<td>위치 힌트가 여기에 원으로 나옴</td>
+</tr>
+<tr>
+<td>4</td>
+<td>내 위치</td>
+<td>지도의 흰 점</td>
+</tr>
+<tr>
+<td>5</td>
+<td>내 캐릭터</td>
+<td>발밑에 노란 표시</td>
+</tr>
+<tr>
+<td>6</td>
+<td>NPC나 다른 플레이어</td>
+<td>겉모습으로는 구분 못 함</td>
+</tr>
+<tr>
+<td>7</td>
+<td>킥에 맞은 대상</td>
+<td>한 방에 쓰러짐</td>
+</tr>
+</tbody>
+</table></div>
 <h2>1. NPC 군중</h2>
 <div class="tw"><table class="desc">
 <thead>
@@ -183,6 +234,8 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
+<figure><img src="../assets/media/lastplatform-12_change.jpg" alt="시간이 다 되면 행동이 바뀌고 다시 50초부터 셈" width="1600" height="900" loading="lazy"><figcaption>시간이 다 되면 행동이 바뀌고 다시 50초부터 셈</figcaption></figure>
+
 <h2>2. 킥</h2>
 <div class="tw"><table class="desc">
 <thead>
@@ -198,6 +251,8 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <h3>처리 순서</h3>
 <figure class="flow"><img src="../assets/media/flow-lastplatform-2.png" alt="처리 순서 그림" width="1736" height="724" loading="lazy"></figure>
+
+<figure class="flow fig"><img src="../assets/media/fig-lastplatform-kickone.png" alt="킥 한 번에 걸리는 시간" width="1720" height="372" loading="lazy"><figcaption>킥 한 번에 걸리는 시간</figcaption></figure>
 
 <div class="tw"><table>
 <thead>
@@ -296,6 +351,8 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
+<figure class="flow fig"><img src="../assets/media/fig-lastplatform-time.png" alt="힌트와 NPC 행동 바뀜이 일어나는 시각" width="1720" height="352" loading="lazy"><figcaption>힌트와 NPC 행동 바뀜이 일어나는 시각</figcaption></figure>
+
 <p>힌트(30초)가 NPC 행동 바뀜(50초)보다 자주 나와서, NPC 행동이 한 번 바뀌기 전에 적어도 한 번은 찾을 단서가 생김.</p>
 <h2>4. 게임 모드</h2>
 <div class="tw"><table class="desc">
@@ -310,6 +367,8 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
+<div class="pair"><figure><img src="../assets/media/lastplatform-08_run.jpg" alt="달리기" width="1600" height="900" loading="lazy"><figcaption>달리기</figcaption></figure><figure><img src="../assets/media/lastplatform-11_phone.jpg" alt="과제에 쓰는 벤치와 전화" width="1600" height="900" loading="lazy"><figcaption>과제에 쓰는 벤치와 전화</figcaption></figure></div>
+
 <div class="tw"><table>
 <thead>
 <tr>
@@ -367,6 +426,8 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
+<figure class="flow fig"><img src="../assets/media/fig-lastplatform-task.png" alt="도망자가 3명일 때" width="1720" height="240" loading="lazy"><figcaption>도망자가 3명일 때</figcaption></figure>
+
 <h2>5. 방과 접속</h2>
 <div class="tw"><table>
 <thead>
