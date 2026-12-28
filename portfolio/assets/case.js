@@ -1,26 +1,25 @@
 const id = new URLSearchParams(location.search).get("id") || DOCS[0].id;
 const at0 = Math.max(0, DOCS.findIndex(g => g.id === id)), g = DOCS[at0];
 document.title = `${g.title} 기획서`;
-document.documentElement.style.cssText = vars(g);
-showArt($("art"), g);
 
-$("head").innerHTML = `
-  <h1${hasKo(g.title) ? ' class="ko"' : ""}>${g.title}</h1>
-  <p class="sub">${g.sub}</p>
-  <p class="goal">${g.intro}</p>
-  <div class="btns"><a class="btn main" href="#read">기획서 읽기</a>${g.revUrl ? `<a class="btn" href="#rev">보완 기획서</a>` : ""}${links(g)}</div>`;
-$("bar").innerHTML = [["장르", g.genre], ["제작", g.team], ...g.facts.filter(f => f[0] !== "제작"), ["기간", g.year], ["엔진", "Unity"]].map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("");
+$("head").innerHTML = `<div>
+    <h1>${g.title}</h1>
+    <p class="kind">${g.sub}</p>
+    <p class="text">${g.intro}</p>
+    <div class="btns"><a class="btn" href="#read">기획서 읽기</a>${g.revUrl ? `<a class="link" href="#rev">보완 기획서</a>` : ""}${links(g)}</div>
+  </div>
+  ${g.video ? `<video class="media" controls preload="none" playsinline poster="${g.image}" src="${g.video}"></video>` : `<img class="media" src="${g.image}" alt="${g.title} 화면">`}`;
+if (g.shots && g.shots.length) $("shots").innerHTML = `<div class="gallery" style="--n:${g.shots.length}">${g.shots.map((s, n) => `<button type="button" aria-label="${g.title} 장면 ${n + 1} 크게 보기"><img src="${s}" alt="${g.title} 장면" loading="lazy"></button>`).join("")}</div>`;
 
-const S = g.summary;
-$("over").innerHTML = `<div class="over">
-  <div>${g.video ? `<video class="media" controls preload="none" playsinline poster="${g.image}" src="${g.video}"></video>` : `<img class="media" src="${g.image}" alt="${g.title} 화면">`}
-    ${g.shots && g.shots.length ? `<div class="gallery" style="--n:${g.shots.length}">${g.shots.map((s, n) => `<button type="button" aria-label="${g.title} 장면 ${n + 1} 크게 보기"><img src="${s}" alt="${g.title} 장면" loading="lazy"></button>`).join("")}</div>` : ""}</div>
-  <div><h2>${g.team === "1인 제작" ? "맡은 일 (1인 제작)" : `맡은 일 (${g.team})`}</h2>
-    <dl class="duty">${g.my.map(m => `<div>${g.my.length > 1 || g.team !== "1인 제작" ? `<dt>${m[0]}</dt>` : ""}<dd>${m[1].split(", ").map(x => `<span>${x}</span>`).join("")}</dd></div>`).join("")}</dl>
-    <h2>주요 규칙</h2><ul class="rules">${li(S.rules)}</ul></div></div>`;
-$("flow").innerHTML = `<h2>게임 흐름</h2><ol>${li(S.flow)}</ol>`;
-$("fix").innerHTML = `<div class="wrap"><div><h2>${g.fix.t}</h2><div class="ba"><span class="b">${g.fix.b}</span><span class="af">${g.fix.a}</span></div></div>
-  <div><p>${g.fix.why}</p><div class="st"><button type="button" data-doc="rev">보완 기획서에서 보기</button><span>${g.fix.s}</span></div></div></div>`;
+// 왼쪽은 항목 이름, 오른쪽은 내용
+const facts = [["장르", g.genre], ["제작", g.team], ...g.facts.filter(f => f[0] !== "제작"), ["기간", g.year], ["엔진", "Unity"]];
+const duty = g.my.length > 1 || g.team !== "1인 제작" ? `<dl class="duty">${g.my.map(m => `<div><dt>${m[0]}</dt><dd>${m[1]}</dd></div>`).join("")}</dl>` : `<p>${g.my[0][1]}</p>`;
+$("rows").innerHTML = [
+  ["게임 정보", `<dl class="facts">${facts.map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("")}</dl>`],
+  ["맡은 일", duty],
+  ["주요 규칙", `<ul class="rules">${li(g.summary.rules)}</ul>`],
+  ["고친 내용", `<p class="t">${g.fix.t}</p><p class="ba"><s>${g.fix.b}</s><i aria-label="에서">→</i>${g.fix.a}</p><p class="why">${g.fix.why}. ${g.fix.s}</p><button type="button" class="link" data-doc="rev">보완 기획서에서 보기</button>`]
+].map(([h, b]) => `<section><h2>${h}</h2><div>${b}</div></section>`).join("");
 
 // ── 기획서: 문서를 불러와서 목차와 함께 보여준다. 주소 끝: #read, #s3 = 기획서 / #rev, #rev-s1 = 보완 기획서
 const tabs = $("tabs").firstElementChild, read = $("read");
@@ -33,7 +32,7 @@ async function openDoc(which, at, jump) {
     tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.doc === which));
     $("doc-open").href = url;
     try {
-      const r = await fetch(url + "?v=20261228a"); if (!r.ok) throw 0;
+      const r = await fetch(url + "?v=20261228b"); if (!r.ok) throw 0;
       const d = new DOMParser().parseFromString(await r.text(), "text/html"), doc = d.querySelector(".doc"), toc = d.querySelector(".toc");
       if (!doc) throw 0;
       doc.querySelectorAll("img").forEach(i => i.setAttribute("src", i.getAttribute("src").replace("../", "")));
@@ -71,4 +70,4 @@ route();
 zoomer(t => t.closest(".gallery") ? [...t.closest(".gallery").querySelectorAll("img")] : [...read.querySelectorAll(".doc figure img")]);
 
 const pv = DOCS[(at0 - 1 + DOCS.length) % DOCS.length], nx = DOCS[(at0 + 1) % DOCS.length];
-$("pager").innerHTML = [["이전 게임", pv], ["다음 게임", nx]].map(([t, x]) => `<a style="${vars(x)}" href="case.html?id=${x.id}"><img src="${x.cover}" alt="" loading="lazy"><small>${t}</small><b>${x.title}</b></a>`).join("");
+$("pager").innerHTML = [["이전 게임", pv], ["다음 게임", nx]].map(([t, x]) => `<a href="case.html?id=${x.id}"><small>${t}</small><b>${x.title}</b></a>`).join("");

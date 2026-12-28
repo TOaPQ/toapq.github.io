@@ -11,40 +11,34 @@
 <meta property="og:image" content="https://toapq.github.io/portfolio/assets/media/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261228a">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="assets/style.css?v=20261228b">
 <link rel="preload" as="image" href="assets/media/cover-crash.jpg">
 </head>
 <body>
 <a class="skip" href="#projects">프로젝트로 바로 가기</a>
-<header class="field pick" id="pick" style="--c:#43200a;--a:#ffc62e">
-  <div class="art" id="art" aria-hidden="true"></div>
-  <div class="top"><div class="wrap">
-    <a class="name site-name" href="index.html">게임 기획 포트폴리오</a>
-    <nav><a href="#projects">프로젝트</a><a href="#topics">분야별</a><a href="#contact">연락처</a></nav>
-  </div></div>
-  <div class="who"><div class="wrap">
-    <h1 id="hero-h">게임 시스템 기획</h1>
-    <p id="hero-p"></p>
-  </div></div>
-  <div class="now"><div class="wrap" id="now" aria-live="polite"></div></div>
-  <div class="strip-w"><div class="wrap"><div class="strip" id="strip" role="group" aria-label="게임 고르기"></div></div></div>
-</header>
+<header class="top"><div class="wrap">
+  <a class="name site-name" href="index.html">게임 기획 포트폴리오</a>
+  <nav><a href="#projects">프로젝트</a><a href="#topics">분야별</a><a href="#contact">연락처</a></nav>
+</div></header>
 
 <main>
-<section class="sec" id="projects"><div class="wrap">
-  <h2 class="h">프로젝트</h2>
-  <p class="lead">게임마다 맡은 일, 기획서, 고친 내용을 같이 적었습니다.</p>
-  <div id="main-list"></div>
-</div></section>
+<div class="wrap intro">
+  <h1 id="hero-h">게임 시스템 기획</h1>
+  <p id="hero-p"></p>
+</div>
+<section class="wrap" id="projects" aria-label="프로젝트">
+  <article class="lead" id="lead"></article>
+  <div class="grid" id="grid"></div>
+</section>
 
-<section class="sec" id="topics"><div class="wrap">
-  <h2 class="h">분야별로 보기</h2>
-  <p class="lead">누르면 기획서의 그 부분이 바로 열립니다.</p>
-  <dl class="topics" id="topic-list"></dl>
-</div></section>
+<section class="wrap sec" id="topics">
+  <h2>분야별로 보기</h2>
+  <div class="topics" id="topic-list"></div>
+</section>
 
-<section class="sec"><div class="wrap two">
+<section class="wrap sec two">
   <div><h2>그 외 작업</h2><ul class="list" id="index-list"></ul></div>
   <div><h2>도구</h2><dl class="list">
     <div><dt>엔진</dt><dd>Unity, C#</dd></div>
@@ -52,16 +46,15 @@
     <div><dt>수치와 밸런스</dt><dd>시뮬레이션 스크립트, 코드와 수치 대조</dd></div>
     <div><dt>협업</dt><dd>GitHub</dd></div>
   </dl></div>
-</div></section>
+</section>
 </main>
 
 <footer class="end" id="contact"><div class="wrap">
-  <h2>기획서에는 만든 게임의 규칙과 수치를 적고, 고친 내용은 보완 기획서에 따로 정리했습니다.</h2>
   <dl id="contact-list"></dl>
   <div class="foot"><span>© 2026 <span class="site-name"></span></span><a href="#">맨 위로</a></div>
 </div></footer>
-<script src="assets/games.js?v=20261228a"></script>
-<script src="assets/shared.js?v=20261228a"></script>
-<script src="assets/main.js?v=20261228a"></script>
+<script src="assets/games.js?v=20261228b"></script>
+<script src="assets/shared.js?v=20261228b"></script>
+<script src="assets/main.js?v=20261228b"></script>
 </body>
 </html>

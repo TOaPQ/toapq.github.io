@@ -6,7 +6,7 @@ window.GROUPS = [
 ];
 window.GAMES = [
   { id: "crash", title: "CRASH", sub: "은행털이 멀티플레이", genre: "1인칭 하이스트 · 경쟁 액션", year: "2026.11 ~ 진행 중", role: "6인 팀 · 무기·전투·염력·경비·정산 규칙, UI·이펙트·캐릭터 그래픽", tier: "main", group: "main", playUrl: "",
-    c: "#43200a", k: "#a65a00", a: "#ffc62e", team: "6인 팀", facts: [["인원", "최대 6명"], ["한 라운드", "18분"]], my: [["기획", "무기, 전투·상태이상, 염력, 플레이어 조작, 경비 행동, 정산·순위, 가시성, 가이드"], ["그래픽", "UI 화면, 메인 배경, 대기실, 튜토리얼, 캐릭터, 무기 동작과 이펙트, 배지·아이콘"]], fix: {"t": "무기 표시", "b": "흰 테두리", "a": "빨간 배지", "why": "테스트에서 무기를 봐도 지나친다는 피드백이 나와서, 무기와 도구 위에 배지를 띄움", "s": "게임에 적용함"}, p: "38%", cover: "assets/media/cover-crash.jpg", loop: "assets/media/loop-crash.mp4",
+    team: "6인 팀", facts: [["인원", "최대 6명"], ["한 라운드", "18분"]], my: [["기획", "무기, 전투·상태이상, 염력, 플레이어 조작, 경비 행동, 정산·순위, 가시성, 가이드"], ["그래픽", "UI 화면, 메인 배경, 대기실, 튜토리얼, 캐릭터, 무기 동작과 이펙트, 배지·아이콘"]], fix: {"t": "무기 표시", "b": "흰 테두리", "a": "빨간 배지", "why": "테스트에서 무기를 봐도 지나친다는 피드백이 나와서, 무기와 도구 위에 배지를 띄움", "s": "게임에 적용함"}, cover: "assets/media/cover-crash.jpg",
     docUrl: "docs/crash.html", revUrl: "docs/crash-rev.html",
     image: "assets/media/crash.jpg", thumb: "assets/media/crash-thumb.jpg", video: "assets/media/crash.mp4", shots: ["assets/media/crash-14_throw.jpg", "assets/media/crash-rev-02_badge.jpg", "assets/media/crash-15_lobby.jpg", "assets/media/crash-08_result.jpg"],
     intro: "염력을 쓰는 외계인이 되어 밤의 은행을 털고, 남보다 비싼 물건을 챙겨 탈출하는 게임입니다. 6인 팀에서 무기와 전투, 염력, 조작, 경비 행동, 정산 규칙과 가시성, 가이드를 기획하고 UI 화면, 무기 이펙트, 캐릭터 그래픽을 만들었습니다. 지금 개발 중입니다.",
@@ -18,7 +18,7 @@ window.GAMES = [
       revise: "테스트에서 무기를 지나친다는 피드백이 나와서 무기, 도구 배지를 만들고 조작 도움말 카드를 추가함"
     } },
   { id: "showdown", title: "SHOWDOWN", sub: "서부극 파티게임", genre: "파티 · 사격 · 베팅", year: "2026.10 ~ 11", role: "1인 제작", tier: "main", group: "main", playUrl: "",
-    c: "#8a3f1c", k: "#a3481d", a: "#ffdf9e", team: "1인 제작", facts: [["인원", "3~8명"], ["한 게임", "평균 20분"]], my: [["맡은 일", "기획, 구현, 연출"]], fix: {"t": "한 게임 시간", "b": "2.3~3.5시간", "a": "평균 20분", "why": "시뮬레이션을 돌려보니 한 게임이 2시간을 넘어서, 판 수 제한과 목표 금액을 다시 정함", "s": "게임에 적용함"}, p: "50%", cover: "assets/media/cover-showdown.jpg", loop: "assets/media/loop-showdown.mp4",
+    team: "1인 제작", facts: [["인원", "3~8명"], ["한 게임", "평균 20분"]], my: [["맡은 일", "기획, 구현, 연출"]], fix: {"t": "한 게임 시간", "b": "2.3~3.5시간", "a": "평균 20분", "why": "시뮬레이션을 돌려보니 한 게임이 2시간을 넘어서, 판 수 제한과 목표 금액을 다시 정함", "s": "게임에 적용함"}, cover: "assets/media/cover-showdown.jpg",
     docUrl: "docs/showdown.html", revUrl: "docs/showdown-rev.html",
     image: "assets/media/showdown.jpg", thumb: "assets/media/showdown-thumb.jpg", video: "assets/media/showdown.mp4", shots: ["assets/media/showdown-02_draw.jpg", "assets/media/showdown-03_bet.jpg", "assets/media/showdown-04_duel.jpg", "assets/media/showdown-08_result.jpg"],
     intro: "서부 술집에 모여 두 명은 총싸움을 하고, 나머지는 누가 이길지 돈을 거는 온라인 파티게임입니다. 최대 8명이 하고 빈자리는 AI가 채웁니다.",
@@ -30,7 +30,7 @@ window.GAMES = [
       revise: "시뮬레이션을 돌려보니 한 게임이 2시간을 넘어서, 판 수 제한과 목표 금액을 다시 정해 평균 20분으로 줄임"
     } },
   { id: "ramen", title: "나의 인생 라멘가게", sub: "주문 해석 요리 게임", genre: "퍼즐 · 시뮬레이션", year: "2026.09", role: "8인 팀 · 주문 해석 규칙, 정확도·정산 규칙", tier: "main", group: "major", playUrl: "",
-    c: "#9c1f10", k: "#b7260f", a: "#ffd35c", team: "8인 팀", facts: [["제작", "2주"], ["손님 말투", "15종"]], my: [["기획", "주문 해석 퍼즐 규칙, 정확도·정산 규칙"]], fix: {"t": "1일차 면 교체 주문", "b": "약 20%", "a": "0%", "why": "제일 쉬운 날에 틀리면 0원인 주문이 나와서, 면 교체 확률을 난이도에 맞춤", "s": "제안으로 정리함"}, p: "50%", cover: "assets/media/cover-ramen.jpg",
+    team: "8인 팀", facts: [["제작", "2주"], ["손님 말투", "15종"]], my: [["기획", "주문 해석 퍼즐 규칙, 정확도·정산 규칙"]], fix: {"t": "1일차 면 교체 주문", "b": "약 20%", "a": "0%", "why": "제일 쉬운 날에 틀리면 0원인 주문이 나와서, 면 교체 확률을 난이도에 맞춤", "s": "제안으로 정리함"}, cover: "assets/media/cover-ramen.jpg",
     docUrl: "docs/ramen.html", revUrl: "docs/ramen-rev.html",
     image: "assets/media/ramen.jpg", thumb: "assets/media/ramen-thumb.jpg", shots: ["assets/media/ramen-02_order.jpg", "assets/media/ramen-03_title.jpg", "assets/media/ramen-04_closing.jpg", "assets/media/ramen-05_settlement.jpg"], repo: "https://github.com/TwincleStakey/Team_ramen", videoUrl: "https://youtu.be/pF59wLZO8Vk",
     intro: "손님이 사투리나 군대 말투로 하는 주문을 알아듣고 그대로 라멘을 만드는 게임입니다. 8인 팀에서 주문 해석 규칙과 정확도·정산 규칙을 맡았습니다.",
@@ -42,7 +42,7 @@ window.GAMES = [
       revise: "제일 쉬운 1일차에 틀리면 0원인 면 교체 주문이 20% 나와서, 면 교체 확률을 난이도에 맞추고 정확도 계산을 고치는 안을 정리함"
     } },
   { id: "horror", title: "야근", sub: "사무실 탈출 공포 게임", genre: "1인칭 공포", year: "2026.08 ~ 09", role: "1인 제작", tier: "main", group: "major", playUrl: "",
-    c: "#101116", k: "#c4261b", a: "#ff6a5c", team: "1인 제작", facts: [["플레이", "약 30분"], ["제작", "2026.08.18 ~ 09.03"]], my: [["맡은 일", "기획, 레벨 구성, 연출, 스크립트"]], fix: {"t": "잡히면 다시 하는 구간", "b": "처음부터 30분", "a": "추격만", "why": "이미 본 연출을 반복하면 무섭지 않고 귀찮아져서, 추격 직전에서 다시 시작하게 함", "s": "설계만 함"}, p: "88%", cover: "assets/media/cover-horror.jpg", loop: "assets/media/loop-horror.mp4",
+    team: "1인 제작", facts: [["플레이", "약 30분"], ["제작", "2026.08.18 ~ 09.03"]], my: [["맡은 일", "기획, 레벨 구성, 연출, 스크립트"]], fix: {"t": "잡히면 다시 하는 구간", "b": "처음부터 30분", "a": "추격만", "why": "이미 본 연출을 반복하면 무섭지 않고 귀찮아져서, 추격 직전에서 다시 시작하게 함", "s": "설계만 함"}, cover: "assets/media/cover-horror.jpg",
     docUrl: "docs/horror.html", revUrl: "docs/horror-rev.html",
     image: "assets/media/horror.jpg", thumb: "assets/media/horror-thumb.jpg", video: "assets/media/horror.mp4", shots: ["assets/media/horror-02_title.jpg", "assets/media/horror-03_intro.jpg", "assets/media/horror-04_blackout.jpg", "assets/media/horror-05_chase.jpg"],
     intro: "야근하다가 정전된 사무실에서 손전등 하나로 전기를 켜고, 괴물을 피해 비상구로 탈출하는 30분짜리 1인칭 공포 게임입니다.",
@@ -54,7 +54,7 @@ window.GAMES = [
       revise: "잡히면 30분을 처음부터 다시 해야 해서, 추격 직전에서 다시 시작하게 하고 문 닫기와 유도등을 추가함"
     } },
   { id: "platformer", title: "2D 플랫포머", sub: "픽셀 액션 플랫포머", genre: "2D 액션", year: "2026.06 ~ 07", role: "1인 제작", tier: "main", group: "major", playUrl: "",
-    c: "#2b1f38", k: "#7b3a94", a: "#ff9d52", team: "1인 제작", facts: [["플레이", "10~20분"], ["스테이지", "3개"]], my: [["맡은 일", "기획, 전투와 보스 구현, 레벨 구성"]], fix: {"t": "늑대를 잡는 공격 횟수", "b": "8번", "a": "6번", "why": "모든 공격 피해가 1이라 너무 오래 때려야 해서, 3타째와 대시 공격 피해를 2로 올림", "s": "설계만 함"}, p: "85%", cover: "assets/media/cover-platformer.jpg", loop: "assets/media/loop-platformer.mp4",
+    team: "1인 제작", facts: [["플레이", "10~20분"], ["스테이지", "3개"]], my: [["맡은 일", "기획, 전투와 보스 구현, 레벨 구성"]], fix: {"t": "늑대를 잡는 공격 횟수", "b": "8번", "a": "6번", "why": "모든 공격 피해가 1이라 너무 오래 때려야 해서, 3타째와 대시 공격 피해를 2로 올림", "s": "설계만 함"}, cover: "assets/media/cover-platformer.jpg",
     docUrl: "docs/platformer.html", revUrl: "docs/platformer-rev.html",
     image: "assets/media/platformer.jpg", thumb: "assets/media/platformer-thumb.jpg", video: "assets/media/platformer.mp4", shots: ["assets/media/platformer-02_title.jpg", "assets/media/platformer-03_stage1.jpg", "assets/media/platformer-04_stage2.jpg", "assets/media/platformer-05_boss.jpg"],
     intro: "3연속 공격과 대시로 숲을 지나 드래곤을 쓰러뜨리는 2D 액션 게임입니다. Unity 기본 템플릿에서 시작해서 근접 전투, 적 AI, 보스전을 추가했습니다.",
@@ -66,7 +66,7 @@ window.GAMES = [
       revise: "모든 공격 피해가 1이라 늑대 하나를 8번 때려야 해서, 3타째와 대시 공격 피해를 2로 올림"
     } },
   { id: "lastplatform", title: "LAST PLATFORM", sub: "소셜 스텔스 파티게임", genre: "온라인 파티", year: "2026.08 ~ 진행 중", role: "1인 제작", tier: "main", group: "major", playUrl: "",
-    c: "#1f3f8f", k: "#24479e", a: "#ffd23e", team: "1인 제작", facts: [["인원", "2~10명"], ["NPC", "최대 100명"]], my: [["맡은 일", "기획, 구현"]], fix: {"t": "NPC를 찼을 때 쿨타임", "b": "3초", "a": "6초", "why": "NPC를 막 차도 손해가 없어서, 쿨타임을 늘리고 내 위치가 3초 동안 들키게 함", "s": "설계만 함"}, p: "45%", cover: "assets/media/cover-lastplatform.jpg", loop: "assets/media/loop-lastplatform.mp4",
+    team: "1인 제작", facts: [["인원", "2~10명"], ["NPC", "최대 100명"]], my: [["맡은 일", "기획, 구현"]], fix: {"t": "NPC를 찼을 때 쿨타임", "b": "3초", "a": "6초", "why": "NPC를 막 차도 손해가 없어서, 쿨타임을 늘리고 내 위치가 3초 동안 들키게 함", "s": "설계만 함"}, cover: "assets/media/cover-lastplatform.jpg",
     docUrl: "docs/lastplatform.html", revUrl: "docs/lastplatform-rev.html",
     image: "assets/media/lastplatform.jpg", thumb: "assets/media/lastplatform-thumb.jpg", video: "assets/media/lastplatform.mp4", shots: ["assets/media/lastplatform-02_concourse.jpg", "assets/media/lastplatform-03_tag.jpg", "assets/media/lastplatform-04_takedown.jpg", "assets/media/lastplatform-05_crowd.jpg"],
     intro: "지하철 대합실에서 NPC인 척하면서, 누가 진짜 사람인지 찾아내 킥 한 방으로 탈락시키는 온라인 파티게임입니다. 2~10명이 하고 지금 개발 중입니다.",
@@ -78,7 +78,7 @@ window.GAMES = [
       revise: "NPC를 막 차도 손해가 없어서 쿨타임을 늘리고 내 위치가 들키게 함. 두 명 남았을 때 안 끝나는 문제는 힌트를 더 자주 줘서 막음"
     } },
   { id: "lastrobot", title: "LAST ROBOT", sub: "침수 마을 배틀로얄 FPS", genre: "1인칭 슈터 · 배틀로얄", year: "2026.08 ~ 진행 중", role: "1인 제작", tier: "main", group: "major", playUrl: "",
-    c: "#175460", k: "#0f6575", a: "#a5efe0", team: "1인 제작", facts: [["인원", "32명"], ["한 판", "약 5분"]], my: [["맡은 일", "기획, 구현"]], fix: {"t": "첫 싸움이 늦을 때 대기 시간", "b": "45초", "a": "30초", "why": "시작하고 1분 동안 아무도 못 만나는 문제를 줄이려고, 자기장 1단계 대기를 줄임", "s": "설계만 함"}, p: "88%", cover: "assets/media/cover-lastrobot.jpg",
+    team: "1인 제작", facts: [["인원", "32명"], ["한 판", "약 5분"]], my: [["맡은 일", "기획, 구현"]], fix: {"t": "첫 싸움이 늦을 때 대기 시간", "b": "45초", "a": "30초", "why": "시작하고 1분 동안 아무도 못 만나는 문제를 줄이려고, 자기장 1단계 대기를 줄임", "s": "설계만 함"}, cover: "assets/media/cover-lastrobot.jpg",
     docUrl: "docs/lastrobot.html", revUrl: "docs/lastrobot-rev.html",
     image: "assets/media/lastrobot.jpg", thumb: "assets/media/lastrobot-thumb.jpg", shots: ["assets/media/lastrobot-02_firing.jpg", "assets/media/lastrobot-04_mech.jpg"],
     intro: "물에 잠긴 마을에서 32명이 싸워 마지막 한 명이 남는 1인칭 배틀로얄입니다. 파밍 없이 모두 같은 총으로 시작하고, 솔로에서는 AI 31명과 싸웁니다. 지금 개발 중입니다.",
