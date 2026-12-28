@@ -1,63 +1,23 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CRASH 게임 기획서</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<style>:root{--bg:#1f1f23;--line:#33333a;--soft:#2a2a30;--text:#e9e6df;--sub:#a8a49b;--gold:#cfa24a}
-*{box-sizing:border-box}
-html{background:var(--bg)}
-body{margin:0;padding:40px 44px 80px;color:var(--text);font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:15.5px;line-height:1.75;word-break:keep-all;-webkit-font-smoothing:antialiased}
-main{max-width:860px;margin:0 auto}
-h1{font-size:1.7rem;line-height:1.3;letter-spacing:-.02em;margin:0 0 14px}
-h1+p{color:var(--sub);margin:0 0 8px}
-h2{font-size:1.2rem;margin:52px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--text)}
-h3{font-size:1.02rem;margin:32px 0 10px;color:var(--gold)}
-p{margin:10px 0}
-ul,ol{padding-left:1.3em;margin:8px 0}
-li{margin:4px 0}
-li>ul,li>ol{margin:4px 0}
-strong{font-weight:650}
-code{font-family:"IBM Plex Mono","D2Coding",Consolas,monospace;font-size:.86em;background:var(--soft);padding:1px 5px}
-a{color:var(--gold)}
-.tw{overflow-x:auto;margin:14px 0 18px}
-table{border-collapse:collapse;width:100%;font-size:.93rem;line-height:1.55}
-th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}
-th{color:var(--sub);font-weight:600;border-bottom:1px solid var(--sub);white-space:nowrap}
-td:first-child{white-space:nowrap}
-tr:last-child td{border-bottom:1px solid var(--line)}
-@media (max-width:640px){body{padding:24px 18px 56px;font-size:15px}td:first-child{white-space:normal}}
-@media print{html,body{background:#fff;color:#111}:root{--text:#111;--sub:#555;--line:#ccc;--soft:#eee;--gold:#8a6414}}
-img{max-width:100%;height:auto;display:block}
-figure{margin:22px 0 26px}
-figure img{width:100%;border:1px solid var(--line)}
-figcaption{color:var(--sub);font-size:.86rem;margin-top:8px;line-height:1.5}
-.hero{margin:18px 0 8px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 26px}
-.pair figure{margin:0}
-.pair img{aspect-ratio:16/9;object-fit:cover}
-@media (min-width:641px){.pair:has(figure:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}}
-blockquote{margin:18px 0;padding:14px 18px;background:var(--soft);border-left:3px solid var(--gold);color:var(--text)}
-blockquote p{margin:4px 0}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 8px}
-.card{background:var(--soft);padding:14px 16px;border-top:2px solid var(--gold)}
-.card b{display:block;margin-bottom:6px;font-size:.95rem}
-.card span{color:var(--sub);font-size:.88rem;line-height:1.55;display:block}
-.bar{display:inline-block;height:10px;background:var(--gold);border-radius:2px;vertical-align:middle}
-@media (max-width:640px){.pair,.cards{grid-template-columns:1fr}}
-table.desc th{color:var(--gold);font-size:.86rem;border-bottom:0;padding:12px 16px 0}
-table.desc td,table.desc td:first-child{white-space:normal;padding:4px 16px 14px;border-bottom:0!important}
-table.desc{background:var(--soft);border-left:3px solid var(--gold)}
-table.wide1 td:first-child{white-space:normal;width:34%}
-figure.flow{overflow-x:auto}
-figure.flow img{border:0;border-radius:10px}
-@media (max-width:640px){figure.flow img{min-width:680px;width:680px;max-width:none}figure.fig img{min-width:560px;width:560px}td{min-width:84px}}
-</style></head><body><main>
+<link rel="stylesheet" href="../assets/doc.css?v=20261228a"></head>
+<body class="alone" style="--c:#43200a;--k:#a65a00;--a:#ffc62e">
+<header class="dbar"><div><a class="g" href="../case.html?id=crash">CRASH</a><span class="now">기획서</span><a href="crash-rev.html">보완 기획서</a><button type="button" class="print">인쇄 · PDF 저장</button></div></header>
+<div class="read">
+<nav class="toc" aria-label="목차"><button type="button" aria-expanded="false"><b>목차</b><span></span></button><ol><li><a href="#x1">게임 개요</a></li><li><a href="#x2">게임 흐름</a><ol><li><a href="#x2-1">플레이 화면</a></li></ol></li><li><a href="#s1">1. 무기</a><ol><li><a href="#s1-1">처리 순서</a></li><li><a href="#s1-2">공격 유형</a></li><li><a href="#s1-3">무기별 특색</a></li><li><a href="#s1-4">피해와 공격 간격</a></li><li><a href="#s1-5">예외 처리</a></li></ol></li><li><a href="#s2">2. 전투·상태이상</a><ol><li><a href="#s2-1">처리 순서</a></li><li><a href="#s2-2">상태이상</a></li><li><a href="#s2-3">기절</a></li><li><a href="#s2-4">자연 회복</a></li><li><a href="#s2-5">예외 처리</a></li></ol></li><li><a href="#s3">3. 염력</a><ol><li><a href="#s3-1">처리 순서</a></li><li><a href="#s3-2">무게와 이동 속도</a></li><li><a href="#s3-3">예외 처리</a></li></ol></li><li><a href="#s4">4. 플레이어 조작</a><ol><li><a href="#s4-1">입력</a></li><li><a href="#s4-2">달리기와 스태미나</a></li><li><a href="#s4-3">상태이상 중 조작</a></li><li><a href="#s4-4">예외 처리</a></li></ol></li><li><a href="#s5">5. 경비 행동</a><ol><li><a href="#s5-1">처리 순서</a></li><li><a href="#s5-2">감지</a></li><li><a href="#s5-3">추격과 공격</a></li><li><a href="#s5-4">경비 피격과 기절</a></li><li><a href="#s5-5">예외 처리</a></li></ol></li><li><a href="#s6">6. 정산·순위</a><ol><li><a href="#s6-1">처리 순서</a></li><li><a href="#s6-2">정산율</a></li><li><a href="#s6-3">정산 예시</a></li><li><a href="#s6-4">금액이 같을 때</a></li><li><a href="#s6-5">예외 처리</a></li></ol></li><li><a href="#s7">7. 가시성</a><ol><li><a href="#s7-1">처리 순서</a></li><li><a href="#s7-2">예외 처리</a></li></ol></li><li><a href="#s8">8. 가이드</a><ol><li><a href="#s8-1">처리 순서</a></li><li><a href="#s8-2">도움말 목록</a></li><li><a href="#s8-3">예외 처리</a></li></ol></li><li><a href="#s9">9. 그 외 시스템 (팀 작업)</a><ol><li><a href="#s9-1">탈출로</a></li><li><a href="#s9-2">보안과 신고</a></li><li><a href="#s9-3">금품과 감정</a></li><li><a href="#s9-4">개인 미션</a></li></ol></li><li><a href="#s10">10. 맡은 그래픽</a></li></ol></nav>
+<main class="doc">
+<div class="doc-top">
 <h1>CRASH 게임 기획서</h1>
 <blockquote>
 <p>염력을 쓰는 외계인이 되어 밤의 은행을 털고, 남보다 비싼 물건을 챙겨 탈출하는 1인칭 멀티플레이 게임</p>
 </blockquote>
 <figure><img src="../assets/media/crash.jpg" alt="메인 화면" width="1600" height="900" loading="lazy"><figcaption>메인 화면</figcaption></figure>
 
-<h2>게임 개요</h2>
+</div>
+<h2 id="x1">게임 개요</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -109,7 +69,7 @@ figure.flow img{border:0;border-radius:10px}
 </tbody>
 </table></div>
 <p>1~8번은 직접 기획한 부분이고, 9번은 팀에서 만든 시스템 중에 이어지는 내용만 적음. 규칙과 수치는 2026년 12월 24일 빌드에 들어간 값임. 개발하면서 팀에서 바꾼 것도 있고, 아직 개발 중이라 더 바뀔 수 있음.</p>
-<h2>게임 흐름</h2>
+<h2 id="x2">게임 흐름</h2>
 <figure class="flow"><img src="../assets/media/flow-crash-1.png" alt="처리 순서 그림" width="1736" height="724" loading="lazy"></figure>
 
 <div class="tw"><table>
@@ -160,7 +120,7 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <figure><img src="../assets/media/crash-02_loading.jpg" alt="로딩 화면" width="960" height="540" loading="lazy"><figcaption>로딩 화면</figcaption></figure>
 
-<h3>플레이 화면</h3>
+<h3 id="x2-1">플레이 화면</h3>
 <figure><img src="../assets/media/num-crash.jpg" alt="번호를 붙인 게임 화면" width="1600" height="900" loading="lazy"></figure>
 
 <div class="tw"><table>
@@ -219,7 +179,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>1. 무기</h2>
+<h2 id="s1"><span class="n">1</span>무기</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -236,7 +196,7 @@ figure.flow img{border:0;border-radius:10px}
 
 <div class="pair"><figure><img src="../assets/media/crash-13_hammer.jpg" alt="염력으로 든 망치" width="1600" height="900" loading="lazy"><figcaption>염력으로 든 망치</figcaption></figure><figure><img src="../assets/media/crash-14_throw.jpg" alt="파란 병을 던지기 전에 보이는 길과 범위" width="1600" height="900" loading="lazy"><figcaption>파란 병을 던지기 전에 보이는 길과 범위</figcaption></figure></div>
 
-<h3>처리 순서</h3>
+<h3 id="s1-1">처리 순서</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -271,7 +231,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>공격 유형</h3>
+<h3 id="s1-2">공격 유형</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -309,7 +269,7 @@ figure.flow img{border:0;border-radius:10px}
 
 <div class="pair"><figure><img src="../assets/media/crash-w_flashbang.jpg" alt="섬광탄" width="1280" height="720" loading="lazy"><figcaption>섬광탄</figcaption></figure><figure><img src="../assets/media/crash-w_keg.jpg" alt="맥주통" width="1280" height="720" loading="lazy"><figcaption>맥주통</figcaption></figure><figure><img src="../assets/media/crash-w_blue_bottle.jpg" alt="파란 병" width="1280" height="720" loading="lazy"><figcaption>파란 병</figcaption></figure></div>
 
-<h3>무기별 특색</h3>
+<h3 id="s1-3">무기별 특색</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -378,7 +338,7 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <figure class="flow fig"><img src="../assets/media/fig-crash-range.png" alt="효과가 닿는 범위" width="1720" height="516" loading="lazy"><figcaption>효과가 닿는 범위</figcaption></figure>
 
-<h3>피해와 공격 간격</h3>
+<h3 id="s1-4">피해와 공격 간격</h3>
 <p>플레이어 최대 HP는 100임.</p>
 <figure class="flow fig"><img src="../assets/media/fig-crash-hits.png" alt="기절할 때까지 맞는 횟수" width="1720" height="636" loading="lazy"><figcaption>기절할 때까지 맞는 횟수</figcaption></figure>
 
@@ -478,7 +438,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>예외 처리</h3>
+<h3 id="s1-5">예외 처리</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -517,7 +477,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>2. 전투·상태이상</h2>
+<h2 id="s2"><span class="n">2</span>전투·상태이상</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -530,7 +490,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>처리 순서</h3>
+<h3 id="s2-1">처리 순서</h3>
 <figure class="flow"><img src="../assets/media/flow-crash-2.png" alt="처리 순서 그림" width="1736" height="772" loading="lazy"></figure>
 
 <div class="tw"><table>
@@ -579,7 +539,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>상태이상</h3>
+<h3 id="s2-2">상태이상</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -658,7 +618,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>기절</h3>
+<h3 id="s2-3">기절</h3>
 <div class="pair"><figure><img src="../assets/media/crash-04_stun.jpg" alt="일반 기절" width="1600" height="900" loading="lazy"><figcaption>일반 기절</figcaption></figure><figure><img src="../assets/media/crash-05_caught.jpg" alt="경비에게 붙잡힘" width="960" height="540" loading="lazy"><figcaption>경비에게 붙잡힘</figcaption></figure></div>
 
 <div class="tw"><table>
@@ -692,7 +652,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>자연 회복</h3>
+<h3 id="s2-4">자연 회복</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -711,7 +671,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>예외 처리</h3>
+<h3 id="s2-5">예외 처리</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -742,7 +702,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>3. 염력</h2>
+<h2 id="s3"><span class="n">3</span>염력</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -755,7 +715,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>처리 순서</h3>
+<h3 id="s3-1">처리 순서</h3>
 <figure class="flow"><img src="../assets/media/flow-crash-3.png" alt="처리 순서 그림" width="1736" height="724" loading="lazy"></figure>
 
 <div class="tw"><table>
@@ -800,7 +760,7 @@ figure.flow img{border:0;border-radius:10px}
 </tbody>
 </table></div>
 <p>금품은 염력으로 들 수 없음. 인벤토리에 넣어야 가져갈 수 있음.</p>
-<h3>무게와 이동 속도</h3>
+<h3 id="s3-2">무게와 이동 속도</h3>
 <p>인벤토리와 염력으로 든 대상의 무게를 합산함.</p>
 <figure class="flow fig"><img src="../assets/media/fig-crash-weight.png" alt="무게에 따라 느려지는 정도" width="1720" height="512" loading="lazy"><figcaption>무게에 따라 느려지는 정도</figcaption></figure>
 
@@ -835,7 +795,7 @@ figure.flow img{border:0;border-radius:10px}
 </tbody>
 </table></div>
 <p>50kg부터 100kg까지는 무게만큼 조금씩 느려짐. 기절한 플레이어는 40kg으로 계산함.</p>
-<h3>예외 처리</h3>
+<h3 id="s3-3">예외 처리</h3>
 <div class="tw"><table class="wide1">
 <thead>
 <tr>
@@ -866,7 +826,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>4. 플레이어 조작</h2>
+<h2 id="s4"><span class="n">4</span>플레이어 조작</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -881,7 +841,7 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <figure><img src="../assets/media/crash-12_controls.jpg" alt="게임 메뉴의 조작표" width="960" height="540" loading="lazy"><figcaption>게임 메뉴의 조작표</figcaption></figure>
 
-<h3>입력</h3>
+<h3 id="s4-1">입력</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -958,7 +918,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>달리기와 스태미나</h3>
+<h3 id="s4-2">달리기와 스태미나</h3>
 <figure class="flow fig"><img src="../assets/media/fig-crash-speed.png" alt="플레이어와 경비 속도" width="1720" height="508" loading="lazy"><figcaption>플레이어와 경비 속도</figcaption></figure>
 
 <div class="tw"><table>
@@ -987,7 +947,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>상태이상 중 조작</h3>
+<h3 id="s4-3">상태이상 중 조작</h3>
 <p>○ 가능 · △ 조건부 · × 불가</p>
 <div class="tw"><table>
 <thead>
@@ -1052,7 +1012,7 @@ figure.flow img{border:0;border-radius:10px}
 </tbody>
 </table></div>
 <p>가스통에 날아가면 땅에 닿을 때까지 조작할 수 없음. 조작 반전 중에는 이동 키가 반대로 됨. 찌그러짐과 춤은 걸리는 순간 든 물건을 떨어뜨림.</p>
-<h3>예외 처리</h3>
+<h3 id="s4-4">예외 처리</h3>
 <div class="tw"><table class="wide1">
 <thead>
 <tr>
@@ -1079,7 +1039,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>5. 경비 행동</h2>
+<h2 id="s5"><span class="n">5</span>경비 행동</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -1094,7 +1054,7 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <div class="pair"><figure><img src="../assets/media/crash-18_guard.jpg" alt="경비" width="1600" height="900" loading="lazy"><figcaption>경비</figcaption></figure><figure><img src="../assets/media/crash-06_report.jpg" alt="신고 접수" width="1600" height="900" loading="lazy"><figcaption>신고 접수</figcaption></figure></div>
 
-<h3>처리 순서</h3>
+<h3 id="s5-1">처리 순서</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1121,7 +1081,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>감지</h3>
+<h3 id="s5-2">감지</h3>
 <figure class="flow fig"><img src="../assets/media/fig-crash-guard.png" alt="경비가 플레이어를 감지하는 범위" width="1720" height="696" loading="lazy"><figcaption>경비가 플레이어를 감지하는 범위</figcaption></figure>
 
 <div class="tw"><table>
@@ -1146,7 +1106,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>추격과 공격</h3>
+<h3 id="s5-3">추격과 공격</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1174,7 +1134,7 @@ figure.flow img{border:0;border-radius:10px}
 </tbody>
 </table></div>
 <p>달리기(4m)가 추격(3.5m)보다 빠르지만 스태미나는 5초면 다 떨어짐. 달리는 동안 숨을 곳을 찾아야 함.</p>
-<h3>경비 피격과 기절</h3>
+<h3 id="s5-4">경비 피격과 기절</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1197,7 +1157,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>예외 처리</h3>
+<h3 id="s5-5">예외 처리</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1228,7 +1188,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>6. 정산·순위</h2>
+<h2 id="s6"><span class="n">6</span>정산·순위</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -1243,7 +1203,7 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <div class="pair"><figure><img src="../assets/media/crash-08_result.jpg" alt="결과 화면" width="1536" height="864" loading="lazy"><figcaption>결과 화면</figcaption></figure><figure><img src="../assets/media/crash-17_summary.jpg" alt="게임 요약 (금액은 예시)" width="1600" height="900" loading="lazy"><figcaption>게임 요약 (금액은 예시)</figcaption></figure></div>
 
-<h3>처리 순서</h3>
+<h3 id="s6-1">처리 순서</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1274,7 +1234,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>정산율</h3>
+<h3 id="s6-2">정산율</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1299,7 +1259,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>정산 예시</h3>
+<h3 id="s6-3">정산 예시</h3>
 <p>감정한 금품 A(2,700원)와 감정 안 한 금품 B(2,200원)를 가진 경우. 개인 미션 보너스는 10%.</p>
 <figure class="flow fig"><img src="../assets/media/fig-crash-settle.png" alt="예시 금액 비교" width="1720" height="432" loading="lazy"><figcaption>예시 금액 비교</figcaption></figure>
 
@@ -1333,7 +1293,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>금액이 같을 때</h3>
+<h3 id="s6-4">금액이 같을 때</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1370,7 +1330,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>예외 처리</h3>
+<h3 id="s6-5">예외 처리</h3>
 <div class="tw"><table class="wide1">
 <thead>
 <tr>
@@ -1397,7 +1357,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>7. 가시성</h2>
+<h2 id="s7"><span class="n">7</span>가시성</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -1412,7 +1372,7 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <figure><img src="../assets/media/crash-09_outline.jpg" alt="테두리가 표시된 도구와 무기 (오른쪽 끝은 스캔한 금품)" width="1600" height="899" loading="lazy"><figcaption>테두리가 표시된 도구와 무기 (오른쪽 끝은 스캔한 금품)</figcaption></figure>
 
-<h3>처리 순서</h3>
+<h3 id="s7-1">처리 순서</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1454,7 +1414,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>예외 처리</h3>
+<h3 id="s7-2">예외 처리</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1481,7 +1441,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>8. 가이드</h2>
+<h2 id="s8"><span class="n">8</span>가이드</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -1496,7 +1456,7 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <figure><img src="../assets/media/crash-10_guide.jpg" alt="화면 오른쪽에 뜨는 도움말 카드" width="960" height="540" loading="lazy"><figcaption>화면 오른쪽에 뜨는 도움말 카드</figcaption></figure>
 
-<h3>처리 순서</h3>
+<h3 id="s8-1">처리 순서</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1521,7 +1481,7 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <figure><img src="../assets/media/crash-rev-04_icons.jpg" alt="도움말 카드에 들어가는 아이콘" width="1020" height="710" loading="lazy"><figcaption>도움말 카드에 들어가는 아이콘</figcaption></figure>
 
-<h3>도움말 목록</h3>
+<h3 id="s8-2">도움말 목록</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1603,7 +1563,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>예외 처리</h3>
+<h3 id="s8-3">예외 처리</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1622,11 +1582,11 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>9. 그 외 시스템 (팀 작업)</h2>
+<h2 id="s9"><span class="n">9</span>그 외 시스템 (팀 작업)</h2>
 <p>위 시스템과 이어지는 내용만 적음.</p>
 <div class="pair"><figure><img src="../assets/media/crash-07_escape.jpg" alt="차량 탈출로" width="1600" height="900" loading="lazy"><figcaption>차량 탈출로</figcaption></figure><figure><img src="../assets/media/crash-11_mission.jpg" alt="개인 미션 선택" width="1600" height="900" loading="lazy"><figcaption>개인 미션 선택</figcaption></figure></div>
 
-<h3>탈출로</h3>
+<h3 id="s9-1">탈출로</h3>
 <p>시작하고 2분 뒤에 열림. 신고되면 순서대로 하나씩 봉쇄되고, 하나가 닫힐 때까지 4분씩 걸림.</p>
 <div class="tw"><table>
 <thead>
@@ -1660,7 +1620,7 @@ figure.flow img{border:0;border-radius:10px}
 </tbody>
 </table></div>
 <p>정원을 넘으면 구역에 먼저 들어온 순서대로 탐. 한 번 쓴 탈출로는 닫히고, 아무도 못 타면 10초 뒤에 다시 시도할 수 있음.</p>
-<h3>보안과 신고</h3>
+<h3 id="s9-2">보안과 신고</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1687,7 +1647,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>금품과 감정</h3>
+<h3 id="s9-3">금품과 감정</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1718,7 +1678,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>개인 미션</h3>
+<h3 id="s9-4">개인 미션</h3>
 <p>라운드 시작 전에 15종 중 3개가 나오고, 보수를 보고 하나를 고름. 탈출과 미션을 모두 성공해야 보너스를 받음. 인원이 적으면 안 나오는 미션도 있음.</p>
 <div class="tw"><table>
 <thead>
@@ -1806,7 +1766,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>10. 맡은 그래픽</h2>
+<h2 id="s10"><span class="n">10</span>맡은 그래픽</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -1852,4 +1812,5 @@ figure.flow img{border:0;border-radius:10px}
 </tbody>
 </table></div>
 <p>배지, 테두리, 도움말, 투척 범위를 고친 과정은 <a href="crash-rev.html">보완 기획서</a>에 정리함.</p>
-</main></body></html>
+</main></div>
+<script src="../assets/doc.js?v=20261228a"></script></body></html>

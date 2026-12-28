@@ -1,63 +1,23 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SHOWDOWN 보완 기획서</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<style>:root{--bg:#1f1f23;--line:#33333a;--soft:#2a2a30;--text:#e9e6df;--sub:#a8a49b;--gold:#cfa24a}
-*{box-sizing:border-box}
-html{background:var(--bg)}
-body{margin:0;padding:40px 44px 80px;color:var(--text);font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:15.5px;line-height:1.75;word-break:keep-all;-webkit-font-smoothing:antialiased}
-main{max-width:860px;margin:0 auto}
-h1{font-size:1.7rem;line-height:1.3;letter-spacing:-.02em;margin:0 0 14px}
-h1+p{color:var(--sub);margin:0 0 8px}
-h2{font-size:1.2rem;margin:52px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--text)}
-h3{font-size:1.02rem;margin:32px 0 10px;color:var(--gold)}
-p{margin:10px 0}
-ul,ol{padding-left:1.3em;margin:8px 0}
-li{margin:4px 0}
-li>ul,li>ol{margin:4px 0}
-strong{font-weight:650}
-code{font-family:"IBM Plex Mono","D2Coding",Consolas,monospace;font-size:.86em;background:var(--soft);padding:1px 5px}
-a{color:var(--gold)}
-.tw{overflow-x:auto;margin:14px 0 18px}
-table{border-collapse:collapse;width:100%;font-size:.93rem;line-height:1.55}
-th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}
-th{color:var(--sub);font-weight:600;border-bottom:1px solid var(--sub);white-space:nowrap}
-td:first-child{white-space:nowrap}
-tr:last-child td{border-bottom:1px solid var(--line)}
-@media (max-width:640px){body{padding:24px 18px 56px;font-size:15px}td:first-child{white-space:normal}}
-@media print{html,body{background:#fff;color:#111}:root{--text:#111;--sub:#555;--line:#ccc;--soft:#eee;--gold:#8a6414}}
-img{max-width:100%;height:auto;display:block}
-figure{margin:22px 0 26px}
-figure img{width:100%;border:1px solid var(--line)}
-figcaption{color:var(--sub);font-size:.86rem;margin-top:8px;line-height:1.5}
-.hero{margin:18px 0 8px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 26px}
-.pair figure{margin:0}
-.pair img{aspect-ratio:16/9;object-fit:cover}
-@media (min-width:641px){.pair:has(figure:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}}
-blockquote{margin:18px 0;padding:14px 18px;background:var(--soft);border-left:3px solid var(--gold);color:var(--text)}
-blockquote p{margin:4px 0}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 8px}
-.card{background:var(--soft);padding:14px 16px;border-top:2px solid var(--gold)}
-.card b{display:block;margin-bottom:6px;font-size:.95rem}
-.card span{color:var(--sub);font-size:.88rem;line-height:1.55;display:block}
-.bar{display:inline-block;height:10px;background:var(--gold);border-radius:2px;vertical-align:middle}
-@media (max-width:640px){.pair,.cards{grid-template-columns:1fr}}
-table.desc th{color:var(--gold);font-size:.86rem;border-bottom:0;padding:12px 16px 0}
-table.desc td,table.desc td:first-child{white-space:normal;padding:4px 16px 14px;border-bottom:0!important}
-table.desc{background:var(--soft);border-left:3px solid var(--gold)}
-table.wide1 td:first-child{white-space:normal;width:34%}
-figure.flow{overflow-x:auto}
-figure.flow img{border:0;border-radius:10px}
-@media (max-width:640px){figure.flow img{min-width:680px;width:680px;max-width:none}figure.fig img{min-width:560px;width:560px}td{min-width:84px}}
-</style></head><body><main>
+<link rel="stylesheet" href="../assets/doc.css?v=20261228a"></head>
+<body class="alone" style="--c:#8a3f1c;--k:#a3481d;--a:#ffdf9e">
+<header class="dbar"><div><a class="g" href="../case.html?id=showdown">SHOWDOWN</a><a href="showdown.html">기획서</a><span class="now">보완 기획서</span><button type="button" class="print">인쇄 · PDF 저장</button></div></header>
+<div class="read">
+<nav class="toc" aria-label="목차"><button type="button" aria-expanded="false"><b>목차</b><span></span></button><ol><li><a href="#x1">변경 요약</a></li><li><a href="#s1">1. 게임 길이</a><ol><li><a href="#s1-1">왜 고쳤나</a></li><li><a href="#s1-2">판 수 제한</a></li><li><a href="#s1-3">목표 금액</a></li><li><a href="#s1-4">첫 바퀴 보호</a></li></ol></li><li><a href="#s2">2. 베팅 마감</a></li><li><a href="#s3">3. 출전 보상</a><ol><li><a href="#s3-1">보상 비교</a></li></ol></li><li><a href="#s4">4. 나간 사람 처리</a><ol><li><a href="#s4-1">다른 방법과 비교</a></li></ol></li><li><a href="#s5">5. 그대로 둔 것</a></li><li><a href="#s6">6. 확인할 것</a></li></ol></nav>
+<main class="doc">
+<div class="doc-top">
 <h1>SHOWDOWN 보완 기획서</h1>
 <blockquote>
 <p>처음 규칙을 시뮬레이션으로 돌려보고 바꾼 문서. 한 게임을 평균 20분에 끝내는 걸 목표로 잡음.</p>
 </blockquote>
 <figure><img src="../assets/media/showdown-08_result.jpg" alt="최종 결과. 14판이 끝나고 소지금 1위가 우승" width="1600" height="900" loading="lazy"><figcaption>최종 결과. 14판이 끝나고 소지금 1위가 우승</figcaption></figure>
 
-<h2>변경 요약</h2>
+</div>
+<h2 id="x1">변경 요약</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -118,7 +78,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>1. 게임 길이</h2>
+<h2 id="s1"><span class="n">1</span>게임 길이</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -131,7 +91,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>왜 고쳤나</h3>
+<h3 id="s1-1">왜 고쳤나</h3>
 <p>게임 코드의 배당, 정산, 출전 순서, AI 베팅을 그대로 옮겨서 조건마다 3,000~6,000게임씩 돌려봄.</p>
 <div class="tw"><table>
 <thead>
@@ -157,7 +117,7 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <figure class="flow fig"><img src="../assets/media/fig-showdown-length.png" alt="한 게임에 걸리는 시간. 변경 전은 매 판 소지금 절반을 걸 때" width="1720" height="344" loading="lazy"><figcaption>한 게임에 걸리는 시간. 변경 전은 매 판 소지금 절반을 걸 때</figcaption></figure>
 
-<h3>판 수 제한</h3>
+<h3 id="s1-2">판 수 제한</h3>
 <figure class="flow fig"><img src="../assets/media/fig-showdown-round.png" alt="한 판에 걸리는 시간. 변경 후는 베팅 30초 기준" width="1720" height="336" loading="lazy"><figcaption>한 판에 걸리는 시간. 변경 후는 베팅 30초 기준</figcaption></figure>
 
 <div class="tw"><table>
@@ -182,7 +142,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>목표 금액</h3>
+<h3 id="s1-3">목표 금액</h3>
 <blockquote>
 <p>목표 금액 = 인원 × 10 (시작 금액 10)</p>
 </blockquote>
@@ -251,7 +211,7 @@ figure.flow img{border:0;border-radius:10px}
 </tbody>
 </table></div>
 <p>4번 중 3번은 14판까지 가고, 가끔 목표 금액을 먼저 채워서 일찍 끝남. 목표를 더 낮추면(3명 20, 8명 40) 절반이 일찍 끝나지만 평균이 15분으로 줄어서 인원 × 10으로 정함.</p>
-<h3>첫 바퀴 보호</h3>
+<h3 id="s1-4">첫 바퀴 보호</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -270,7 +230,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>2. 베팅 마감</h2>
+<h2 id="s2"><span class="n">2</span>베팅 마감</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -319,7 +279,7 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <figure><img src="../assets/media/mock-showdown-skip.jpg" alt="'이번 판 넘기기' 버튼 예시. 게임에는 아직 없음" width="1600" height="900" loading="lazy"><figcaption>'이번 판 넘기기' 버튼 예시. 게임에는 아직 없음</figcaption></figure>
 
-<h2>3. 출전 보상</h2>
+<h2 id="s3"><span class="n">3</span>출전 보상</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -362,7 +322,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>보상 비교</h3>
+<h3 id="s3-1">보상 비교</h3>
 <figure class="flow fig"><img src="../assets/media/fig-showdown-reward.png" alt="전원 올인일 때 파산으로 끝나는 비율. 괄호는 승리 / 패배 보상" width="1720" height="552" loading="lazy"><figcaption>전원 올인일 때 파산으로 끝나는 비율. 괄호는 승리 / 패배 보상</figcaption></figure>
 
 <div class="tw"><table>
@@ -408,7 +368,7 @@ figure.flow img{border:0;border-radius:10px}
 </tbody>
 </table></div>
 <p>져도 0.5는 받아야 파산한 사람이 다음 출전에서 꼭 돌아올 수 있음. 보상을 2로 올리면 3명 게임에서 1위 돈의 40%가 보상이라 베팅이 덜 중요해짐.</p>
-<h2>4. 나간 사람 처리</h2>
+<h2 id="s4"><span class="n">4</span>나간 사람 처리</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -475,7 +435,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>다른 방법과 비교</h3>
+<h3 id="s4-1">다른 방법과 비교</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -498,7 +458,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>5. 그대로 둔 것</h2>
+<h2 id="s5"><span class="n">5</span>그대로 둔 것</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -525,7 +485,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>6. 확인할 것</h2>
+<h2 id="s6"><span class="n">6</span>확인할 것</h2>
 <figure class="flow fig"><img src="../assets/media/fig-showdown-playtime.png" alt="베팅에 쓰는 시간에 따른 한 게임 예상 시간" width="1720" height="340" loading="lazy"><figcaption>베팅에 쓰는 시간에 따른 한 게임 예상 시간</figcaption></figure>
 
 <div class="tw"><table>
@@ -546,4 +506,5 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-</main></body></html>
+</main></div>
+<script src="../assets/doc.js?v=20261228a"></script></body></html>

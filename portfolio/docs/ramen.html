@@ -1,63 +1,23 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>나의 인생 라멘가게 기획서</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<style>:root{--bg:#1f1f23;--line:#33333a;--soft:#2a2a30;--text:#e9e6df;--sub:#a8a49b;--gold:#cfa24a}
-*{box-sizing:border-box}
-html{background:var(--bg)}
-body{margin:0;padding:40px 44px 80px;color:var(--text);font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:15.5px;line-height:1.75;word-break:keep-all;-webkit-font-smoothing:antialiased}
-main{max-width:860px;margin:0 auto}
-h1{font-size:1.7rem;line-height:1.3;letter-spacing:-.02em;margin:0 0 14px}
-h1+p{color:var(--sub);margin:0 0 8px}
-h2{font-size:1.2rem;margin:52px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--text)}
-h3{font-size:1.02rem;margin:32px 0 10px;color:var(--gold)}
-p{margin:10px 0}
-ul,ol{padding-left:1.3em;margin:8px 0}
-li{margin:4px 0}
-li>ul,li>ol{margin:4px 0}
-strong{font-weight:650}
-code{font-family:"IBM Plex Mono","D2Coding",Consolas,monospace;font-size:.86em;background:var(--soft);padding:1px 5px}
-a{color:var(--gold)}
-.tw{overflow-x:auto;margin:14px 0 18px}
-table{border-collapse:collapse;width:100%;font-size:.93rem;line-height:1.55}
-th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}
-th{color:var(--sub);font-weight:600;border-bottom:1px solid var(--sub);white-space:nowrap}
-td:first-child{white-space:nowrap}
-tr:last-child td{border-bottom:1px solid var(--line)}
-@media (max-width:640px){body{padding:24px 18px 56px;font-size:15px}td:first-child{white-space:normal}}
-@media print{html,body{background:#fff;color:#111}:root{--text:#111;--sub:#555;--line:#ccc;--soft:#eee;--gold:#8a6414}}
-img{max-width:100%;height:auto;display:block}
-figure{margin:22px 0 26px}
-figure img{width:100%;border:1px solid var(--line)}
-figcaption{color:var(--sub);font-size:.86rem;margin-top:8px;line-height:1.5}
-.hero{margin:18px 0 8px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 26px}
-.pair figure{margin:0}
-.pair img{aspect-ratio:16/9;object-fit:cover}
-@media (min-width:641px){.pair:has(figure:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}}
-blockquote{margin:18px 0;padding:14px 18px;background:var(--soft);border-left:3px solid var(--gold);color:var(--text)}
-blockquote p{margin:4px 0}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 8px}
-.card{background:var(--soft);padding:14px 16px;border-top:2px solid var(--gold)}
-.card b{display:block;margin-bottom:6px;font-size:.95rem}
-.card span{color:var(--sub);font-size:.88rem;line-height:1.55;display:block}
-.bar{display:inline-block;height:10px;background:var(--gold);border-radius:2px;vertical-align:middle}
-@media (max-width:640px){.pair,.cards{grid-template-columns:1fr}}
-table.desc th{color:var(--gold);font-size:.86rem;border-bottom:0;padding:12px 16px 0}
-table.desc td,table.desc td:first-child{white-space:normal;padding:4px 16px 14px;border-bottom:0!important}
-table.desc{background:var(--soft);border-left:3px solid var(--gold)}
-table.wide1 td:first-child{white-space:normal;width:34%}
-figure.flow{overflow-x:auto}
-figure.flow img{border:0;border-radius:10px}
-@media (max-width:640px){figure.flow img{min-width:680px;width:680px;max-width:none}figure.fig img{min-width:560px;width:560px}td{min-width:84px}}
-</style></head><body><main>
+<link rel="stylesheet" href="../assets/doc.css?v=20261228a"></head>
+<body class="alone" style="--c:#9c1f10;--k:#b7260f;--a:#ffd35c">
+<header class="dbar"><div><a class="g" href="../case.html?id=ramen">나의 인생 라멘가게</a><span class="now">기획서</span><a href="ramen-rev.html">보완 기획서</a><button type="button" class="print">인쇄 · PDF 저장</button></div></header>
+<div class="read">
+<nav class="toc" aria-label="목차"><button type="button" aria-expanded="false"><b>목차</b><span></span></button><ol><li><a href="#x1">게임 개요</a></li><li><a href="#x2">게임 흐름</a><ol><li><a href="#x2-1">라멘 만드는 화면</a></li></ol></li><li><a href="#s1">1. 주문 해석</a><ol><li><a href="#s1-1">처리 순서</a></li><li><a href="#s1-2">기본 레시피</a></li><li><a href="#s1-3">대사 난이도</a></li><li><a href="#s1-4">날짜별 손님</a></li><li><a href="#s1-5">예외 처리</a></li></ol></li><li><a href="#s2">2. 정확도·정산</a><ol><li><a href="#s2-1">처리 순서</a></li><li><a href="#s2-2">결과 표시</a></li><li><a href="#s2-3">당일 정산표</a></li><li><a href="#s2-4">하루 목표</a></li></ol></li><li><a href="#s3">3. 기획이 바뀐 부분</a></li></ol></nav>
+<main class="doc">
+<div class="doc-top">
 <h1>나의 인생 라멘가게 기획서</h1>
 <blockquote>
 <p>손님이 사투리나 군대 말투로 하는 주문을 알아듣고 그대로 라멘을 만드는 요리 게임.</p>
 </blockquote>
 <figure><img src="../assets/media/ramen-03_title.jpg" alt="타이틀 화면" width="1600" height="900" loading="lazy"><figcaption>타이틀 화면</figcaption></figure>
 
-<h2>게임 개요</h2>
+</div>
+<h2 id="x1">게임 개요</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -101,7 +61,7 @@ figure.flow img{border:0;border-radius:10px}
 </tbody>
 </table></div>
 <p>팀 프로젝트라서 이 문서는 직접 맡은 두 부분만 정리함. 수치는 팀 최종본 기준.</p>
-<h2>게임 흐름</h2>
+<h2 id="x2">게임 흐름</h2>
 <p>노란 칸이 맡은 부분.</p>
 <figure class="flow"><img src="../assets/media/flow-ramen-1.png" alt="처리 순서 그림" width="1736" height="724" loading="lazy"></figure>
 
@@ -148,7 +108,7 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <figure><img src="../assets/media/ramen-02_order.jpg" alt="손님 주문" width="1600" height="900" loading="lazy"><figcaption>손님 주문</figcaption></figure>
 
-<h3>라멘 만드는 화면</h3>
+<h3 id="x2-1">라멘 만드는 화면</h3>
 <figure><img src="../assets/media/num-ramen-cook.jpg" alt="번호를 붙인 게임 화면" width="1600" height="900" loading="lazy"></figure>
 
 <div class="tw"><table>
@@ -202,7 +162,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>1. 주문 해석</h2>
+<h2 id="s1"><span class="n">1</span>주문 해석</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -215,7 +175,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>처리 순서</h3>
+<h3 id="s1-1">처리 순서</h3>
 <figure class="flow"><img src="../assets/media/flow-ramen-2.png" alt="처리 순서 그림" width="1736" height="492" loading="lazy"></figure>
 
 <div class="tw"><table>
@@ -252,7 +212,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>기본 레시피</h3>
+<h3 id="s1-2">기본 레시피</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -287,7 +247,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>대사 난이도</h3>
+<h3 id="s1-3">대사 난이도</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -314,7 +274,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>날짜별 손님</h3>
+<h3 id="s1-4">날짜별 손님</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -372,7 +332,7 @@ figure.flow img{border:0;border-radius:10px}
 <figure class="flow fig"><img src="../assets/media/fig-ramen-days.png" alt="날짜별 손님 수와 대사 난이도" width="1720" height="624" loading="lazy"><figcaption>날짜별 손님 수와 대사 난이도</figcaption></figure>
 
 <p>3일차까지는 새 메뉴로, 4일차부터는 돌려 말하는 손님을 늘려서 어렵게 만듦.</p>
-<h3>예외 처리</h3>
+<h3 id="s1-5">예외 처리</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -395,7 +355,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>2. 정확도·정산</h2>
+<h2 id="s2"><span class="n">2</span>정확도·정산</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -408,7 +368,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>처리 순서</h3>
+<h3 id="s2-1">처리 순서</h3>
 <figure class="flow"><img src="../assets/media/flow-ramen-3.png" alt="처리 순서 그림" width="1736" height="492" loading="lazy"></figure>
 
 <div class="tw"><table>
@@ -482,7 +442,7 @@ figure.flow img{border:0;border-radius:10px}
 <figure class="flow fig"><img src="../assets/media/fig-ramen-example.png" alt="빠진 토핑 하나가 오차 1" width="1720" height="364" loading="lazy"><figcaption>빠진 토핑 하나가 오차 1</figcaption></figure>
 
 <p>정확도는 100 − 1 ÷ 6 × 100 = 83.3%, 판매가는 8,333원.</p>
-<h3>결과 표시</h3>
+<h3 id="s2-2">결과 표시</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -513,7 +473,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>당일 정산표</h3>
+<h3 id="s2-3">당일 정산표</h3>
 <figure><img src="../assets/media/num-ramen-settle.jpg" alt="번호를 붙인 게임 화면" width="1600" height="900" loading="lazy"></figure>
 
 <div class="tw"><table>
@@ -557,7 +517,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>하루 목표</h3>
+<h3 id="s2-4">하루 목표</h3>
 <blockquote>
 <p>목표 매출 = 손님 수 × 7,000원</p>
 </blockquote>
@@ -606,7 +566,7 @@ figure.flow img{border:0;border-radius:10px}
 </tbody>
 </table></div>
 <p>통과 기준은 매일 평균 70%로 같게 두고, 손님 수와 대사로만 어렵게 만듦.</p>
-<h2>3. 기획이 바뀐 부분</h2>
+<h2 id="s3"><span class="n">3</span>기획이 바뀐 부분</h2>
 <figure><img src="../assets/media/ramen-04_closing.jpg" alt="영업이 끝나면 목표 매출을 넘겼는지 확인" width="1600" height="900" loading="lazy"><figcaption>영업이 끝나면 목표 매출을 넘겼는지 확인</figcaption></figure>
 
 <div class="tw"><table>
@@ -636,4 +596,5 @@ figure.flow img{border:0;border-radius:10px}
 </tbody>
 </table></div>
 <p>목표 매출이 생기면서 0원 한 번이 훨씬 아파짐. 이 부분을 계산해 보고 고친 내용은 <a href="ramen-rev.html">보완 기획서</a> 참고.</p>
-</main></body></html>
+</main></div>
+<script src="../assets/doc.js?v=20261228a"></script></body></html>

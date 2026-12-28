@@ -1,63 +1,23 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SHOWDOWN 게임 기획서</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<style>:root{--bg:#1f1f23;--line:#33333a;--soft:#2a2a30;--text:#e9e6df;--sub:#a8a49b;--gold:#cfa24a}
-*{box-sizing:border-box}
-html{background:var(--bg)}
-body{margin:0;padding:40px 44px 80px;color:var(--text);font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:15.5px;line-height:1.75;word-break:keep-all;-webkit-font-smoothing:antialiased}
-main{max-width:860px;margin:0 auto}
-h1{font-size:1.7rem;line-height:1.3;letter-spacing:-.02em;margin:0 0 14px}
-h1+p{color:var(--sub);margin:0 0 8px}
-h2{font-size:1.2rem;margin:52px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--text)}
-h3{font-size:1.02rem;margin:32px 0 10px;color:var(--gold)}
-p{margin:10px 0}
-ul,ol{padding-left:1.3em;margin:8px 0}
-li{margin:4px 0}
-li>ul,li>ol{margin:4px 0}
-strong{font-weight:650}
-code{font-family:"IBM Plex Mono","D2Coding",Consolas,monospace;font-size:.86em;background:var(--soft);padding:1px 5px}
-a{color:var(--gold)}
-.tw{overflow-x:auto;margin:14px 0 18px}
-table{border-collapse:collapse;width:100%;font-size:.93rem;line-height:1.55}
-th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}
-th{color:var(--sub);font-weight:600;border-bottom:1px solid var(--sub);white-space:nowrap}
-td:first-child{white-space:nowrap}
-tr:last-child td{border-bottom:1px solid var(--line)}
-@media (max-width:640px){body{padding:24px 18px 56px;font-size:15px}td:first-child{white-space:normal}}
-@media print{html,body{background:#fff;color:#111}:root{--text:#111;--sub:#555;--line:#ccc;--soft:#eee;--gold:#8a6414}}
-img{max-width:100%;height:auto;display:block}
-figure{margin:22px 0 26px}
-figure img{width:100%;border:1px solid var(--line)}
-figcaption{color:var(--sub);font-size:.86rem;margin-top:8px;line-height:1.5}
-.hero{margin:18px 0 8px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 26px}
-.pair figure{margin:0}
-.pair img{aspect-ratio:16/9;object-fit:cover}
-@media (min-width:641px){.pair:has(figure:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}}
-blockquote{margin:18px 0;padding:14px 18px;background:var(--soft);border-left:3px solid var(--gold);color:var(--text)}
-blockquote p{margin:4px 0}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 8px}
-.card{background:var(--soft);padding:14px 16px;border-top:2px solid var(--gold)}
-.card b{display:block;margin-bottom:6px;font-size:.95rem}
-.card span{color:var(--sub);font-size:.88rem;line-height:1.55;display:block}
-.bar{display:inline-block;height:10px;background:var(--gold);border-radius:2px;vertical-align:middle}
-@media (max-width:640px){.pair,.cards{grid-template-columns:1fr}}
-table.desc th{color:var(--gold);font-size:.86rem;border-bottom:0;padding:12px 16px 0}
-table.desc td,table.desc td:first-child{white-space:normal;padding:4px 16px 14px;border-bottom:0!important}
-table.desc{background:var(--soft);border-left:3px solid var(--gold)}
-table.wide1 td:first-child{white-space:normal;width:34%}
-figure.flow{overflow-x:auto}
-figure.flow img{border:0;border-radius:10px}
-@media (max-width:640px){figure.flow img{min-width:680px;width:680px;max-width:none}figure.fig img{min-width:560px;width:560px}td{min-width:84px}}
-</style></head><body><main>
+<link rel="stylesheet" href="../assets/doc.css?v=20261228a"></head>
+<body class="alone" style="--c:#8a3f1c;--k:#a3481d;--a:#ffdf9e">
+<header class="dbar"><div><a class="g" href="../case.html?id=showdown">SHOWDOWN</a><span class="now">기획서</span><a href="showdown-rev.html">보완 기획서</a><button type="button" class="print">인쇄 · PDF 저장</button></div></header>
+<div class="read">
+<nav class="toc" aria-label="목차"><button type="button" aria-expanded="false"><b>목차</b><span></span></button><ol><li><a href="#x1">게임 개요</a></li><li><a href="#x2">게임 흐름</a><ol><li><a href="#x2-1">모드를 바꾼 이유</a></li></ol></li><li><a href="#s1">1. 파티 진행</a><ol><li><a href="#s1-1">목표 금액</a></li><li><a href="#s1-2">예외 처리</a></li></ol></li><li><a href="#s2">2. 베팅</a><ol><li><a href="#s2-1">베팅 종류</a></li><li><a href="#s2-2">베팅 창</a></li><li><a href="#s2-3">배당 계산</a></li><li><a href="#s2-4">실력 추정</a></li><li><a href="#s2-5">예외 처리</a></li></ol></li><li><a href="#s3">3. 종목</a><ol><li><a href="#s3-1">결투 화면</a></li><li><a href="#s3-2">결투 조작과 수치</a></li><li><a href="#s3-3">무법자 소탕과 병 맞추기 화면</a></li><li><a href="#s3-4">병이 나오는 순서</a></li></ol></li><li><a href="#s4">4. AI와 술집 손님</a></li><li><a href="#s5">5. 돌려보고 찾은 문제</a></li></ol></nav>
+<main class="doc">
+<div class="doc-top">
 <h1>SHOWDOWN 게임 기획서</h1>
 <blockquote>
 <p>서부 술집에 모여 두 명은 총싸움을 하고 나머지는 결과에 돈을 거는 온라인 파티 게임.</p>
 </blockquote>
 <figure><img src="../assets/media/showdown.jpg" alt="술집에서 다음 판을 기다리는 화면" width="1920" height="1080" loading="lazy"><figcaption>술집에서 다음 판을 기다리는 화면</figcaption></figure>
 
-<h2>게임 개요</h2>
+</div>
+<h2 id="x1">게임 개요</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -103,7 +63,7 @@ figure.flow img{border:0;border-radius:10px}
 <div class="pair"><figure><img src="../assets/media/showdown-14_title.jpg" alt="타이틀 화면" width="1600" height="899" loading="lazy"><figcaption>타이틀 화면</figcaption></figure><figure><img src="../assets/media/showdown-20_wait.jpg" alt="경기를 기다리는 술집" width="1600" height="778" loading="lazy"><figcaption>경기를 기다리는 술집</figcaption></figure></div>
 
 <p>이 문서는 처음 만든 규칙 기준. 시뮬레이션을 돌려보고 바꾼 규칙은 <a href="showdown-rev.html">보완 기획서</a>에 따로 정리함.</p>
-<h2>게임 흐름</h2>
+<h2 id="x2">게임 흐름</h2>
 <figure class="flow"><img src="../assets/media/flow-showdown-1.png" alt="처리 순서 그림" width="1736" height="544" loading="lazy"></figure>
 
 <div class="tw"><table>
@@ -138,7 +98,7 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <figure><img src="../assets/media/showdown-02_draw.jpg" alt="추첨" width="1600" height="750" loading="lazy"><figcaption>추첨</figcaption></figure>
 
-<h3>모드를 바꾼 이유</h3>
+<h3 id="x2-1">모드를 바꾼 이유</h3>
 <div class="pair"><figure><img src="../assets/media/showdown-16_oldcard.jpg" alt="이전 모드: 도둑잡기" width="1600" height="778" loading="lazy"><figcaption>이전 모드: 도둑잡기</figcaption></figure><figure><img src="../assets/media/showdown-17_oldjoker.jpg" alt="이전 모드: 조커 고르기" width="1600" height="778" loading="lazy"><figcaption>이전 모드: 조커 고르기</figcaption></figure><figure><img src="../assets/media/showdown-18_oldduel.jpg" alt="이전 모드: 조커 결투" width="1600" height="778" loading="lazy"><figcaption>이전 모드: 조커 결투</figcaption></figure></div>
 
 <div class="tw"><table>
@@ -163,7 +123,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>1. 파티 진행</h2>
+<h2 id="s1"><span class="n">1</span>파티 진행</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -178,7 +138,7 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <figure><img src="../assets/media/showdown-15_tutorial.jpg" alt="게임 안 튜토리얼. 규칙을 그림과 글로 보여줌" width="1600" height="778" loading="lazy"><figcaption>게임 안 튜토리얼. 규칙을 그림과 글로 보여줌</figcaption></figure>
 
-<h3>목표 금액</h3>
+<h3 id="s1-1">목표 금액</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -210,7 +170,7 @@ figure.flow img{border:0;border-radius:10px}
 </tbody>
 </table></div>
 <p>최대 배당 3배에 전액을 걸어도 한 번으로는 못 끝남. 운 좋게 한 번 맞혀서 바로 우승하는 걸 막음.</p>
-<h3>예외 처리</h3>
+<h3 id="s1-2">예외 처리</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -237,7 +197,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>2. 베팅</h2>
+<h2 id="s2"><span class="n">2</span>베팅</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -250,7 +210,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>베팅 종류</h3>
+<h3 id="s2-1">베팅 종류</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -275,7 +235,7 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <div class="pair"><figure><img src="../assets/media/showdown-21_win.jpg" alt="승패" width="1600" height="900" loading="lazy"><figcaption>승패</figcaption></figure><figure><img src="../assets/media/showdown-22_total.jpg" alt="합계" width="1600" height="900" loading="lazy"><figcaption>합계</figcaption></figure><figure><img src="../assets/media/showdown-23_exact.jpg" alt="정확 스코어" width="1600" height="900" loading="lazy"><figcaption>정확 스코어</figcaption></figure></div>
 
-<h3>베팅 창</h3>
+<h3 id="s2-2">베팅 창</h3>
 <figure><img src="../assets/media/num-showdown-bet.jpg" alt="번호를 붙인 게임 화면" width="1600" height="900" loading="lazy"></figure>
 
 <div class="tw"><table>
@@ -324,7 +284,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>배당 계산</h3>
+<h3 id="s2-3">배당 계산</h3>
 <figure class="flow"><img src="../assets/media/flow-showdown-2.png" alt="처리 순서 그림" width="1736" height="260" loading="lazy"></figure>
 
 <blockquote>
@@ -391,7 +351,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>실력 추정</h3>
+<h3 id="s2-4">실력 추정</h3>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -436,7 +396,7 @@ figure.flow img{border:0;border-radius:10px}
 </tbody>
 </table></div>
 <p>기본값과 최근 5경기 성적을 섞어서 계산함.</p>
-<h3>예외 처리</h3>
+<h3 id="s2-5">예외 처리</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -469,7 +429,7 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <figure><img src="../assets/media/showdown-07_payout.jpg" alt="정산" width="1600" height="900" loading="lazy"><figcaption>정산</figcaption></figure>
 
-<h2>3. 종목</h2>
+<h2 id="s3"><span class="n">3</span>종목</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -512,7 +472,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>결투 화면</h3>
+<h3 id="s3-1">결투 화면</h3>
 <figure><img src="../assets/media/num-showdown-duel.jpg" alt="번호를 붙인 게임 화면" width="1600" height="900" loading="lazy"></figure>
 
 <div class="tw"><table>
@@ -558,7 +518,7 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <div class="pair"><figure><img src="../assets/media/showdown-09_fire.jpg" alt="카운트가 끝나면 발사" width="1600" height="900" loading="lazy"><figcaption>카운트가 끝나면 발사</figcaption></figure><figure><img src="../assets/media/showdown-10_roundwin.jpg" alt="한 명이 쓰러지면 라운드 승리" width="1600" height="900" loading="lazy"><figcaption>한 명이 쓰러지면 라운드 승리</figcaption></figure><figure><img src="../assets/media/showdown-26_duel3p.jpg" alt="조준하는 자세" width="1600" height="747" loading="lazy"><figcaption>조준하는 자세</figcaption></figure></div>
 
-<h3>결투 조작과 수치</h3>
+<h3 id="s3-2">결투 조작과 수치</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -612,12 +572,12 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>무법자 소탕과 병 맞추기 화면</h3>
+<h3 id="s3-3">무법자 소탕과 병 맞추기 화면</h3>
 <div class="pair"><figure><img src="../assets/media/showdown-24_outlaw1p.jpg" alt="무법자 소탕 (쏘는 사람)" width="1600" height="778" loading="lazy"><figcaption>무법자 소탕 (쏘는 사람)</figcaption></figure><figure><img src="../assets/media/showdown-05_outlaw.jpg" alt="무법자 소탕 (관전)" width="1600" height="750" loading="lazy"><figcaption>무법자 소탕 (관전)</figcaption></figure></div>
 
 <div class="pair"><figure><img src="../assets/media/showdown-25_bottle1p.jpg" alt="병 맞추기 (쏘는 사람)" width="1600" height="900" loading="lazy"><figcaption>병 맞추기 (쏘는 사람)</figcaption></figure><figure><img src="../assets/media/showdown-06_bottle.jpg" alt="병 맞추기 (관전)" width="1600" height="750" loading="lazy"><figcaption>병 맞추기 (관전)</figcaption></figure></div>
 
-<h3>병이 나오는 순서</h3>
+<h3 id="s3-4">병이 나오는 순서</h3>
 <figure class="flow fig"><img src="../assets/media/fig-showdown-bottles.png" alt="뒤로 갈수록 한 번에 많이 날아옴" width="1720" height="412" loading="lazy"><figcaption>뒤로 갈수록 한 번에 많이 날아옴</figcaption></figure>
 
 <div class="tw"><table>
@@ -648,7 +608,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>4. AI와 술집 손님</h2>
+<h2 id="s4"><span class="n">4</span>AI와 술집 손님</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -689,7 +649,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>5. 돌려보고 찾은 문제</h2>
+<h2 id="s5"><span class="n">5</span>돌려보고 찾은 문제</h2>
 <div class="tw"><table class="wide1">
 <thead>
 <tr>
@@ -717,4 +677,5 @@ figure.flow img{border:0;border-radius:10px}
 </tbody>
 </table></div>
 <p>자세한 내용은 <a href="showdown-rev.html">보완 기획서</a> 참고.</p>
-</main></body></html>
+</main></div>
+<script src="../assets/doc.js?v=20261228a"></script></body></html>

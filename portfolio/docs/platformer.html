@@ -1,63 +1,23 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2D 플랫포머 게임 기획서</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<style>:root{--bg:#1f1f23;--line:#33333a;--soft:#2a2a30;--text:#e9e6df;--sub:#a8a49b;--gold:#cfa24a}
-*{box-sizing:border-box}
-html{background:var(--bg)}
-body{margin:0;padding:40px 44px 80px;color:var(--text);font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:15.5px;line-height:1.75;word-break:keep-all;-webkit-font-smoothing:antialiased}
-main{max-width:860px;margin:0 auto}
-h1{font-size:1.7rem;line-height:1.3;letter-spacing:-.02em;margin:0 0 14px}
-h1+p{color:var(--sub);margin:0 0 8px}
-h2{font-size:1.2rem;margin:52px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--text)}
-h3{font-size:1.02rem;margin:32px 0 10px;color:var(--gold)}
-p{margin:10px 0}
-ul,ol{padding-left:1.3em;margin:8px 0}
-li{margin:4px 0}
-li>ul,li>ol{margin:4px 0}
-strong{font-weight:650}
-code{font-family:"IBM Plex Mono","D2Coding",Consolas,monospace;font-size:.86em;background:var(--soft);padding:1px 5px}
-a{color:var(--gold)}
-.tw{overflow-x:auto;margin:14px 0 18px}
-table{border-collapse:collapse;width:100%;font-size:.93rem;line-height:1.55}
-th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}
-th{color:var(--sub);font-weight:600;border-bottom:1px solid var(--sub);white-space:nowrap}
-td:first-child{white-space:nowrap}
-tr:last-child td{border-bottom:1px solid var(--line)}
-@media (max-width:640px){body{padding:24px 18px 56px;font-size:15px}td:first-child{white-space:normal}}
-@media print{html,body{background:#fff;color:#111}:root{--text:#111;--sub:#555;--line:#ccc;--soft:#eee;--gold:#8a6414}}
-img{max-width:100%;height:auto;display:block}
-figure{margin:22px 0 26px}
-figure img{width:100%;border:1px solid var(--line)}
-figcaption{color:var(--sub);font-size:.86rem;margin-top:8px;line-height:1.5}
-.hero{margin:18px 0 8px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 26px}
-.pair figure{margin:0}
-.pair img{aspect-ratio:16/9;object-fit:cover}
-@media (min-width:641px){.pair:has(figure:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}}
-blockquote{margin:18px 0;padding:14px 18px;background:var(--soft);border-left:3px solid var(--gold);color:var(--text)}
-blockquote p{margin:4px 0}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 8px}
-.card{background:var(--soft);padding:14px 16px;border-top:2px solid var(--gold)}
-.card b{display:block;margin-bottom:6px;font-size:.95rem}
-.card span{color:var(--sub);font-size:.88rem;line-height:1.55;display:block}
-.bar{display:inline-block;height:10px;background:var(--gold);border-radius:2px;vertical-align:middle}
-@media (max-width:640px){.pair,.cards{grid-template-columns:1fr}}
-table.desc th{color:var(--gold);font-size:.86rem;border-bottom:0;padding:12px 16px 0}
-table.desc td,table.desc td:first-child{white-space:normal;padding:4px 16px 14px;border-bottom:0!important}
-table.desc{background:var(--soft);border-left:3px solid var(--gold)}
-table.wide1 td:first-child{white-space:normal;width:34%}
-figure.flow{overflow-x:auto}
-figure.flow img{border:0;border-radius:10px}
-@media (max-width:640px){figure.flow img{min-width:680px;width:680px;max-width:none}figure.fig img{min-width:560px;width:560px}td{min-width:84px}}
-</style></head><body><main>
+<link rel="stylesheet" href="../assets/doc.css?v=20261228a"></head>
+<body class="alone" style="--c:#2b1f38;--k:#7b3a94;--a:#ff9d52">
+<header class="dbar"><div><a class="g" href="../case.html?id=platformer">2D 플랫포머</a><span class="now">기획서</span><a href="platformer-rev.html">보완 기획서</a><button type="button" class="print">인쇄 · PDF 저장</button></div></header>
+<div class="read">
+<nav class="toc" aria-label="목차"><button type="button" aria-expanded="false"><b>목차</b><span></span></button><ol><li><a href="#x1">게임 개요</a></li><li><a href="#x2">게임 흐름</a></li><li><a href="#s1">1. 전투와 이동</a><ol><li><a href="#s1-1">조작</a></li><li><a href="#s1-2">처리 규칙</a></li></ol></li><li><a href="#s2">2. 일반 적</a><ol><li><a href="#s2-1">처리 순서</a></li><li><a href="#s2-2">적 종류</a></li><li><a href="#s2-3">예외 처리</a></li></ol></li><li><a href="#s3">3. 보스 (드래곤)</a><ol><li><a href="#s3-1">처리 순서</a></li><li><a href="#s3-2">패턴</a></li><li><a href="#s3-3">예외 처리</a></li></ol></li><li><a href="#s4">4. 체크포인트와 펫</a></li><li><a href="#s5">5. 만들고 나서 찾은 문제</a></li></ol></nav>
+<main class="doc">
+<div class="doc-top">
 <h1>2D 플랫포머 게임 기획서</h1>
 <blockquote>
 <p>3연속 공격과 대시로 숲을 지나 드래곤을 쓰러뜨리는 2D 액션 게임.</p>
 </blockquote>
 <figure><img src="../assets/media/platformer-02_title.jpg" alt="타이틀 화면" width="1600" height="900" loading="lazy"><figcaption>타이틀 화면</figcaption></figure>
 
-<h2>게임 개요</h2>
+</div>
+<h2 id="x1">게임 개요</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -146,7 +106,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>게임 흐름</h2>
+<h2 id="x2">게임 흐름</h2>
 <figure class="flow"><img src="../assets/media/flow-platformer-1.png" alt="처리 순서 그림" width="1736" height="492" loading="lazy"></figure>
 
 <div class="tw"><table>
@@ -177,7 +137,7 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <div class="pair"><figure><img src="../assets/media/platformer-03_stage1.jpg" alt="Stage1" width="1600" height="900" loading="lazy"><figcaption>Stage1</figcaption></figure><figure><img src="../assets/media/platformer-04_stage2.jpg" alt="Stage2" width="1600" height="900" loading="lazy"><figcaption>Stage2</figcaption></figure></div>
 
-<h2>1. 전투와 이동</h2>
+<h2 id="s1"><span class="n">1</span>전투와 이동</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -192,7 +152,7 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <div class="pair"><figure><img src="../assets/media/platformer-09_attack.jpg" alt="지상 공격" width="1600" height="900" loading="lazy"><figcaption>지상 공격</figcaption></figure><figure><img src="../assets/media/platformer-10_air.jpg" alt="공중 공격" width="1600" height="900" loading="lazy"><figcaption>공중 공격</figcaption></figure><figure><img src="../assets/media/platformer-13_dash.jpg" alt="대시" width="1600" height="900" loading="lazy"><figcaption>대시</figcaption></figure></div>
 
-<h3>조작</h3>
+<h3 id="s1-1">조작</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -235,7 +195,7 @@ figure.flow img{border:0;border-radius:10px}
 </tbody>
 </table></div>
 <p>키는 설정에서 바꿀 수 있음.</p>
-<h3>처리 규칙</h3>
+<h3 id="s1-2">처리 규칙</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -276,7 +236,7 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <div class="pair"><figure><img src="../assets/media/platformer-11_gap.jpg" alt="구덩이를 뛰어넘음" width="1600" height="900" loading="lazy"><figcaption>구덩이를 뛰어넘음</figcaption></figure><figure><img src="../assets/media/platformer-14_fire.jpg" alt="공중에서 공격하면서 브레스 위로 피함" width="1600" height="900" loading="lazy"><figcaption>공중에서 공격하면서 브레스 위로 피함</figcaption></figure></div>
 
-<h2>2. 일반 적</h2>
+<h2 id="s2"><span class="n">2</span>일반 적</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -291,7 +251,7 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <figure><img src="../assets/media/platformer-16_slime.jpg" alt="슬라임 두 마리와 싸우는 장면" width="1600" height="900" loading="lazy"><figcaption>슬라임 두 마리와 싸우는 장면</figcaption></figure>
 
-<h3>처리 순서</h3>
+<h3 id="s2-1">처리 순서</h3>
 <figure class="flow"><img src="../assets/media/flow-platformer-2.png" alt="처리 순서 그림" width="1736" height="540" loading="lazy"></figure>
 
 <div class="tw"><table>
@@ -326,7 +286,7 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <figure class="flow fig"><img src="../assets/media/fig-platformer-sense.png" alt="플레이어와의 거리에 따라 하는 행동" width="1720" height="328" loading="lazy"><figcaption>플레이어와의 거리에 따라 하는 행동</figcaption></figure>
 
-<h3>적 종류</h3>
+<h3 id="s2-2">적 종류</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -368,7 +328,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>예외 처리</h3>
+<h3 id="s2-3">예외 처리</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -391,7 +351,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>3. 보스 (드래곤)</h2>
+<h2 id="s3"><span class="n">3</span>보스 (드래곤)</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -437,7 +397,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>처리 순서</h3>
+<h3 id="s3-1">처리 순서</h3>
 <figure class="flow"><img src="../assets/media/flow-platformer-3.png" alt="처리 순서 그림" width="1736" height="540" loading="lazy"></figure>
 
 <div class="tw"><table>
@@ -470,7 +430,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>패턴</h3>
+<h3 id="s3-2">패턴</h3>
 <div class="pair"><figure><img src="../assets/media/platformer-07_claw.jpg" alt="앞발 내려찍기" width="1600" height="900" loading="lazy"><figcaption>앞발 내려찍기</figcaption></figure><figure><img src="../assets/media/platformer-08_bite.jpg" alt="깨물기" width="1600" height="900" loading="lazy"><figcaption>깨물기</figcaption></figure><figure><img src="../assets/media/platformer-06_breath.jpg" alt="브레스" width="1600" height="900" loading="lazy"><figcaption>브레스</figcaption></figure></div>
 
 <div class="tw"><table>
@@ -503,7 +463,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>예외 처리</h3>
+<h3 id="s3-3">예외 처리</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -524,7 +484,7 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <figure><img src="../assets/media/platformer-15_head.jpg" alt="머리를 내렸을 때 가까이 가서 공격" width="1600" height="900" loading="lazy"><figcaption>머리를 내렸을 때 가까이 가서 공격</figcaption></figure>
 
-<h2>4. 체크포인트와 펫</h2>
+<h2 id="s4"><span class="n">4</span>체크포인트와 펫</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -545,7 +505,7 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <figure><img src="../assets/media/platformer-12_platform.jpg" alt="Stage2. 죽으면 마지막에 지나온 체크포인트에서 다시 시작" width="1600" height="900" loading="lazy"><figcaption>Stage2. 죽으면 마지막에 지나온 체크포인트에서 다시 시작</figcaption></figure>
 
-<h2>5. 만들고 나서 찾은 문제</h2>
+<h2 id="s5"><span class="n">5</span>만들고 나서 찾은 문제</h2>
 <div class="tw"><table class="wide1">
 <thead>
 <tr>
@@ -573,4 +533,5 @@ figure.flow img{border:0;border-radius:10px}
 </tbody>
 </table></div>
 <p>자세한 내용은 <a href="platformer-rev.html">보완 기획서</a> 참고.</p>
-</main></body></html>
+</main></div>
+<script src="../assets/doc.js?v=20261228a"></script></body></html>

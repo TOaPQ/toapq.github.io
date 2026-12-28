@@ -1,63 +1,23 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LAST PLATFORM 보완 기획서</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<style>:root{--bg:#1f1f23;--line:#33333a;--soft:#2a2a30;--text:#e9e6df;--sub:#a8a49b;--gold:#cfa24a}
-*{box-sizing:border-box}
-html{background:var(--bg)}
-body{margin:0;padding:40px 44px 80px;color:var(--text);font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:15.5px;line-height:1.75;word-break:keep-all;-webkit-font-smoothing:antialiased}
-main{max-width:860px;margin:0 auto}
-h1{font-size:1.7rem;line-height:1.3;letter-spacing:-.02em;margin:0 0 14px}
-h1+p{color:var(--sub);margin:0 0 8px}
-h2{font-size:1.2rem;margin:52px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--text)}
-h3{font-size:1.02rem;margin:32px 0 10px;color:var(--gold)}
-p{margin:10px 0}
-ul,ol{padding-left:1.3em;margin:8px 0}
-li{margin:4px 0}
-li>ul,li>ol{margin:4px 0}
-strong{font-weight:650}
-code{font-family:"IBM Plex Mono","D2Coding",Consolas,monospace;font-size:.86em;background:var(--soft);padding:1px 5px}
-a{color:var(--gold)}
-.tw{overflow-x:auto;margin:14px 0 18px}
-table{border-collapse:collapse;width:100%;font-size:.93rem;line-height:1.55}
-th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}
-th{color:var(--sub);font-weight:600;border-bottom:1px solid var(--sub);white-space:nowrap}
-td:first-child{white-space:nowrap}
-tr:last-child td{border-bottom:1px solid var(--line)}
-@media (max-width:640px){body{padding:24px 18px 56px;font-size:15px}td:first-child{white-space:normal}}
-@media print{html,body{background:#fff;color:#111}:root{--text:#111;--sub:#555;--line:#ccc;--soft:#eee;--gold:#8a6414}}
-img{max-width:100%;height:auto;display:block}
-figure{margin:22px 0 26px}
-figure img{width:100%;border:1px solid var(--line)}
-figcaption{color:var(--sub);font-size:.86rem;margin-top:8px;line-height:1.5}
-.hero{margin:18px 0 8px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 26px}
-.pair figure{margin:0}
-.pair img{aspect-ratio:16/9;object-fit:cover}
-@media (min-width:641px){.pair:has(figure:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}}
-blockquote{margin:18px 0;padding:14px 18px;background:var(--soft);border-left:3px solid var(--gold);color:var(--text)}
-blockquote p{margin:4px 0}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 8px}
-.card{background:var(--soft);padding:14px 16px;border-top:2px solid var(--gold)}
-.card b{display:block;margin-bottom:6px;font-size:.95rem}
-.card span{color:var(--sub);font-size:.88rem;line-height:1.55;display:block}
-.bar{display:inline-block;height:10px;background:var(--gold);border-radius:2px;vertical-align:middle}
-@media (max-width:640px){.pair,.cards{grid-template-columns:1fr}}
-table.desc th{color:var(--gold);font-size:.86rem;border-bottom:0;padding:12px 16px 0}
-table.desc td,table.desc td:first-child{white-space:normal;padding:4px 16px 14px;border-bottom:0!important}
-table.desc{background:var(--soft);border-left:3px solid var(--gold)}
-table.wide1 td:first-child{white-space:normal;width:34%}
-figure.flow{overflow-x:auto}
-figure.flow img{border:0;border-radius:10px}
-@media (max-width:640px){figure.flow img{min-width:680px;width:680px;max-width:none}figure.fig img{min-width:560px;width:560px}td{min-width:84px}}
-</style></head><body><main>
+<link rel="stylesheet" href="../assets/doc.css?v=20261228a"></head>
+<body class="alone" style="--c:#1f3f8f;--k:#24479e;--a:#ffd23e">
+<header class="dbar"><div><a class="g" href="../case.html?id=lastplatform">LAST PLATFORM</a><a href="lastplatform.html">기획서</a><span class="now">보완 기획서</span><button type="button" class="print">인쇄 · PDF 저장</button></div></header>
+<div class="read">
+<nav class="toc" aria-label="목차"><button type="button" aria-expanded="false"><b>목차</b><span></span></button><ol><li><a href="#x1">변경 요약</a></li><li><a href="#s1">1. NPC 행동 바뀜</a><ol><li><a href="#s1-1">구역</a></li><li><a href="#s1-2">행동</a></li><li><a href="#s1-3">처리 규칙</a></li></ol></li><li><a href="#s2">2. NPC를 찼을 때</a><ol><li><a href="#s2-1">다른 방법과 비교</a></li></ol></li><li><a href="#s3">3. 두 명 남았을 때</a></li><li><a href="#s4">4. 술래 모드</a><ol><li><a href="#s4-1">인원별 과제 수</a></li></ol></li><li><a href="#s5">5. 방장이 나갔을 때</a></li><li><a href="#s6">6. 플레이해보고 확인할 것</a><ol><li><a href="#s6-1">결과에 따른 조절</a></li></ol></li></ol></nav>
+<main class="doc">
+<div class="doc-top">
 <h1>LAST PLATFORM 보완 기획서</h1>
 <blockquote>
 <p>처음 기획에서 비어 있던 규칙을 채우고, 여러 명이 해볼 때 뭘 확인할지 정한 문서.</p>
 </blockquote>
 <figure><img src="../assets/media/lastplatform.jpg" alt="대합실 플레이 화면" width="1600" height="900" loading="lazy"><figcaption>대합실 플레이 화면</figcaption></figure>
 
-<h2>변경 요약</h2>
+</div>
+<h2 id="x1">변경 요약</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -95,7 +55,7 @@ figure.flow img{border:0;border-radius:10px}
 </tbody>
 </table></div>
 <p>설계까지 끝낸 내용이고 게임에는 아직 안 넣음.</p>
-<h2>1. NPC 행동 바뀜</h2>
+<h2 id="s1"><span class="n">1</span>NPC 행동 바뀜</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -108,7 +68,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>구역</h3>
+<h3 id="s1-1">구역</h3>
 <figure class="flow fig"><img src="../assets/media/fig-lastplatform-zones.png" alt="행동이 바뀌는 구역 순서" width="1720" height="448" loading="lazy"><figcaption>행동이 바뀌는 구역 순서</figcaption></figure>
 
 <div class="tw"><table>
@@ -137,7 +97,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>행동</h3>
+<h3 id="s1-2">행동</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -169,7 +129,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>처리 규칙</h3>
+<h3 id="s1-3">처리 규칙</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -192,7 +152,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>2. NPC를 찼을 때</h2>
+<h2 id="s2"><span class="n">2</span>NPC를 찼을 때</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -231,7 +191,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>다른 방법과 비교</h3>
+<h3 id="s2-1">다른 방법과 비교</h3>
 <div class="tw"><table class="wide1">
 <thead>
 <tr>
@@ -254,7 +214,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>3. 두 명 남았을 때</h2>
+<h2 id="s3"><span class="n">3</span>두 명 남았을 때</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -298,7 +258,7 @@ figure.flow img{border:0;border-radius:10px}
 </tbody>
 </table></div>
 <p>맵을 줄이는 방법은 안 씀. 대합실이 한 공간이라 막으면 NPC가 다니는 길이 끊김.</p>
-<h2>4. 술래 모드</h2>
+<h2 id="s4"><span class="n">4</span>술래 모드</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -344,7 +304,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>인원별 과제 수</h3>
+<h3 id="s4-1">인원별 과제 수</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -392,7 +352,7 @@ figure.flow img{border:0;border-radius:10px}
 </tbody>
 </table></div>
 <p>인원이 늘어도 한 명이 맡는 시간은 40초로 같음. 도망자가 잡히면 남은 사람이 더 해야 함. 8명에서 2명이 잡히면 한 명당 60초.</p>
-<h2>5. 방장이 나갔을 때</h2>
+<h2 id="s5"><span class="n">5</span>방장이 나갔을 때</h2>
 <figure><img src="../assets/media/mock-lastplatform-host.jpg" alt="방장이 바뀌는 동안 나오는 안내 예시 화면. 게임에는 아직 없음" width="1600" height="900" loading="lazy"><figcaption>방장이 바뀌는 동안 나오는 안내 예시 화면. 게임에는 아직 없음</figcaption></figure>
 
 <div class="tw"><table>
@@ -417,7 +377,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>6. 플레이해보고 확인할 것</h2>
+<h2 id="s6"><span class="n">6</span>플레이해보고 확인할 것</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -456,7 +416,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>결과에 따른 조절</h3>
+<h3 id="s6-1">결과에 따른 조절</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -479,4 +439,5 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-</main></body></html>
+</main></div>
+<script src="../assets/doc.js?v=20261228a"></script></body></html>

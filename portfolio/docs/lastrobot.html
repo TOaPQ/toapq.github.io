@@ -1,63 +1,23 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LAST ROBOT 게임 기획서</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<style>:root{--bg:#1f1f23;--line:#33333a;--soft:#2a2a30;--text:#e9e6df;--sub:#a8a49b;--gold:#cfa24a}
-*{box-sizing:border-box}
-html{background:var(--bg)}
-body{margin:0;padding:40px 44px 80px;color:var(--text);font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:15.5px;line-height:1.75;word-break:keep-all;-webkit-font-smoothing:antialiased}
-main{max-width:860px;margin:0 auto}
-h1{font-size:1.7rem;line-height:1.3;letter-spacing:-.02em;margin:0 0 14px}
-h1+p{color:var(--sub);margin:0 0 8px}
-h2{font-size:1.2rem;margin:52px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--text)}
-h3{font-size:1.02rem;margin:32px 0 10px;color:var(--gold)}
-p{margin:10px 0}
-ul,ol{padding-left:1.3em;margin:8px 0}
-li{margin:4px 0}
-li>ul,li>ol{margin:4px 0}
-strong{font-weight:650}
-code{font-family:"IBM Plex Mono","D2Coding",Consolas,monospace;font-size:.86em;background:var(--soft);padding:1px 5px}
-a{color:var(--gold)}
-.tw{overflow-x:auto;margin:14px 0 18px}
-table{border-collapse:collapse;width:100%;font-size:.93rem;line-height:1.55}
-th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}
-th{color:var(--sub);font-weight:600;border-bottom:1px solid var(--sub);white-space:nowrap}
-td:first-child{white-space:nowrap}
-tr:last-child td{border-bottom:1px solid var(--line)}
-@media (max-width:640px){body{padding:24px 18px 56px;font-size:15px}td:first-child{white-space:normal}}
-@media print{html,body{background:#fff;color:#111}:root{--text:#111;--sub:#555;--line:#ccc;--soft:#eee;--gold:#8a6414}}
-img{max-width:100%;height:auto;display:block}
-figure{margin:22px 0 26px}
-figure img{width:100%;border:1px solid var(--line)}
-figcaption{color:var(--sub);font-size:.86rem;margin-top:8px;line-height:1.5}
-.hero{margin:18px 0 8px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 26px}
-.pair figure{margin:0}
-.pair img{aspect-ratio:16/9;object-fit:cover}
-@media (min-width:641px){.pair:has(figure:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}}
-blockquote{margin:18px 0;padding:14px 18px;background:var(--soft);border-left:3px solid var(--gold);color:var(--text)}
-blockquote p{margin:4px 0}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 8px}
-.card{background:var(--soft);padding:14px 16px;border-top:2px solid var(--gold)}
-.card b{display:block;margin-bottom:6px;font-size:.95rem}
-.card span{color:var(--sub);font-size:.88rem;line-height:1.55;display:block}
-.bar{display:inline-block;height:10px;background:var(--gold);border-radius:2px;vertical-align:middle}
-@media (max-width:640px){.pair,.cards{grid-template-columns:1fr}}
-table.desc th{color:var(--gold);font-size:.86rem;border-bottom:0;padding:12px 16px 0}
-table.desc td,table.desc td:first-child{white-space:normal;padding:4px 16px 14px;border-bottom:0!important}
-table.desc{background:var(--soft);border-left:3px solid var(--gold)}
-table.wide1 td:first-child{white-space:normal;width:34%}
-figure.flow{overflow-x:auto}
-figure.flow img{border:0;border-radius:10px}
-@media (max-width:640px){figure.flow img{min-width:680px;width:680px;max-width:none}figure.fig img{min-width:560px;width:560px}td{min-width:84px}}
-</style></head><body><main>
+<link rel="stylesheet" href="../assets/doc.css?v=20261228a"></head>
+<body class="alone" style="--c:#175460;--k:#0f6575;--a:#a5efe0">
+<header class="dbar"><div><a class="g" href="../case.html?id=lastrobot">LAST ROBOT</a><span class="now">기획서</span><a href="lastrobot-rev.html">보완 기획서</a><button type="button" class="print">인쇄 · PDF 저장</button></div></header>
+<div class="read">
+<nav class="toc" aria-label="목차"><button type="button" aria-expanded="false"><b>목차</b><span></span></button><ol><li><a href="#x1">게임 개요</a></li><li><a href="#x2">게임 흐름</a><ol><li><a href="#x2-1">선택마다 얻는 것과 잃는 것</a></li></ol></li><li><a href="#s1">1. 경기 진행</a></li><li><a href="#s2">2. 전투</a><ol><li><a href="#s2-1">조작</a></li></ol></li><li><a href="#s3">3. 처치 보상</a><ol><li><a href="#s3-1">처리 순서</a></li><li><a href="#s3-2">회복 보급</a></li></ol></li><li><a href="#s4">4. 자기장</a></li><li><a href="#s5">5. 물</a></li><li><a href="#s6">6. AI</a><ol><li><a href="#s6-1">엄폐 순서</a></li></ol></li><li><a href="#s7">7. 화면 표시와 캐릭터</a></li><li><a href="#s8">8. 남은 문제</a></li></ol></nav>
+<main class="doc">
+<div class="doc-top">
 <h1>LAST ROBOT 게임 기획서</h1>
 <blockquote>
 <p>물에 잠긴 마을에서 32명이 싸워 마지막 한 명이 남는 1인칭 배틀로얄 게임.</p>
 </blockquote>
 <figure><img src="../assets/media/lastrobot.jpg" alt="침수 마을" width="1280" height="720" loading="lazy"><figcaption>침수 마을</figcaption></figure>
 
-<h2>게임 개요</h2>
+</div>
+<h2 id="x1">게임 개요</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -109,7 +69,7 @@ figure.flow img{border:0;border-radius:10px}
 </tbody>
 </table></div>
 <p>지금은 AI와 하는 솔로 경기를 먼저 만들고 있음. 다른 사람이 해보는 플레이 테스트는 아직 안 함.</p>
-<h2>게임 흐름</h2>
+<h2 id="x2">게임 흐름</h2>
 <figure class="flow"><img src="../assets/media/flow-lastrobot-1.png" alt="처리 순서 그림" width="1736" height="724" loading="lazy"></figure>
 
 <div class="tw"><table>
@@ -142,7 +102,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>선택마다 얻는 것과 잃는 것</h3>
+<h3 id="x2-1">선택마다 얻는 것과 잃는 것</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -174,7 +134,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>1. 경기 진행</h2>
+<h2 id="s1"><span class="n">1</span>경기 진행</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -211,7 +171,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>2. 전투</h2>
+<h2 id="s2"><span class="n">2</span>전투</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -262,7 +222,7 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <p><strong>예시</strong> 전부 맞히면 10발, 1초에 한 명이 쓰러짐. 탄창 하나로 최대 3명까지 처치 가능.</p>
 <p>맞혔을 때 표시와 처치했을 때 표시를 다르게 보여줌.</p>
-<h3>조작</h3>
+<h3 id="s2-1">조작</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -289,7 +249,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>3. 처치 보상</h2>
+<h2 id="s3"><span class="n">3</span>처치 보상</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -302,7 +262,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>처리 순서</h3>
+<h3 id="s3-1">처리 순서</h3>
 <figure class="flow"><img src="../assets/media/flow-lastrobot-2.png" alt="처리 순서 그림" width="1736" height="724" loading="lazy"></figure>
 
 <blockquote>
@@ -332,7 +292,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>회복 보급</h3>
+<h3 id="s3-2">회복 보급</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -359,7 +319,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>4. 자기장</h2>
+<h2 id="s4"><span class="n">4</span>자기장</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -456,7 +416,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>5. 물</h2>
+<h2 id="s5"><span class="n">5</span>물</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -494,7 +454,7 @@ figure.flow img{border:0;border-radius:10px}
 </tbody>
 </table></div>
 <p>자기장이 물 건너편으로 잡히면 미리 돌아갈 길을 찾아야 함.</p>
-<h2>6. AI</h2>
+<h2 id="s6"><span class="n">6</span>AI</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -507,7 +467,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>엄폐 순서</h3>
+<h3 id="s6-1">엄폐 순서</h3>
 <figure class="flow"><img src="../assets/media/flow-lastrobot-3.png" alt="처리 순서 그림" width="1736" height="492" loading="lazy"></figure>
 
 <div class="tw"><table>
@@ -546,7 +506,7 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <p>AI 31명을 60초 지켜본 결과 엄폐 141번, 엿보기 36번이 나왔고 안 보이는 적을 쏘거나 조준 속도를 넘긴 경우는 없었음.</p>
 <p>레퍼런스는 Left 4 Dead(감각과 반응을 제한한 AI), F.E.A.R.(엄폐하고 옆으로 돌아오는 AI).</p>
-<h2>7. 화면 표시와 캐릭터</h2>
+<h2 id="s7"><span class="n">7</span>화면 표시와 캐릭터</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -576,7 +536,7 @@ figure.flow img{border:0;border-radius:10px}
 <p>플레이어와 AI는 같은 메카 슈트를 씀.</p>
 <div class="pair"><figure><img src="../assets/media/lastrobot-04_mech.jpg" alt="메카 슈트 (조준)" width="1280" height="720" loading="lazy"><figcaption>메카 슈트 (조준)</figcaption></figure><figure><img src="../assets/media/lastrobot-05_run.jpg" alt="메카 슈트 (달리기)" width="1280" height="720" loading="lazy"><figcaption>메카 슈트 (달리기)</figcaption></figure></div>
 
-<h2>8. 남은 문제</h2>
+<h2 id="s8"><span class="n">8</span>남은 문제</h2>
 <div class="tw"><table class="wide1">
 <thead>
 <tr>
@@ -604,4 +564,5 @@ figure.flow img{border:0;border-radius:10px}
 </tbody>
 </table></div>
 <p>자세한 내용은 <a href="lastrobot-rev.html">보완 기획서</a> 참고.</p>
-</main></body></html>
+</main></div>
+<script src="../assets/doc.js?v=20261228a"></script></body></html>

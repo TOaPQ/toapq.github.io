@@ -1,63 +1,23 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CRASH 보완 기획서</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<style>:root{--bg:#1f1f23;--line:#33333a;--soft:#2a2a30;--text:#e9e6df;--sub:#a8a49b;--gold:#cfa24a}
-*{box-sizing:border-box}
-html{background:var(--bg)}
-body{margin:0;padding:40px 44px 80px;color:var(--text);font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:15.5px;line-height:1.75;word-break:keep-all;-webkit-font-smoothing:antialiased}
-main{max-width:860px;margin:0 auto}
-h1{font-size:1.7rem;line-height:1.3;letter-spacing:-.02em;margin:0 0 14px}
-h1+p{color:var(--sub);margin:0 0 8px}
-h2{font-size:1.2rem;margin:52px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--text)}
-h3{font-size:1.02rem;margin:32px 0 10px;color:var(--gold)}
-p{margin:10px 0}
-ul,ol{padding-left:1.3em;margin:8px 0}
-li{margin:4px 0}
-li>ul,li>ol{margin:4px 0}
-strong{font-weight:650}
-code{font-family:"IBM Plex Mono","D2Coding",Consolas,monospace;font-size:.86em;background:var(--soft);padding:1px 5px}
-a{color:var(--gold)}
-.tw{overflow-x:auto;margin:14px 0 18px}
-table{border-collapse:collapse;width:100%;font-size:.93rem;line-height:1.55}
-th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}
-th{color:var(--sub);font-weight:600;border-bottom:1px solid var(--sub);white-space:nowrap}
-td:first-child{white-space:nowrap}
-tr:last-child td{border-bottom:1px solid var(--line)}
-@media (max-width:640px){body{padding:24px 18px 56px;font-size:15px}td:first-child{white-space:normal}}
-@media print{html,body{background:#fff;color:#111}:root{--text:#111;--sub:#555;--line:#ccc;--soft:#eee;--gold:#8a6414}}
-img{max-width:100%;height:auto;display:block}
-figure{margin:22px 0 26px}
-figure img{width:100%;border:1px solid var(--line)}
-figcaption{color:var(--sub);font-size:.86rem;margin-top:8px;line-height:1.5}
-.hero{margin:18px 0 8px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 26px}
-.pair figure{margin:0}
-.pair img{aspect-ratio:16/9;object-fit:cover}
-@media (min-width:641px){.pair:has(figure:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}}
-blockquote{margin:18px 0;padding:14px 18px;background:var(--soft);border-left:3px solid var(--gold);color:var(--text)}
-blockquote p{margin:4px 0}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 8px}
-.card{background:var(--soft);padding:14px 16px;border-top:2px solid var(--gold)}
-.card b{display:block;margin-bottom:6px;font-size:.95rem}
-.card span{color:var(--sub);font-size:.88rem;line-height:1.55;display:block}
-.bar{display:inline-block;height:10px;background:var(--gold);border-radius:2px;vertical-align:middle}
-@media (max-width:640px){.pair,.cards{grid-template-columns:1fr}}
-table.desc th{color:var(--gold);font-size:.86rem;border-bottom:0;padding:12px 16px 0}
-table.desc td,table.desc td:first-child{white-space:normal;padding:4px 16px 14px;border-bottom:0!important}
-table.desc{background:var(--soft);border-left:3px solid var(--gold)}
-table.wide1 td:first-child{white-space:normal;width:34%}
-figure.flow{overflow-x:auto}
-figure.flow img{border:0;border-radius:10px}
-@media (max-width:640px){figure.flow img{min-width:680px;width:680px;max-width:none}figure.fig img{min-width:560px;width:560px}td{min-width:84px}}
-</style></head><body><main>
+<link rel="stylesheet" href="../assets/doc.css?v=20261228a"></head>
+<body class="alone" style="--c:#43200a;--k:#a65a00;--a:#ffc62e">
+<header class="dbar"><div><a class="g" href="../case.html?id=crash">CRASH</a><a href="crash.html">기획서</a><span class="now">보완 기획서</span><button type="button" class="print">인쇄 · PDF 저장</button></div></header>
+<div class="read">
+<nav class="toc" aria-label="목차"><button type="button" aria-expanded="false"><b>목차</b><span></span></button><ol><li><a href="#x1">보완 요약</a></li><li><a href="#s1">1. 무기 배지</a><ol><li><a href="#s1-1">처리 순서</a></li><li><a href="#s1-2">예전과 지금</a></li><li><a href="#s1-3">예외 처리</a></li></ol></li><li><a href="#s2">2. 물건 테두리</a></li><li><a href="#s3">3. 조작 안내</a><ol><li><a href="#s3-1">도움말 카드</a></li><li><a href="#s3-2">무기 조작</a></li></ol></li><li><a href="#s4">4. 투척과 타격</a></li><li><a href="#s5">5. 무기 수치</a></li><li><a href="#s6">6. 경비와 탈출</a></li><li><a href="#s7">7. 팀 회의로 바뀐 것</a></li><li><a href="#s8">8. 그 밖에 바뀐 규칙</a></li><li><a href="#s9">9. 남은 문제</a></li></ol></nav>
+<main class="doc">
+<div class="doc-top">
 <h1>CRASH 보완 기획서</h1>
 <blockquote>
 <p>테스트 피드백과 빌드를 확인하고 무기 표시, 조작 안내, 투척과 타격, 무기 수치를 고친 내용. 항목마다 예전 상태, 지금 상태, 바꾼 이유를 적음. 6인 팀 프로젝트</p>
 </blockquote>
 <figure><img src="../assets/media/crash-rev-02_badge.jpg" alt="무기와 도구 배지를 적용한 예시" width="1508" height="848" loading="lazy"><figcaption>무기와 도구 배지를 적용한 예시</figcaption></figure>
 
-<h2>보완 요약</h2>
+</div>
+<h2 id="x1">보완 요약</h2>
 <p>지금 상태는 2026년 12월 24일 빌드 기준임. 게임에 들어간 내용만 적음.</p>
 <div class="tw"><table class="wide1">
 <thead>
@@ -119,7 +79,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>1. 무기 배지</h2>
+<h2 id="s1"><span class="n">1</span>무기 배지</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -132,7 +92,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>처리 순서</h3>
+<h3 id="s1-1">처리 순서</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -171,7 +131,7 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <figure><img src="../assets/media/crash-rev-01_badge4.jpg" alt="3번에서 만든 공격 유형별 배지 (지금은 안 씀)" width="1659" height="343" loading="lazy"><figcaption>3번에서 만든 공격 유형별 배지 (지금은 안 씀)</figcaption></figure>
 
-<h3>예전과 지금</h3>
+<h3 id="s1-2">예전과 지금</h3>
 <div class="pair"><figure><img src="../assets/media/crash-09_outline.jpg" alt="배지 적용 전" width="1600" height="899" loading="lazy"><figcaption>배지 적용 전</figcaption></figure><figure><img src="../assets/media/crash-rev-02_badge.jpg" alt="배지 적용 예시" width="1508" height="848" loading="lazy"><figcaption>배지 적용 예시</figcaption></figure></div>
 
 <div class="tw"><table>
@@ -196,7 +156,7 @@ figure.flow img{border:0;border-radius:10px}
 </tbody>
 </table></div>
 <p>배지는 4.5m 안에 들어왔을 때 뜸.</p>
-<h3>예외 처리</h3>
+<h3 id="s1-3">예외 처리</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -215,7 +175,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>2. 물건 테두리</h2>
+<h2 id="s2"><span class="n">2</span>물건 테두리</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -257,7 +217,7 @@ figure.flow img{border:0;border-radius:10px}
 </tbody>
 </table></div>
 <p>기타, 망치, 산탄총, 주차미터기, 소화기를 세 각도로 돌려 보며 확인함.</p>
-<h2>3. 조작 안내</h2>
+<h2 id="s3"><span class="n">3</span>조작 안내</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -270,7 +230,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h3>도움말 카드</h3>
+<h3 id="s3-1">도움말 카드</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -309,7 +269,7 @@ figure.flow img{border:0;border-radius:10px}
 </table></div>
 <figure><img src="../assets/media/crash-rev-04_icons.jpg" alt="도움말 아이콘 13종" width="1020" height="710" loading="lazy"><figcaption>도움말 아이콘 13종</figcaption></figure>
 
-<h3>무기 조작</h3>
+<h3 id="s3-2">무기 조작</h3>
 <p>신규 유저에게 무기 사용과 전투의 진입장벽이 높다는 의견이 팀 QA에서 나옴. 그래서 버튼을 계속 누르고 있어야 하는 방식을 없애고, 도움말 문구도 바뀐 조작에 맞춤.</p>
 <figure><img src="../assets/media/crash-12_controls.jpg" alt="바뀐 조작표" width="960" height="540" loading="lazy"><figcaption>바뀐 조작표</figcaption></figure>
 
@@ -354,7 +314,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>4. 투척과 타격</h2>
+<h2 id="s4"><span class="n">4</span>투척과 타격</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -397,7 +357,7 @@ figure.flow img{border:0;border-radius:10px}
 
 <div class="pair"><figure><img src="../assets/media/crash-w_hammer.jpg" alt="망치 공격 동작" width="1280" height="720" loading="lazy"><figcaption>망치 공격 동작</figcaption></figure><figure><img src="../assets/media/crash-w_parking_meter.jpg" alt="주차미터기 공격 동작" width="1280" height="720" loading="lazy"><figcaption>주차미터기 공격 동작</figcaption></figure></div>
 
-<h2>5. 무기 수치</h2>
+<h2 id="s5"><span class="n">5</span>무기 수치</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -474,7 +434,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>6. 경비와 탈출</h2>
+<h2 id="s6"><span class="n">6</span>경비와 탈출</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -543,7 +503,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>7. 팀 회의로 바뀐 것</h2>
+<h2 id="s7"><span class="n">7</span>팀 회의로 바뀐 것</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -600,7 +560,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>8. 그 밖에 바뀐 규칙</h2>
+<h2 id="s8"><span class="n">8</span>그 밖에 바뀐 규칙</h2>
 <div class="tw"><table class="desc">
 <thead>
 <tr>
@@ -677,7 +637,7 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-<h2>9. 남은 문제</h2>
+<h2 id="s9"><span class="n">9</span>남은 문제</h2>
 <div class="tw"><table class="wide1">
 <thead>
 <tr>
@@ -700,4 +660,5 @@ figure.flow img{border:0;border-radius:10px}
 </tr>
 </tbody>
 </table></div>
-</main></body></html>
+</main></div>
+<script src="../assets/doc.js?v=20261228a"></script></body></html>
