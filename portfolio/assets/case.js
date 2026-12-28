@@ -32,7 +32,7 @@ async function openDoc(which, at, jump) {
     tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.doc === which));
     $("doc-open").href = url;
     try {
-      const r = await fetch(url + "?v=20261228b"); if (!r.ok) throw 0;
+      const r = await fetch(url + "?v=20261228c"); if (!r.ok) throw 0;
       const d = new DOMParser().parseFromString(await r.text(), "text/html"), doc = d.querySelector(".doc"), toc = d.querySelector(".toc");
       if (!doc) throw 0;
       doc.querySelectorAll("img").forEach(i => i.setAttribute("src", i.getAttribute("src").replace("../", "")));
